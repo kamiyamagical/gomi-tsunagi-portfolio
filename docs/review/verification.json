@@ -1,0 +1,23 @@
+{
+  "checked_date_jst": "2026-10-11",
+  "chapters": 18,
+  "acceptance_scenarios": 40,
+  "api_paths": 13,
+  "api_operations": 16,
+  "tables": 12,
+  "json_examples_valid": true,
+  "csv_sha256_matches": true,
+  "deadline_weekday": "Saturday",
+  "minimum_hours_through_oct23": 26,
+  "app_tests_executed": false,
+  "openapi_validation_executed": false,
+  "notes": [
+    "Two independent specification reviews; contradictions between P0 and P1 corrected.",
+    "Source facts separated from design choices."
+  ],
+  "page_id": "page_e0b371b04d188191b00e75cd66e7f70d",
+  "page_saved_sequence": 2,
+  "page_blocks": 308,
+  "page_text_matches_local_ignoring_whitespace": true,
+  "page_visual_preview_checked": false
+}
