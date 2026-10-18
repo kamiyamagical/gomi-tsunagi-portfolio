@@ -1,0 +1,20 @@
+name: gomi-support-test
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: gomi_test_root_local
+      MYSQL_DATABASE: gomi_support_test
+      MYSQL_USER: gomi_test
+      MYSQL_PASSWORD: gomi_test_local
+      TZ: UTC
+    ports:
+      - "127.0.0.1:13307:3306"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u gomi_test gomi_support_test -e 'SELECT 1'"]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+      start_period: 10s

@@ -1,0 +1,2345 @@
+openapi: 3.0.3
+info:
+  title: ごみつなぎ API
+  version: 1.0.0
+  description: 仕様書v0.4のフェーズ1・16操作。ローカル架空データ用。日付は日本時間、保存はUTC。
+servers:
+  - url: /api/v1
+paths:
+  /collection-rules:
+    get:
+      operationId: getCollectionRules
+      summary: desk専用：世帯・計画の確認に使用する公開ルールと取込状態
+      description: 外部CSVは取得しない。現在の有効版と取込状況を返す。
+      responses:
+        '200':
+          description: 取得・更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionRulesResponse'
+        '400':
+          description: 入力構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証・失効
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '405':
+          description: メソッド不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力条件不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB・公開データ利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /session:
+    post:
+      operationId: login
+      summary: 許可Originから資格情報を照合して8時間セッションを開始
+      security: []
+      parameters:
+        - name: Origin
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+      responses:
+        '200':
+          description: 取得・更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          description: 入力構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証・失効
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '405':
+          description: メソッド不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力条件不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB・公開データ利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      operationId: getSession
+      summary: アカウント状態・セッション有効期限を確認して役割とCSRFトークンを取得
+      responses:
+        '200':
+          description: 取得・更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          description: 入力構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証・失効
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '405':
+          description: メソッド不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力条件不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB・公開データ利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      operationId: logout
+      summary: 許可OriginとCSRFを検証しセッションを失効
+      parameters:
+        - name: Origin
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-CSRF-Token
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 取得・更新成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - logged_out
+                    properties:
+                      logged_out:
+                        type: boolean
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証・失効
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '405':
+          description: メソッド不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力条件不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB・公開データ利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /households:
+    get:
+      operationId: listHouseholds
+      summary: desk専用：世帯名・識別名の検索と計画見直し判定
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 取得・更新成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - fetched_at
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DeskHouseholdSummary'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証・失効
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '405':
+          description: メソッド不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力条件不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB・公開データ利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /households/{id}:
+    get:
+      operationId: getHousehold
+      summary: desk専用：世帯の作業・連絡情報と合意計画
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          description: 取得・更新成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/DeskHousehold'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証・失効
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '405':
+          description: メソッド不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力条件不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB・公開データ利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /visits:
+    get:
+      operationId: listVisits
+      summary: deskは指定日の全件、fieldは自分の担当だけ。id指定で対象外は404。休止は未報告に含めない。
+      parameters:
+        - name: date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: id
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: query
+          name: household_id
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: query
+          name: waiting
+          schema:
+            type: string
+            enum:
+              - pending
+              - undelivered
+      responses:
+        '200':
+          description: 取得・更新成功
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    additionalProperties: false
+                    required:
+                      - items
+                      - fetched_at
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/DeskVisit'
+                      fetched_at:
+                        type: string
+                        format: date-time
+                  - type: object
+                    additionalProperties: false
+                    required:
+                      - items
+                      - fetched_at
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/FieldVisit'
+                      fetched_at:
+                        type: string
+                        format: date-time
+        '400':
+          description: 入力構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証・失効
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '405':
+          description: メソッド不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力条件不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB・公開データ利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      description: fieldはdate必須で担当分だけ。deskはdate、household_id、waitingのいずれか必須。waitingで日付を省略すると過去分を含む全件を返す。未判断と未伝達の申請IDを別々に返し、古い申請を隠さない。
+  /portal/households:
+    get:
+      operationId: listPortalHouseholds
+      summary: supporter専用：有効な閲覧許可のある世帯だけ
+      parameters: []
+      responses:
+        '200':
+          description: 取得・更新成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - fetched_at
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/HouseholdSummary'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証・失効
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '405':
+          description: メソッド不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力条件不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB・公開データ利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /portal/households/{id}:
+    get:
+      operationId: getPortalHousehold
+      summary: supporter専用：次回予定・今後の休止・今日以前の直近10訪問。訪問日降順。閲覧は記録を更新しない。
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          description: 取得・更新成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Portal'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証・失効
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '405':
+          description: メソッド不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力条件不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB・公開データ利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /households/{id}/suspensions:
+    post:
+      operationId: createSuspension
+      summary: desk：未来の訪問1回の休止を受付。同じキーと内容の再送は初回応答。
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SuspendInput'
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /suspensions/{id}:
+    get:
+      operationId: getSuspension
+      summary: desk：申請・判断・連絡記録と更新版
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Suspension'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      operationId: decideSuspension
+      summary: desk：expected_versionによる休止適用・却下
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionInput'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /suspensions/{id}/notices:
+    post:
+      operationId: recordNotice
+      summary: desk：本人への結果連絡。入力と初回応答を同一トランザクションで保存。
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoticeInput'
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /visits/{id}/report:
+    put:
+      operationId: reportVisit
+      summary: field：担当訪問の報告。同一再送は成功、異なる内容は409。確認案件を同時保存。
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportInput'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /followup-cases:
+    get:
+      operationId: listCases
+      summary: desk：日付に関係なく全案件を一覧。古い案件から表示。
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum:
+              - open
+              - closed
+            default: open
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - fetched_at
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Case'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /followup-cases/{id}:
+    patch:
+      operationId: closeCase
+      summary: desk：確認結果を記録し版検証付きで完了
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CloseInput'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    CollectionRulesResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - dataset
+        - import
+        - fetched_at
+      properties:
+        items:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/CollectionRule'
+        dataset:
+          $ref: '#/components/schemas/Dataset'
+        import:
+          $ref: '#/components/schemas/ImportStatus'
+        fetched_at:
+          type: string
+          format: date-time
+    CollectionRule:
+      type: object
+      additionalProperties: false
+      required:
+        - district
+        - waste_type
+        - weekdays
+      properties:
+        district:
+          type: string
+          enum:
+            - 勝どき
+            - 月島
+            - 佃
+        waste_type:
+          type: string
+          enum:
+            - burnable
+        weekdays:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          description: ISO曜日番号。月曜日1〜日曜日7、昇順。
+          items:
+            type: integer
+            minimum: 1
+            maximum: 7
+    Dataset:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - source_url
+        - content_hash
+        - fetched_at
+        - record_count
+      properties:
+        id:
+          type: integer
+          format: int64
+        source_url:
+          type: string
+          format: uri
+        content_hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        fetched_at:
+          type: string
+          format: date-time
+          description: この内容の版を初めてDBへ取り込んだ時刻。再確認の時刻はimport.last_success_at。
+        record_count:
+          type: integer
+          minimum: 1
+    ImportStatus:
+      type: object
+      additionalProperties: false
+      required:
+        - last_success_at
+        - last_run_at
+        - last_run_status
+        - stale
+      properties:
+        last_success_at:
+          type: string
+          format: date-time
+        last_run_at:
+          type: string
+          format: date-time
+        last_run_status:
+          type: string
+          enum:
+            - success
+            - failed
+        stale:
+          type: boolean
+          description: 有効版の取込確認成功から72時間以上経過。
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - message
+        - request_id
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+    Account:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - role
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        name:
+          type: string
+        role:
+          type: string
+          enum:
+            - desk
+            - field
+            - supporter
+    Session:
+      type: object
+      additionalProperties: false
+      required:
+        - data
+        - fetched_at
+      properties:
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - account
+            - csrf_token
+          properties:
+            account:
+              $ref: '#/components/schemas/Account'
+            csrf_token:
+              type: string
+        fetched_at:
+          type: string
+          format: date-time
+    LoginInput:
+      type: object
+      additionalProperties: false
+      required:
+        - login_name
+        - password
+      properties:
+        login_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        password:
+          type: string
+          minLength: 1
+          maxLength: 256
+    HouseholdSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+    DeskHouseholdSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+        - needs_review
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+        needs_review:
+          type: boolean
+    Plan:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - household_id
+        - label
+        - district
+        - agreed_weekdays
+        - valid_from
+        - valid_until_exclusive
+        - assigned_to
+        - needs_review
+        - confirmed_public_weekdays
+        - current_public_weekdays
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        household_id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+        district:
+          type: string
+        agreed_weekdays:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            maximum: 7
+        valid_from:
+          type: string
+          format: date
+        valid_until_exclusive:
+          type: string
+          format: date
+        assigned_to:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        needs_review:
+          type: boolean
+        confirmed_public_weekdays:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            maximum: 7
+        current_public_weekdays:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            maximum: 7
+    DeskHousehold:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+        - building_address
+        - room
+        - collection_point
+        - work_notes
+        - no_waste_action
+        - map_url
+        - district
+        - contact_method
+        - private_contact
+        - plans
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+        building_address:
+          type: string
+        room:
+          type: string
+        collection_point:
+          type: string
+        work_notes:
+          type: string
+        no_waste_action:
+          type: string
+          enum:
+            - report_only
+            - contact_desk
+        map_url:
+          type: string
+          format: uri
+          nullable: true
+        district:
+          type: string
+        contact_method:
+          type: string
+        private_contact:
+          type: string
+        plans:
+          type: array
+          items:
+            $ref: '#/components/schemas/Plan'
+    PublicVisit:
+      type: object
+      additionalProperties: false
+      required:
+        - performed_at
+        - id
+        - household_id
+        - label
+        - visit_date
+        - waste_type
+        - schedule_status
+        - result
+        - suspension_status
+        - followup_status
+        - schedule_report_mismatch
+      properties:
+        performed_at:
+          type: string
+          format: date-time
+          nullable: true
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        household_id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+        visit_date:
+          type: string
+          format: date
+        waste_type:
+          type: string
+          enum:
+            - burnable
+        schedule_status:
+          type: string
+          enum:
+            - scheduled
+            - suspended
+        result:
+          type: string
+          nullable: true
+          enum:
+            - collected
+            - no_waste
+            - unable_to_collect
+            - not_visited
+            - null
+        suspension_status:
+          type: string
+          enum:
+            - pending
+            - applied
+            - rejected
+            - null
+          nullable: true
+        followup_status:
+          type: string
+          enum:
+            - open
+            - closed
+            - null
+          nullable: true
+        schedule_report_mismatch:
+          type: boolean
+    FieldVisit:
+      type: object
+      additionalProperties: false
+      required:
+        - performed_at
+        - id
+        - household_id
+        - label
+        - visit_date
+        - waste_type
+        - schedule_status
+        - result
+        - building_address
+        - room
+        - collection_point
+        - work_notes
+        - no_waste_action
+        - map_url
+        - suspension_status
+        - followup_status
+        - schedule_report_mismatch
+        - report
+      properties:
+        performed_at:
+          type: string
+          format: date-time
+          nullable: true
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        household_id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+        visit_date:
+          type: string
+          format: date
+        waste_type:
+          type: string
+          enum:
+            - burnable
+        schedule_status:
+          type: string
+          enum:
+            - scheduled
+            - suspended
+        result:
+          type: string
+          nullable: true
+          enum:
+            - collected
+            - no_waste
+            - unable_to_collect
+            - not_visited
+            - null
+        building_address:
+          type: string
+        room:
+          type: string
+        collection_point:
+          type: string
+        work_notes:
+          type: string
+        no_waste_action:
+          type: string
+          enum:
+            - report_only
+            - contact_desk
+        map_url:
+          type: string
+          format: uri
+          nullable: true
+        suspension_status:
+          type: string
+          enum:
+            - pending
+            - applied
+            - rejected
+            - null
+          nullable: true
+        followup_status:
+          type: string
+          enum:
+            - open
+            - closed
+            - null
+          nullable: true
+        schedule_report_mismatch:
+          type: boolean
+        report:
+          type: object
+          additionalProperties: false
+          required:
+            - result
+            - performed_at
+            - reason
+            - note
+            - request_followup
+            - reported_at
+          properties:
+            result:
+              type: string
+              enum:
+                - collected
+                - no_waste
+                - unable_to_collect
+                - not_visited
+            performed_at:
+              type: string
+              format: date-time
+              nullable: true
+            reason:
+              type: string
+            note:
+              type: string
+              maxLength: 1000
+            request_followup:
+              type: boolean
+            reported_at:
+              type: string
+              format: date-time
+          nullable: true
+    DeskVisit:
+      type: object
+      additionalProperties: false
+      required:
+        - performed_at
+        - id
+        - household_id
+        - label
+        - visit_date
+        - waste_type
+        - schedule_status
+        - result
+        - assigned_to
+        - unreported
+        - suspension_status
+        - followup_status
+        - schedule_report_mismatch
+        - report
+        - pending_suspension_ids
+        - undelivered_suspension_ids
+      properties:
+        performed_at:
+          type: string
+          format: date-time
+          nullable: true
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        household_id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+        visit_date:
+          type: string
+          format: date
+        waste_type:
+          type: string
+          enum:
+            - burnable
+        schedule_status:
+          type: string
+          enum:
+            - scheduled
+            - suspended
+        result:
+          type: string
+          nullable: true
+          enum:
+            - collected
+            - no_waste
+            - unable_to_collect
+            - not_visited
+            - null
+        assigned_to:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        unreported:
+          type: boolean
+        suspension_status:
+          type: string
+          enum:
+            - pending
+            - applied
+            - rejected
+            - null
+          nullable: true
+        followup_status:
+          type: string
+          enum:
+            - open
+            - closed
+            - null
+          nullable: true
+        schedule_report_mismatch:
+          type: boolean
+        report:
+          type: object
+          additionalProperties: false
+          required:
+            - result
+            - performed_at
+            - reason
+            - note
+            - request_followup
+            - reported_at
+          properties:
+            result:
+              type: string
+              enum:
+                - collected
+                - no_waste
+                - unable_to_collect
+                - not_visited
+            performed_at:
+              type: string
+              format: date-time
+              nullable: true
+            reason:
+              type: string
+            note:
+              type: string
+              maxLength: 1000
+            request_followup:
+              type: boolean
+            reported_at:
+              type: string
+              format: date-time
+          nullable: true
+        pending_suspension_ids:
+          type: array
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+        undelivered_suspension_ids:
+          type: array
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+    Portal:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+        - next_visit
+        - suspended
+        - recent
+        - desk_contact
+        - pending
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+        next_visit:
+          type: object
+          additionalProperties: false
+          required:
+            - performed_at
+            - id
+            - household_id
+            - label
+            - visit_date
+            - waste_type
+            - schedule_status
+            - result
+            - suspension_status
+            - followup_status
+            - schedule_report_mismatch
+          properties:
+            performed_at:
+              type: string
+              format: date-time
+              nullable: true
+            id:
+              type: integer
+              format: int64
+              minimum: 1
+            household_id:
+              type: integer
+              format: int64
+              minimum: 1
+            label:
+              type: string
+            visit_date:
+              type: string
+              format: date
+            waste_type:
+              type: string
+              enum:
+                - burnable
+            schedule_status:
+              type: string
+              enum:
+                - scheduled
+                - suspended
+            result:
+              type: string
+              nullable: true
+              enum:
+                - collected
+                - no_waste
+                - unable_to_collect
+                - not_visited
+                - null
+            suspension_status:
+              type: string
+              enum:
+                - pending
+                - applied
+                - rejected
+                - null
+              nullable: true
+            followup_status:
+              type: string
+              enum:
+                - open
+                - closed
+                - null
+              nullable: true
+            schedule_report_mismatch:
+              type: boolean
+          nullable: true
+        suspended:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicVisit'
+        recent:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicVisit'
+          maxItems: 10
+        desk_contact:
+          type: string
+        pending:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicVisit'
+    ReportView:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+        - performed_at
+        - reason
+        - note
+        - request_followup
+        - reported_at
+      properties:
+        result:
+          type: string
+          enum:
+            - collected
+            - no_waste
+            - unable_to_collect
+            - not_visited
+        performed_at:
+          type: string
+          format: date-time
+          nullable: true
+        reason:
+          type: string
+        note:
+          type: string
+          maxLength: 1000
+        request_followup:
+          type: boolean
+        reported_at:
+          type: string
+          format: date-time
+    Receipt:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - version
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        version:
+          type: integer
+          minimum: 1
+    SuspendInput:
+      type: object
+      additionalProperties: false
+      required:
+        - visit_id
+        - requester_type
+        - received_method
+        - received_at
+      properties:
+        visit_id:
+          type: integer
+          format: int64
+          minimum: 1
+        requester_type:
+          type: string
+          enum:
+            - resident
+            - proxy
+        requester_name:
+          description: 代理申出の場合は必須。本人の場合は省略可能。
+          type: string
+          maxLength: 100
+        received_method:
+          type: string
+          enum:
+            - phone
+            - in_person
+            - paper
+        received_at:
+          type: string
+          format: date-time
+    DecisionInput:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - expected_version
+      properties:
+        status:
+          type: string
+          enum:
+            - applied
+            - rejected
+        expected_version:
+          type: integer
+          minimum: 1
+        evidence_type:
+          type: string
+          enum:
+            - ''
+            - resident_confirmed
+            - authorized_helper
+        evidence_note:
+          type: string
+          maxLength: 1000
+        rejection_reason:
+          type: string
+          maxLength: 1000
+      description: 適用時は本人意思の根拠が必要。authorized_helperはevidence_note必須。却下時はrejection_reason必須。
+    NoticeInput:
+      type: object
+      additionalProperties: false
+      required:
+        - recipient
+        - method
+        - outcome
+        - delivery_confirmed
+        - contacted_at
+      properties:
+        recipient:
+          type: string
+          minLength: 1
+          maxLength: 100
+        method:
+          type: string
+          enum:
+            - phone
+            - in_person
+            - paper
+        outcome:
+          type: string
+          enum:
+            - delivered
+            - undelivered
+        delivery_confirmed:
+          type: boolean
+        contacted_at:
+          type: string
+          format: date-time
+      description: 連絡日時は判断以降かつ現在以前。deliveredにはdelivery_confirmed=trueが必須。紙の発送だけでは不可。
+    ReportInput:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+        - performed_at
+        - reason
+        - note
+        - request_followup
+      properties:
+        result:
+          type: string
+          enum:
+            - collected
+            - no_waste
+            - unable_to_collect
+            - not_visited
+        performed_at:
+          type: string
+          format: date-time
+          nullable: true
+        reason:
+          type: string
+          maxLength: 32
+        note:
+          type: string
+          maxLength: 1000
+        request_followup:
+          type: boolean
+      description: 未訪問はperformed_at=null。他は訪問日と同じ日本日付で現在以前の日時。no_wasteはnot_present。収集不能の理由はsorting/hazard/inaccessible/other、未訪問はweather/route/suspension/other。仕様書5.4に従いメモ・確認依頼を必須化。
+    CloseInput:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - expected_version
+        - resolution
+      properties:
+        status:
+          type: string
+          enum:
+            - closed
+        expected_version:
+          type: integer
+          minimum: 1
+        resolution:
+          type: string
+          maxLength: 1000
+          minLength: 1
+    Notice:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - recipient
+        - method
+        - outcome
+        - delivery_confirmed
+        - contacted_at
+        - recorded_by
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        recipient:
+          type: string
+        method:
+          type: string
+        outcome:
+          type: string
+        delivery_confirmed:
+          type: boolean
+        contacted_at:
+          type: string
+          format: date-time
+        recorded_by:
+          type: integer
+          format: int64
+          minimum: 1
+    Suspension:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - visit_id
+        - household_id
+        - label
+        - visit_date
+        - requester_type
+        - requester_name
+        - received_method
+        - received_at
+        - received_by
+        - status
+        - version
+        - evidence_type
+        - evidence_note
+        - rejection_reason
+        - decided_at
+        - decided_by
+        - notices
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        visit_id:
+          type: integer
+          format: int64
+          minimum: 1
+        household_id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+        visit_date:
+          type: string
+          format: date
+        requester_type:
+          type: string
+        requester_name:
+          type: string
+        received_method:
+          type: string
+        received_at:
+          type: string
+          format: date-time
+        received_by:
+          type: integer
+          format: int64
+          minimum: 1
+        status:
+          type: string
+          enum:
+            - pending
+            - applied
+            - rejected
+        version:
+          type: integer
+        evidence_type:
+          type: string
+        evidence_note:
+          type: string
+          maxLength: 1000
+        rejection_reason:
+          type: string
+          maxLength: 1000
+        decided_at:
+          type: string
+          format: date-time
+          nullable: true
+        decided_by:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        notices:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notice'
+    Case:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - visit_id
+        - household_id
+        - label
+        - visit_date
+        - requested
+        - schedule_report_mismatch
+        - status
+        - version
+        - resolution
+        - closed_at
+        - closed_by
+        - result
+        - reason
+        - note
+        - other_open_ids
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        visit_id:
+          type: integer
+          format: int64
+          minimum: 1
+        household_id:
+          type: integer
+          format: int64
+          minimum: 1
+        label:
+          type: string
+        visit_date:
+          type: string
+          format: date
+        requested:
+          type: boolean
+        schedule_report_mismatch:
+          type: boolean
+        status:
+          type: string
+          enum:
+            - open
+            - closed
+        version:
+          type: integer
+        resolution:
+          type: string
+          maxLength: 1000
+        closed_at:
+          type: string
+          format: date-time
+          nullable: true
+        closed_by:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        result:
+          type: string
+        reason:
+          type: string
+        note:
+          type: string
+          maxLength: 1000
+        other_open_ids:
+          type: array
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: gomi_session
+security:
+  - sessionCookie: []

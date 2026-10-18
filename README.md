@@ -1,60 +1,207 @@
 # ごみつなぎ — ごみ出し支援サービス
 
-「ごみつなぎ」は、ごみ出し支援の予定・実施結果・必要な確認を、本人・家族・収集担当者・窓口の間でつなぐサービスです。リポジトリ名は `gomi-tsunagi`。
+本人がスマートフォンを使わずに支援を受け、窓口・収集担当者・承認された家族や関係者が予定と結果を共有するサービスです。
 
-本人がスマートフォンを使わずに支援を受け、家族・回収担当者・管理者が、それぞれの画面で予定と実施状況を確認できるサービスをGoで作るための設計資料です。
+## 基準と現在の実装
 
-## 現在の基準
+実装の基準は[仕様書v0.4](docs/specification_v0_4.md)です。[工程ごとの進め方](docs/implementation_plan.md)に沿って実装しています。
 
-- [自治体の実態調査](docs/research/municipal_collection_issues.md)：9課題と10件の一次資料、仕様への反映、各資料の限界。
-- [CSV検証記録](docs/research/csv_verification.json)：原データの件数、列名、文字コード、ハッシュ、対象地区の値。
+**ローカルPCで、ログインから休止受付・判断・本人連絡、現場報告、窓口の確認完了、関係者の閲覧まで動作します。** 窓口・現場・関係者の権限をAPIで検証し、再送・同時更新をDBトランザクションで処理します。
 
-## 今回の実装目標
+実機スマートフォンとLAN接続の確認は残っています。全44条件の結果と未確認部分は[最終検証記録](docs/review/phase1_verification.md)を参照してください。公開曜日・候補日は窓口の世帯詳細だけに表示します。
 
-1. 実CSVをMySQLへ保存し、定期的に確認・更新する。
-2. 共通ログインと、管理者・回収担当者・関係者の3種類の画面を用意する。
-3. 窓口の未来1回休止、本人への結果連絡、現場報告、家族の閲覧をつなぐ。
-4. 例外理由と確認依頼を記録し、窓口が結果を記録して完了できるようにする。
-5. 権限、二重送信、取得失敗、スマホ表示を確かめ、実装済みの範囲を記録する。
+## 初回準備
 
-初版は合意した玄関先等からの収集。当日休止・期間休止・訂正・担当の受領管理はP1です。将来は室内からの搬出も対象にし、搬出と収集を別工程としてつなぎます。
+必要なもの：Go 1.27以上、Node.js 24、npm、Docker Desktop、make。
 
-## 次に行うこと
+プロジェクトのルートで実行します。
 
-開発環境として、Goの起動確認用HTTPサーバーとMySQLのCompose設定を用意しています。業務機能、DB接続・CSV取込、OpenAPI新版、画面の実機検証はまだ作成していません。26時間は確保時間の下限であり、全機能の完成を保証する見積りではありません。
+```sh
+cd gomi-tsunagi-portfolio
+node --version
+npm --version
+go version
+```
 
-## ローカル開発
-
-必要なもの：Go 1.27以上、DockerとDocker Compose、make。HTTPサーバーは標準ライブラリだけで起動します。業務APIのフレームワークとDBライブラリは実装着手時に選定します。
-
-初回のみ `.env.example` を `.env` にコピーし、ローカル用のパスワードを設定します。Goは `.env` を自動読込しません。現在はDocker ComposeがDB設定に使用します。
+`.env`がない場合だけ、`.env.example`を`.env`へコピーしてローカル用パスワードを設定します。既存の`.env`は上書きしないでください。Goの各コマンドはプロジェクトルートの`.env`を読み込みます。ターミナルで設定した環境変数が優先されます。
 
 ```sh
 make db-up
-make db-status
-make check
-make build
+make migrate
+make import-calendar
+make seed-demo
+make enable-demo-login
+make prepare-demo
+make frontend-install
+make frontend-build build
+```
+
+- `db-up`：MySQLを起動。既存環境は127.0.0.1:3307、DB名`gomi_support`、ユーザー`gomi_app`。
+- `migrate`：番号順にSQLを適用。再実行で同じテーブルを増やしません。適用済みSQLの変更は検出して停止します。
+- `import-calendar`：保存済みCP932のCSVを取り込みます。同じ内容なら版は増えず、成功履歴だけ追加されます。
+- `frontend-install`：ロックファイルに従ってReact等の依存関係をインストールします。
+
+既存MySQLボリュームがある場合、`.env`のパスワードを変えただけではDB側のパスワードは変わりません。MySQLのデータは既存の名前付きボリュームに保存されます。
+
+## 起動と画面の確認
+
+ターミナル1（Go API）：
+
+```sh
 make run
 ```
 
-別のターミナルで起動確認：
+ターミナル2（React画面）：
+
+```sh
+cd gomi-tsunagi-portfolio
+make frontend-dev
+```
+
+ブラウザで [http://127.0.0.1:5173](http://127.0.0.1:5173) を開きます。
+
+共通ログイン画面で、`output/demo-credentials.txt`のログイン名とパスワードを入力します。ファイルはGit対象外・所有者だけが読める権限（0600）です。共有するソースやスクリーンショットに含めないでください。
+
+| 役割 | ログイン名 | 確認できるもの |
+| --- | --- | --- |
+| 窓口 | desk1 / desk2 | 世帯検索・連絡方法・合意計画・訪問一覧・未割当・未報告・公開曜日変更の見直し |
+| 現場 | field1 / field2 | 自分の担当日の作業対象・休止一覧・住所と置き場所・未排出時対応 |
+| 関係者 | supporter1 / supporter2 | 許可世帯のみ。supporter1は偶数、supporter2は奇数番号の架空世帯 |
+
+初回の資格情報作成は`make enable-demo-login`で行います。既存ファイルや設定済みパスワードは上書きしません。`seed-demo`を繰り返しても資格情報や訪問結果をリセットしません。2026年10月18日（日）は通常訪問がありません。日付別確認では10月19日（月）を選ぶと、窓口に4件（未割当1件）、field1に架空世帯04の1件が表示されます。
+
+画面には取得時刻・更新ボタンがあり、画面復帰時も再取得します。通信失敗時は前回の情報と警告を表示します。401ではログインへ戻り、403/404では取得済みの対象情報を消します。住所未確認の架空世帯には地図リンクを表示しません。
+
+APIのみを確認する場合：
 
 ```sh
 curl -i http://127.0.0.1:8080/healthz
+curl -i http://127.0.0.1:8080/api/v1/collection-rules
 ```
 
-HTTP 200と `{"status":"ok"}` が返ります。これはHTTPサーバーの起動確認であり、DB接続確認は含みません。`Ctrl+C` でサーバーを停止できます。ポートを変更する場合は `APP_ADDR=127.0.0.1:8081 make run` を使用します。
+`/healthz`はHTTP起動確認だけです。未ログインの業務APIは401とJSONを返します。収集ルールAPIはdeskのログイン時だけ利用でき、field/supporterでは403です。DB未準備やDB接続失敗は503になります。
 
-MySQLは `127.0.0.1:3307`、DB名は `gomi_support`、アプリ用ユーザーは `gomi_app` です。既定の3306と分けています。DBに入る場合：
+画面とAPIの停止は各ターミナルの`Ctrl+C`。DBの停止は`make db-down`です。使用中のポートは`lsof -nP -iTCP:8080 -iTCP:5173 -sTCP:LISTEN`で確認できます。APIのポートを変える場合は`APP_ADDR`と`frontend/vite.config.ts`のプロキシ先をそろえてください。
+
+## 構成と追加ライブラリ
+
+- `cmd/server/`：HTTP起動、`internal/httpapi/`：API応答。
+- `cmd/migrate/`・`internal/database/migrations/`：SQLマイグレーション。
+- `cmd/import-calendar/`・`internal/calendar/`：CSV解析、検証、保存、読出し。
+- `internal/config/`：環境設定、`internal/database/`：DB接続とマイグレーション実行。
+- `frontend/`：React・TypeScript・Viteの画面。ブラウザは相対パス`/api/v1`を使い、ViteがGoへ転送します。
+- [OpenAPI](docs/openapi.yaml)：全16操作の契約。役割別応答型、セッション、Origin/CSRF、休止・本人連絡・報告・確認案件を定義しています。
+
+GoではMySQL接続に`go-sql-driver/mysql`、CP932の変換に`golang.org/x/text`、`.env`読込に`godotenv`を使用します。フロントエンドはReact・Vite・TypeScriptと型定義、OpenAPI検証用のSwagger Parserを使用します。
+
+原CSVはバイト列のまま保存し、全行の9列もJSONで保持します。燃やすごみの曜日だけをISO曜日番号（月曜1〜日曜7）に正規化します。対象外の「丁目」空欄や曜日のセル内改行も保持します。入力サイズは5 MiBまでで、必須列や対象3地区の欠落・重複・不正な曜日は拒否します。
+
+公開データ3テーブルに加え、工程2でaccounts・households・support_plans・visits・household_access_grants・job_runsを追加しました。適用管理にはschema_migrationsを使用します。取込はトランザクションで保存してから有効版を切り替えます。検証・保存に失敗した場合は前の有効版を維持し、DBに記録可能なら失敗履歴を残します。
+
+## 自動チェック
 
 ```sh
-docker compose exec db mysql -u gomi_app -p gomi_support
+make check
+make build
+make frontend-build
+make api-check
+make integration-test
 ```
 
-パスワードは `.env` の `MYSQL_PASSWORD` を参照してください。停止は `make db-down`。データはDockerの名前付きボリュームに保持されます。既存ボリュームがある場合、`.env` のパスワード変更だけではDB側のパスワードは変わりません。
+`integration-test`は開発DBと別のMySQLを127.0.0.1:13307に起動します。テスト専用DB・固定のテスト用資格情報・一時メモリ領域を使い、終了時に専用コンテナを削除します。開発用MySQLのボリュームには触れません。Dockerが必要で、13307が空いている必要があります。
 
-`cmd/server/main.go` が起動入口です。ビルド成果物は `bin/server`。`.env` と成果物はGit対象外で、出典付きの `data/reference/` はGitで管理します。Gitは `main` で初期化しています。
+通常の`go test ./...`ではMySQL結合テストをスキップします。実DBの確認には必ず`make integration-test`を使用してください。
 
-## データ出典
+画面のビルド成果物は`frontend/dist/`、Goの成果物は`bin/server`です。`make frontend-build build`の後、Goサーバーから http://127.0.0.1:8080 で配布用画面も利用できます。/deskなどへの直接アクセスに対応し、/api/のエラーはJSONのまま返します。
 
-[中央区「ごみと資源の収集曜日」](https://www.city.chuo.lg.jp/kusei/gaiyou/toukeidate/opendata.html) を2026年10月11日に取得しました。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)。[保存したCSV](data/reference/chuo_gomitoshigen_20261011.csv) は取得時の原文です。仕様書では対象3地区の曜日を正規化して説明しています。中央区による本サービスの承認・推奨を示すものではありません。
+現在の検証結果と未確認範囲は[最終検証記録](docs/review/phase1_verification.md)に記録します。画面幅の確認は実機スマートフォン検証とは区別します。
+
+## 参考資料・データ出典
+
+- [自治体の実態調査](docs/research/municipal_collection_issues.md)
+- [CSVの原データ検証記録](docs/research/csv_verification.json)
+
+中央区「ごみと資源の収集曜日」を2026年10月11日に取得した[保存済みCSV](data/reference/chuo_gomitoshigen_20261011.csv)を使用します。[配布元](https://www.city.chuo.lg.jp/kusei/gaiyou/toukeidate/opendata.html)・[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)。曜日を正規化して表示しています。中央区による本サービスの承認・推奨を示すものではありません。
+
+公開資料の取得日と、ローカルDBへの取込日時は別です。工程1は保存済み資料の読込みであり、自治体サイトの現在の内容を確認する処理ではありません。
+
+## 工程2：更新・生成・確認
+
+```sh
+make daily-job
+make inspect-plans
+```
+
+`daily-job`は中央区へ条件なしGETを送り、30秒・5 MiBで制限し、全体検証後にだけ有効版を切り替えます。同じCSVなら版は増えず取込成功履歴が追加されます。失敗時も合意計画から予定を生成し、取得失敗は終了コード1とimport_runs/job_runsに残ります。確認成功から72時間以上と直近失敗の警告は別々に表示します。閲覧APIではHTTP取得しません。
+
+`seed-demo`は架空10世帯、3役各2名、計画、閲覧許可と予定を用意します。再実行で既存データをリセットしません。世帯01は月曜のみの個別合意、09は7日後から有効、10は14日後を終了日とする未割当計画です。未排出時対応はreport_only/contact_deskを混在させています。アカウントは資格情報未設定・無効で作成し、`enable-demo-login`で初回のみ資格情報を設定します。
+
+`inspect-plans`は計画・合意曜日・見直し要否・訪問総数・未割当数・直近10回のジョブをJSON表示します。履歴の全件はDBに保持します。現在の公開曜日が確認済み版から変わった地区だけneeds_review=trueとなり、合意曜日と既存訪問は変えません。見直し一覧から世帯詳細への画面導線は工程3で接続済みです。詳細で確認時と現在の公開曜日を比較できます。
+
+予定範囲は日本時間の本日から28日間と計画期間の共通部分で、終了日は含みません。APIサーバーの起動時も同じ処理で不足分を補完します。通常の祝日による曜日移動や年末年始の推測補正は行いません。再実行・同時実行でも訪問の一意制約を守り、休止・実績・担当を上書きしません。
+
+## 毎日03:00のローカル定期処理（Mac）
+
+このMacのシステム時間帯を日本標準時（+0900）として、LaunchAgentを使います。Docker DesktopとDBを起動し、ユーザーがログインしている環境が前提です。PCの電源が切れている間の実行は保証されず、アプリ起動時に予定を補完します。システム時間帯を変更すると実行時刻も変わるため、日本標準時を維持してください。
+
+```sh
+make build-jobs
+sh scripts/install-scheduler.sh
+launchctl kickstart "gui/$(id -u)/jp.gomitsunagi.daily"
+make inspect-plans
+```
+
+登録先は`~/Library/LaunchAgents/jp.gomitsunagi.daily.plist`。DB設定はプロジェクトの`.env`を読み、plistにパスワードは含めません。ログは`output/jobs/daily.log`。job_runsのtrigger_name=schedulerで、取込結果と予定生成結果を別々に確認できます。プロジェクトの移動後は再登録し、ジョブのGoコードを変更したらmake build-jobsでバイナリを更新してください。
+
+停止・登録解除：
+
+```sh
+launchctl bootout "gui/$(id -u)/jp.gomitsunagi.daily"
+rm "$HOME/Library/LaunchAgents/jp.gomitsunagi.daily.plist"
+```
+
+工程2の実測と未確認範囲は[工程2検証記録](docs/review/stage2_verification.md)に記載します。
+
+## 認証・接続設定（工程3）
+
+パスワードはランダムsalt付きPBKDF2-HMAC-SHA256（600,000回）、セッションはランダム256bitの識別子を発行しDBにはSHA-256ハッシュを保存します。有効期限は8時間。CookieはHttpOnly・SameSite=Lax、HTTPS運用時は`COOKIE_SECURE=true`を指定します。アカウント停止・セッション失効・期限切れ・世帯閲覧許可はAPIごとに確認します。
+
+ログインには許可Origin、ログアウトには許可Originと`X-CSRF-Token`が必要です。CSRFトークンはセッション確認APIで取得します。環境変数`ALLOWED_ORIGINS`でブラウザが接続するOriginをカンマ区切りで明示します。デフォルトはlocalhost/127.0.0.1の5173と8080です。認証情報や業務データはlocalStorage等へ保存しません。
+
+配布用の確認：
+
+```sh
+make frontend-build build
+make run
+```
+
+http://127.0.0.1:8080/login を開きます。開発用の5173と配布用の8080は同じホストのCookieを共有するため、片方のログアウトは両方に影響します。
+
+同じネットワークのスマートフォンで確認するときは、Macの実際のLAN IPを使い、次の値を置き換えて起動します（現在のサーバーは先に停止）。
+
+```sh
+APP_ADDR=0.0.0.0:8080 ALLOWED_ORIGINS=http://MAC_LAN_IP:8080 make run
+```
+
+スマートフォンで`http://MAC_LAN_IP:8080`を開きます。LAN・実機の操作確認は未実施です。実機ではログイン、過去の担当訪問の報告、関係者による結果閲覧を試し、端末名・OS・ブラウザと結果を検証記録に追記してください。外部公開はしていません。開発用Vite経由でLAN確認する場合も、Viteのhost設定と許可Originを明示する必要があります。
+
+## 一連の業務を試す
+
+現在のPCではDB・6名の資格情報・配布用画面を準備済みです。Goサーバー起動中は http://127.0.0.1:8080/login を開けます。次回起動は`make db-up`の後に`make run`を実行します。
+
+1. **desk1**：世帯を選び、未来の訪問を1件選んで休止を受付。申請詳細で本人意思の根拠を入力し適用する。申請中は予定を維持し、適用した1回だけ休止になる。
+2. **desk1**：実際に本人へ連絡した結果として、宛先・方法・時刻・伝達結果を記録する。デモではすべて架空の記録とする。紙の発送だけでは「伝達を確認」にチェックしない。このアプリから電話・メール等は送信しない。
+3. **field1**：担当日を選び訪問詳細へ。過去の訪問は`make prepare-demo`で直前7日分を用意できる（有効期間内の合意曜日だけ。再実行で重複・上書きしない）。未来の報告は不可。実施日時には対象訪問日の時刻を入力する。
+4. **field1**：「ごみなし」や「収集不能」を選び、必要な理由・メモ・確認依頼を入力して送信。通常の当日収集は「収集済み」→「確認して送信」の2操作。休止への実訪問は事実として保存し、不一致案件を作る。
+5. **desk1**：ホームの「未解決の確認案件」を開き、確認できた結果を記録して完了する。同じ世帯の別案件へのリンクも使える。
+6. **supporter1**：許可された偶数番号の世帯を開き、次回予定・休止・最近の結果を確認。住所、内部メモ、本人連絡の詳細は表示されない。
+
+2026年10月18日の画面検証では、世帯02の10月20日を休止・本人伝達済み、世帯06の10月17日を「ごみなし」・確認案件完了として記録しました。以後も架空データとして残しています。ログイン情報は`output/demo-credentials.txt`にあります。
+
+送信中はボタンを無効化し、失敗時は入力を保持します。同じ画面で同じ内容を再送すると、休止受付・本人連絡は同じ冪等キーを使用します。判断・案件完了が競合したときは409となるため、最新表示を取得して状態を確認してください。報告の同内容再送は成功、異なる内容の2件目は409です。訂正・同日の再訪問はフェーズ2です。
+
+## 保存構造と画面検証
+
+`internal/workflow/`に休止・判断・本人連絡・報告・案件完了の業務処理をまとめています。`visits`は予定と集計用の結果、`visit_reports`は入力内容・実施時刻・記録者・再送比較用ハッシュを保持し、同じトランザクションで更新します。`suspensions`・`notice_records`・`followup_cases`を分け、`idempotency_records`に初回応答を保存します。`job_runs`は定期処理の成否を記録する補助テーブルです。
+
+Vite起動中の`/qa.html`は360・390・1280pxのiframe表示を比較する開発専用ページです。`?route=/desk`等で確認先を選べます。配布ビルドには含めません。これは実機スマートフォン試験の代わりにはなりません。
