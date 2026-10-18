@@ -1,3 +1,4 @@
+import { authGeneration } from './auth-generation';
 export type Role = 'desk' | 'field' | 'supporter';
 export interface Session { account: { id: number; name: string; role: Role }; csrf_token: string }
 export interface List<T> { items: T[]; fetched_at: string }
@@ -12,12 +13,16 @@ export interface FieldVisit extends PublicVisit, WorkInfo { report: ReportView|n
 export interface Portal extends Household { pending: PublicVisit[]; next_visit: PublicVisit | null; suspended: PublicVisit[]; recent: PublicVisit[]; desk_contact: string }
 export interface Rules extends List<{ district: string; waste_type: 'burnable'; weekdays: number[] }> { dataset: { source_url: string }; import: { last_success_at: string; last_run_at: string; last_run_status: string; stale: boolean } }
 export class APIError extends Error { constructor(public status: number, message: string) { super(message); } }
-export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const res = await fetch(`/api/v1${path}`, { ...options, credentials: 'same-origin', cache: 'no-store', headers: { ...options.headers } });
+export async function api<T>(path: string, options: RequestInit & { notifyUnauthorized?: boolean } = {}): Promise<T> {
+  const generation = authGeneration();
+  const { notifyUnauthorized = true, ...request } = options;
+  const res = await fetch(`/api/v1${path}`, { ...request, credentials: 'same-origin', cache: 'no-store', headers: { ...options.headers } });
   if (!res.ok) {
     let message = '通信に失敗しました。再度お試しください。';
     try { const body = await res.json() as { message?: string }; message = body.message || message; } catch { /* retain safe message */ }
-    if (res.status === 401) window.dispatchEvent(new Event('session-expired'));
+    if (res.status === 401 && notifyUnauthorized && !options.signal?.aborted && generation === authGeneration()) {
+      window.dispatchEvent(new CustomEvent('session-expired', { detail: { generation } }));
+    }
     throw new APIError(res.status, message);
   }
   return res.json() as Promise<T>;

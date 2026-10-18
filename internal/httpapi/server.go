@@ -65,6 +65,7 @@ func New(reader CalendarReader, opts Options) http.Handler {
 		case errors.Is(err, sql.ErrNoRows):
 			writeError(w, r, 404, "not_found", "対象が見つかりません。")
 		default:
+			logInternalError(r, w.Header().Get("X-Request-ID"), err)
 			writeError(w, r, 503, "unavailable", "情報を取得できません。時間をおいて再度お試しください。")
 		}
 	}

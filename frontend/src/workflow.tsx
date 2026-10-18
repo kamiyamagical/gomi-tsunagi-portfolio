@@ -12,12 +12,13 @@ const resultLabels:Record<string,string>={collected:'収集済み',no_waste:'ご
 const methods=[['phone','電話'],['in_person','対面'],['paper','紙']];
 const format=(v:string)=>new Date(v).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});
 export const statusText={pending:'窓口で確認中',applied:'休止確定',rejected:'休止を適用せず'};
-function useMutation(){
- const session=useSession();const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [success,setSuccess]=useState('');const lock=useRef(false);const retry=useRef({body:'',key:''});
+export function useMutation(){
+ const session=useSession();const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [success,setSuccess]=useState('');const lock=useRef(false);const retry=useRef(new Map<string,string>());
  async function send(path:string,method:string,body:unknown,idempotent=false){
   if(lock.current)return null;lock.current=true;setBusy(true);setError('');setSuccess('');
-  try{const json=JSON.stringify(body);if(retry.current.body!==path+json){retry.current={body:path+json,key:newKey()};}
-   const result=await api<Detail<Receipt>>(path,{method,headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token,...(idempotent?{'Idempotency-Key':retry.current.key}:{})},body:json});setSuccess('保存しました。');return result.data;
+  try{const json=JSON.stringify(body);const identity=JSON.stringify([method,path,json]);
+   if(idempotent&&!retry.current.has(identity))retry.current.set(identity,newKey());
+   const result=await api<Detail<Receipt>>(path,{method,headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token,...(idempotent?{'Idempotency-Key':retry.current.get(identity)!}:{})},body:json});retry.current.delete(identity);setSuccess('保存しました。');return result.data;
   }catch(e){setError(e instanceof Error?e.message:'保存できませんでした。入力を保持しています。');return null;}finally{lock.current=false;setBusy(false);}
  }
  return {busy,error,success,send};

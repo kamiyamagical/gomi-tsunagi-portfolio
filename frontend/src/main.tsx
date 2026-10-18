@@ -1,8 +1,8 @@
 import { StrictMode, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { api, APIError, type Session, type List, type Detail, type Household, type DeskHousehold, type DeskVisit, type FieldVisit, type PublicVisit, type Portal, type Rules } from './api';
+import { api, APIError, type List, type Detail, type Household, type DeskHousehold, type DeskVisit, type FieldVisit, type PublicVisit, type Portal, type Rules } from './api';
 import './style.css';
-import { SessionContext } from './session';
+import { SessionContext, useAuthentication } from './session';
 import { SuspendForm, DecisionForm, NoticeForm, SuspensionInfo, ReportForm, CaseForm } from './workflow';
 import type { Suspension, Case } from './api';
 
@@ -38,10 +38,10 @@ function Work({ data }: { data: FieldVisit | DeskHousehold }) { return <dl>
   <div><dt>作業上の注意</dt><dd>{data.work_notes}</dd></div><div><dt>ごみがない場合</dt><dd>{data.no_waste_action === 'contact_desk' ? '窓口へ確認依頼が必要です' : '結果のみの報告で構いません'}</dd></div>
   {data.map_url && <div><dt>地図</dt><dd><a href={data.map_url} target="_blank" rel="noreferrer">確認済みの建物住所を地図で開く</a></dd></div>}</dl>; }
 function VisitCards({ visits, children }: { visits: PublicVisit[]; children?: (v: PublicVisit) => ReactNode }) { return visits.length ? <div className="visit-list">{visits.map(v => <article className="card" key={v.id}><h3>{v.label}</h3><p>{v.visit_date} · 燃やすごみ</p><div><VisitState v={v}/></div>{v.performed_at && <p>実施：{time(v.performed_at)}</p>}{children?.(v)}</article>)}</div> : <p className="empty">対象の訪問はありません。</p>; }
-function Login({ onLogin }: { onLogin: (s: Session) => void }) {
+function Login({ onLogin }: { onLogin: (name: string, password: string) => Promise<void> }) {
   const [name, setName] = useState(''); const [password, setPassword] = useState(''); const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   async function submit(e: FormEvent) { e.preventDefault(); if (busy) return; setBusy(true); setError('');
-    try { const res = await api<Detail<Session>>('/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login_name: name, password }) }); setPassword(''); onLogin(res.data); }
+    try { await onLogin(name, password); setPassword(''); }
     catch(e) { setError(e instanceof Error ? e.message : 'ログインできませんでした。'); } finally { setBusy(false); }
   }
   return <section className="login card"><p className="eyebrow">支援の予定と結果をつなぐ</p><h1>ログイン</h1><p>窓口・収集担当者・関係者の共通入口です。</p><form onSubmit={e => void submit(e)}>
@@ -103,17 +103,9 @@ function PortalDetail({ id }: { id: string }) { const remote=useRemote<Detail<Po
 function Supporter() { const remote=useRemote<List<Household>>('/portal/households'); const id=new URLSearchParams(location.search).get('household');if(id)return <PortalDetail id={id}/>;
   return <><p className="eyebrow">家族・関係者</p><h1>支援を受ける世帯を選択</h1><RemoteStatus remote={remote}/><div className="households">{remote.data?.items.map(h=><a key={h.id} href={`/supporter?household=${h.id}`}>{h.label}の予定と結果</a>)}</div>{remote.data?.items.length===0&&<p className="empty">現在、閲覧を許可された世帯はありません。</p>}</>;
 }
-function App() {
-  const [session,setSession]=useState<Session|null>(null);const [checking,setChecking]=useState(true);const [error,setError]=useState('');const [busy,setBusy]=useState(false);
-  const login=(s:Session)=>{setSession(s);setError('');if(location.pathname!==`/${s.account.role}`)history.replaceState(null,'',`/${s.account.role}`);};
-  useEffect(()=>{
-    let active=true;
-    const check=async()=>{try{const r=await api<Detail<Session>>('/session');if(active){login(r.data);setChecking(false);}}catch(e){if(active){if(e instanceof APIError&&e.status===401){setSession(null);setError('');}else{setError('ログイン状態を確認できません。接続を確認して再読み込みしてください。');}setChecking(false);}}};
-    void check();const expired=()=>{setSession(null);setChecking(false);};const visible=()=>{if(document.visibilityState==='visible')void check();};
-    window.addEventListener('session-expired',expired);document.addEventListener('visibilitychange',visible);
-    return()=>{active=false;window.removeEventListener('session-expired',expired);document.removeEventListener('visibilitychange',visible);};
-  },[]);
-  async function logout(){if(!session||busy)return;setBusy(true);try{await api('/session',{method:'DELETE',headers:{'X-CSRF-Token':session.csrf_token}});setSession(null);history.replaceState(null,'','/login');}catch(e){setError(e instanceof Error?e.message:'ログアウトできませんでした。');}finally{setBusy(false);}}
+export function App() {
+  const { session, checking, error, busy, login, logout } = useAuthentication();
   return <><header className="brand"><div className="container"><span className="brand-mark" aria-hidden="true">つ</span><span>ごみつなぎ</span>{session&&<div className="account"><span>{session.account.name}</span><button disabled={busy} onClick={()=>void logout()}>ログアウト</button></div>}</div></header><main className="container">{error&&<p className="error" role="alert">{error}</p>}{checking?<p>ログイン状態を確認しています…</p>:!session?<Login onLogin={login}/>:<SessionContext.Provider value={session}><div key={session.account.id}>{session.account.role==='desk'?<Desk/>:session.account.role==='field'?<Field/>:<Supporter/>}</div></SessionContext.Provider>}<footer>架空データを使用した検証環境です。</footer></main></>;
 }
-createRoot(document.getElementById('root')!).render(<StrictMode><App/></StrictMode>);
+const root = document.getElementById('root');
+if (root) createRoot(root).render(<StrictMode><App/></StrictMode>);

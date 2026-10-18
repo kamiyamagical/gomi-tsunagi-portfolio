@@ -1,4 +1,4 @@
-.PHONY: run build check db-up db-down db-status migrate import-calendar frontend-install frontend-dev frontend-check frontend-build integration-test api-check
+.PHONY: run build check db-up db-down db-status migrate import-calendar frontend-install frontend-dev frontend-check frontend-test frontend-build integration-test api-check
 run:
 	go run ./cmd/server
 build:
@@ -22,6 +22,8 @@ frontend-dev:
 	cd frontend && npm run dev
 frontend-check:
 	cd frontend && npm run typecheck
+frontend-test:
+	cd frontend && npm test
 frontend-build:
 	cd frontend && npm run build
 integration-test:

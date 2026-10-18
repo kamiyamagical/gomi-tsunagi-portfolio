@@ -167,6 +167,9 @@ func TestMySQLWorkflow(t *testing.T) {
 	if err != nil || n1 != n2 {
 		t.Fatal("notice replay", err)
 	}
+	if count("SELECT COUNT(*) FROM notice_records WHERE suspension_id=?", receipt.ID) != 1 {
+		t.Fatal("notice retry created duplicate records")
+	}
 	// Old undelivered rejection remains accessible after another pending request.
 	second := visit(4, "2026-10-22")
 	a, err := s.Suspend(ctx, 1, 4, "second", SuspendInput{second, "proxy", "架空代理", "phone", now}, now)

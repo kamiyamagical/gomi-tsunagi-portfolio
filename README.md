@@ -103,12 +103,15 @@ GoではMySQL接続に`go-sql-driver/mysql`、CP932の変換に`golang.org/x/tex
 ```sh
 make check
 make build
+make frontend-test
 make frontend-build
 make api-check
 make integration-test
 ```
 
 `integration-test`は開発DBと別のMySQLを127.0.0.1:13307に起動します。テスト専用DB・固定のテスト用資格情報・一時メモリ領域を使い、終了時に専用コンテナを削除します。開発用MySQLのボリュームには触れません。Dockerが必要で、13307が空いている必要があります。
+
+`make frontend-test`はVitest・React Testing Library・jsdomで、実際の画面とフックの通信競合・再送を検証します。初回・依存追加後は`make frontend-install`を実行してください。
 
 通常の`go test ./...`ではMySQL結合テストをスキップします。実DBの確認には必ず`make integration-test`を使用してください。
 
@@ -205,3 +208,15 @@ APP_ADDR=0.0.0.0:8080 ALLOWED_ORIGINS=http://MAC_LAN_IP:8080 make run
 `internal/workflow/`に休止・判断・本人連絡・報告・案件完了の業務処理をまとめています。`visits`は予定と集計用の結果、`visit_reports`は入力内容・実施時刻・記録者・再送比較用ハッシュを保持し、同じトランザクションで更新します。`suspensions`・`notice_records`・`followup_cases`を分け、`idempotency_records`に初回応答を保存します。`job_runs`は定期処理の成否を記録する補助テーブルです。
 
 Vite起動中の`/qa.html`は360・390・1280pxのiframe表示を比較する開発専用ページです。`?route=/desk`等で確認先を選べます。配布ビルドには含めません。これは実機スマートフォン試験の代わりにはなりません。
+
+## 通信競合・再送・一覧整合性の改善（2026年10月18日）
+
+ログイン状態は認証の世代と確認要求の順番を照合し、ログアウトや別アカウントへの切替より前の応答を無視します。ログイン・ログアウト中の画面復帰では確認要求を増やしません。ログアウトの通信失敗時はエラーを表示し、再試行できます。
+
+休止受付・本人連絡では、同じフォーム内の結果不明の送信について、HTTPメソッド・対象・送信内容ごとに再送キーを保持します。入力をA→B→Aと変更しても元のAを再送できます。成功を確認した内容の次の送信は新しい操作として扱います。ページ離脱やログアウト後の復元は行いません。
+
+窓口・現場の訪問一覧は、訪問・休止・案件・報告を同一のREPEATABLE READトランザクションから読み取ります。取得中に別の利用者が更新しても、同じ応答に更新前後の状態を混在させません。
+
+APIの想定外エラーは標準エラー出力にJSONで記録します。`request_id`を応答の同名項目または`X-Request-ID`と照合できます。記録項目はメソッド・ルートパターン・ステータス・エラー分類、MySQLの場合は番号・SQLSTATEです。SQL文・エラーメッセージ原文・本文・Cookie・クエリ文字列は記録しません。ログ分類は原因調査の入口であり、SQLの詳細は含みません。
+
+追加の再現条件と確認結果は[通信競合等の修正検証](docs/review/concurrency_fixes_verification.md)を参照してください。APIのURL・JSON形式・DBスキーマは変更していません。

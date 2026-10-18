@@ -122,6 +122,28 @@ type VisitFilter struct {
 }
 
 func (s Store) Visits(ctx context.Context, role string, accountID int64, f VisitFilter, now time.Time) (any, error) {
+	return s.visitSnapshot(ctx, func(q queryer) (any, error) {
+		return readVisits(ctx, q, role, accountID, f, now)
+	})
+}
+
+func (s Store) visitSnapshot(ctx context.Context, read func(queryer) (any, error)) (any, error) {
+	tx, err := s.DB.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	out, err := read(tx)
+	if err != nil {
+		return nil, err
+	}
+	if err = tx.Commit(); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func readVisits(ctx context.Context, q queryer, role string, accountID int64, f VisitFilter, now time.Time) (any, error) {
 	query := `SELECT v.id,v.household_id,h.label,DATE_FORMAT(v.visit_date,'%Y-%m-%d'),v.waste_type,v.schedule_status,v.result,v.performed_at,
  v.assigned_to,h.building_address,h.room,h.collection_point,h.work_notes,h.no_waste_action,h.address_verified
  FROM visits v JOIN households h ON h.id=v.household_id WHERE 1=1`
@@ -142,7 +164,7 @@ func (s Store) Visits(ctx context.Context, role string, accountID int64, f Visit
 		query += " AND v.household_id=?"
 		args = append(args, f.HouseholdID)
 	}
-	rows, err := s.DB.QueryContext(ctx, query+" ORDER BY v.visit_date,v.id", args...)
+	rows, err := q.QueryContext(ctx, query+" ORDER BY v.visit_date,v.id", args...)
 	if err != nil {
 		return nil, err
 	}
@@ -174,10 +196,10 @@ func (s Store) Visits(ctx context.Context, role string, accountID int64, f Visit
 	}
 	if role == "field" {
 		for i := range field {
-			if _, _, err = metadata(ctx, s.DB, &field[i].PublicVisit); err != nil {
+			if _, _, err = metadata(ctx, q, &field[i].PublicVisit); err != nil {
 				return nil, err
 			}
-			field[i].Report, err = report(ctx, s.DB, field[i].ID, accountID)
+			field[i].Report, err = report(ctx, q, field[i].ID, accountID)
 			if err != nil {
 				return nil, err
 			}
@@ -186,11 +208,11 @@ func (s Store) Visits(ctx context.Context, role string, accountID int64, f Visit
 	}
 	filtered := []DeskVisit{}
 	for i := range desk {
-		desk[i].PendingIDs, desk[i].UndeliveredIDs, err = metadata(ctx, s.DB, &desk[i].PublicVisit)
+		desk[i].PendingIDs, desk[i].UndeliveredIDs, err = metadata(ctx, q, &desk[i].PublicVisit)
 		if err != nil {
 			return nil, err
 		}
-		desk[i].Report, err = report(ctx, s.DB, desk[i].ID, 0)
+		desk[i].Report, err = report(ctx, q, desk[i].ID, 0)
 		if err != nil {
 			return nil, err
 		}
