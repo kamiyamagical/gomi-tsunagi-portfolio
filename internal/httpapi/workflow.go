@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"bytes"
 	"database/sql"
 	"encoding/json"
 	"gomi-support/internal/auth"
@@ -17,12 +18,48 @@ func body[T any](w http.ResponseWriter, r *http.Request) (T, error) {
 		return in, &workflow.Problem{Status: 400, Message: "JSON形式で送信してください。"}
 	}
 	d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16*1024))
-	d.DisallowUnknownFields()
-	if err := d.Decode(&in); err != nil {
+	var raw json.RawMessage
+	if err := d.Decode(&raw); err != nil {
 		return in, &workflow.Problem{Status: 400, Message: "入力を読み取れません。日時・文字数・項目名を確認してください。"}
 	}
 	if d.Decode(&struct{}{}) != io.EOF {
 		return in, &workflow.Problem{Status: 400, Message: "入力を読み取れません。"}
+	}
+	// Go's decoder treats missing fields and JSON null as zero values. Keep
+	// these distinct from explicit empty strings/false as required by OpenAPI.
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil || fields == nil {
+		return in, &workflow.Problem{Status: 400, Message: "JSONオブジェクトを指定してください。"}
+	}
+	var required []string
+	nullable := ""
+	switch any(in).(type) {
+	case workflow.SuspendInput:
+		required = []string{"visit_id", "requester_type", "received_method", "received_at"}
+	case workflow.DecisionInput:
+		required = []string{"status", "expected_version"}
+	case workflow.NoticeInput:
+		required = []string{"recipient", "method", "outcome", "delivery_confirmed", "contacted_at"}
+	case workflow.ReportInput:
+		required = []string{"result", "performed_at", "reason", "note", "request_followup"}
+		nullable = "performed_at"
+	case workflow.CloseInput:
+		required = []string{"status", "expected_version", "resolution"}
+	}
+	for _, name := range required {
+		if _, exists := fields[name]; !exists {
+			return in, &workflow.Problem{Status: 400, Message: "必須項目が不足しています。"}
+		}
+	}
+	for name, value := range fields {
+		if name != nullable && bytes.Equal(bytes.TrimSpace(value), []byte("null")) {
+			return in, &workflow.Problem{Status: 400, Message: "nullを指定できない項目があります。"}
+		}
+	}
+	typed := json.NewDecoder(bytes.NewReader(raw))
+	typed.DisallowUnknownFields()
+	if err := typed.Decode(&in); err != nil {
+		return in, &workflow.Problem{Status: 400, Message: "入力を読み取れません。日時・文字数・項目名を確認してください。"}
 	}
 	return in, nil
 }

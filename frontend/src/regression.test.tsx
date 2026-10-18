@@ -155,3 +155,55 @@ describe('idempotent form retries', () => {
     await waitFor(() => expect(result.current.busy).toBe(false));
   });
 });
+
+
+describe('public home', () => {
+  it('shows the public home without any API request, even when the backend is unavailable', () => {
+    history.replaceState(null, '', '/');
+    const fetch = vi.fn(() => Promise.reject(new Error('offline')));
+    vi.stubGlobal('fetch', fetch);
+    render(<App/>);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('ごみ出しの支援を、');
+    expect(screen.getByText('支援を受けるご本人のスマートフォンやアカウントは必要ありません。')).toBeTruthy();
+    expect(screen.getByRole('link', { name: '利用者ログイン' }).getAttribute('href')).toBe('/login');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it('keeps the login screen and its return link available', async () => {
+    history.replaceState(null, '', '/login');
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(json({ message: 'unauthorized' }, 401))));
+    render(<App/>);
+    await screen.findByRole('button', { name: 'ログイン' });
+    expect(screen.getByRole('link', { name: '← トップページへ' }).getAttribute('href')).toBe('/');
+    expect(location.pathname).toBe('/login');
+  });
+});
+
+describe('visit labels distinguish future plans from missing reports', () => {
+  it('uses Japan dates and preserves recorded results and suspended state', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-18T15:30:00Z')); // Oct 19 in Japan.
+    try {
+      history.replaceState(null, '', '/supporter?household=8');
+      const visit = (id: number, visit_date: string, extra = {}) => ({ id, household_id: 8, label: '架空世帯08', visit_date, waste_type: 'burnable', schedule_status: 'scheduled', result: null, performed_at: null, suspension_status: null, followup_status: null, schedule_report_mismatch: false, ...extra });
+      vi.stubGlobal('fetch', vi.fn((path: string) => Promise.resolve(json(
+        path === '/api/v1/session' ? { data: account() } :
+        path === '/api/v1/portal/households/8' ? { fetched_at: new Date().toISOString(), data: {
+          id: 8, label: '架空世帯08', next_visit: visit(1, '2026-10-20'), pending: [],
+          suspended: [visit(2, '2026-10-21', { schedule_status: 'suspended' })],
+          recent: [visit(3, '2026-10-19'), visit(4, '2026-10-18'), visit(5, '2026-10-16', { result: 'collected' })], desk_contact: '架空窓口',
+        } } : { items: [], fetched_at: new Date().toISOString() }
+      ))));
+      render(<App/>);
+      await screen.findByText('実施予定');
+      const cards = [...document.querySelectorAll('article')];
+      const card = (date: string) => cards.find(c => c.textContent?.includes(date))!.textContent!;
+      expect(card('2026-10-20')).toContain('実施予定');
+      expect(card('2026-10-20')).not.toContain('報告待ち');
+      expect(card('2026-10-19')).toContain('報告待ち');
+      expect(card('2026-10-18')).toContain('報告待ち');
+      expect(card('2026-10-16')).toContain('収集済み');
+      expect(card('2026-10-21')).toContain('実績なし');
+      expect(card('2026-10-21')).not.toContain('実施予定');
+    } finally { vi.useRealTimers(); }
+  });
+});

@@ -32,7 +32,7 @@ function RemoteStatus({ remote }: { remote: { data: { fetched_at: string } | nul
     {remote.data && <p className="timestamp">取得日時：{time(remote.data.fetched_at)}（日本時間）</p>}
     {remote.error && <div className="error" role="alert">{remote.error}{remote.data && <p>前回取得した情報です。最新の状態を確認できていません。</p>}</div>}</div>;
 }
-function VisitState({ v }: { v: PublicVisit }) { return <><span className={v.schedule_status === 'suspended' ? 'badge paused' : 'badge'}>{v.schedule_status === 'suspended' ? '休止確定' : '通常予定'}</span><span className="badge">{v.result ? resultNames[v.result] : v.schedule_status === 'suspended' ? '実績なし' : '報告待ち'}</span>{v.suspension_status === 'pending' && <span className="badge paused">休止申請：窓口で確認中</span>}{v.schedule_report_mismatch && <p className="warning">休止予定と実際の訪問が記録されています。{v.followup_status === 'closed' ? '確認結果を記録済み' : '窓口で確認中'}</p>}</>; }
+function VisitState({ v }: { v: PublicVisit }) { return <><span className={v.schedule_status === 'suspended' ? 'badge paused' : 'badge'}>{v.schedule_status === 'suspended' ? '休止確定' : '通常予定'}</span><span className="badge">{v.result ? resultNames[v.result] : v.schedule_status === 'suspended' ? '実績なし' : v.visit_date > today() ? '実施予定' : '報告待ち'}</span>{v.suspension_status === 'pending' && <span className="badge paused">休止申請：窓口で確認中</span>}{v.schedule_report_mismatch && <p className="warning">休止予定と実際の訪問が記録されています。{v.followup_status === 'closed' ? '確認結果を記録済み' : '窓口で確認中'}</p>}</>; }
 function Work({ data }: { data: FieldVisit | DeskHousehold }) { return <dl>
   <div><dt>住所・部屋</dt><dd>{data.building_address} {data.room}</dd></div><div><dt>合意した置き場所</dt><dd>{data.collection_point}</dd></div>
   <div><dt>作業上の注意</dt><dd>{data.work_notes}</dd></div><div><dt>ごみがない場合</dt><dd>{data.no_waste_action === 'contact_desk' ? '窓口へ確認依頼が必要です' : '結果のみの報告で構いません'}</dd></div>
@@ -44,7 +44,7 @@ function Login({ onLogin }: { onLogin: (name: string, password: string) => Promi
     try { await onLogin(name, password); setPassword(''); }
     catch(e) { setError(e instanceof Error ? e.message : 'ログインできませんでした。'); } finally { setBusy(false); }
   }
-  return <section className="login card"><p className="eyebrow">支援の予定と結果をつなぐ</p><h1>ログイン</h1><p>窓口・収集担当者・関係者の共通入口です。</p><form onSubmit={e => void submit(e)}>
+  return <section className="login card"><p><a href="/">← トップページへ</a></p><p className="eyebrow">支援の予定と結果をつなぐ</p><h1>ログイン</h1><p>窓口・収集担当者・関係者の共通入口です。</p><form onSubmit={e => void submit(e)}>
     <label>ログイン名<input autoComplete="username" value={name} onChange={e => setName(e.target.value)} required maxLength={100}/></label>
     <label>パスワード<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required maxLength={256}/></label>
     {error && <p role="alert" className="error">{error}</p>}<button className="primary" disabled={busy}>{busy ? '確認中…' : 'ログイン'}</button></form><p className="muted">支援を受けるご本人のアカウントは必要ありません。</p></section>;
@@ -103,9 +103,42 @@ function PortalDetail({ id }: { id: string }) { const remote=useRemote<Detail<Po
 function Supporter() { const remote=useRemote<List<Household>>('/portal/households'); const id=new URLSearchParams(location.search).get('household');if(id)return <PortalDetail id={id}/>;
   return <><p className="eyebrow">家族・関係者</p><h1>支援を受ける世帯を選択</h1><RemoteStatus remote={remote}/><div className="households">{remote.data?.items.map(h=><a key={h.id} href={`/supporter?household=${h.id}`}>{h.label}の予定と結果</a>)}</div>{remote.data?.items.length===0&&<p className="empty">現在、閲覧を許可された世帯はありません。</p>}</>;
 }
-export function App() {
+function AuthenticatedApp() {
   const { session, checking, error, busy, login, logout } = useAuthentication();
-  return <><header className="brand"><div className="container"><span className="brand-mark" aria-hidden="true">つ</span><span>ごみつなぎ</span>{session&&<div className="account"><span>{session.account.name}</span><button disabled={busy} onClick={()=>void logout()}>ログアウト</button></div>}</div></header><main className="container">{error&&<p className="error" role="alert">{error}</p>}{checking?<p>ログイン状態を確認しています…</p>:!session?<Login onLogin={login}/>:<SessionContext.Provider value={session}><div key={session.account.id}>{session.account.role==='desk'?<Desk/>:session.account.role==='field'?<Field/>:<Supporter/>}</div></SessionContext.Provider>}<footer>架空データを使用した検証環境です。</footer></main></>;
+  return <><header className="brand"><div className="container"><span className="brand-mark" aria-hidden="true">つ</span><a className="brand-link" href="/">ごみつなぎ</a>{session&&<div className="account"><span>{session.account.name}</span><button disabled={busy} onClick={()=>void logout()}>ログアウト</button></div>}</div></header><main className="container">{error&&<p className="error" role="alert">{error}</p>}{checking?<p>ログイン状態を確認しています…</p>:!session?<Login onLogin={login}/>:<SessionContext.Provider value={session}><div key={session.account.id}>{session.account.role==='desk'?<Desk/>:session.account.role==='field'?<Field/>:<Supporter/>}</div></SessionContext.Provider>}<footer>架空データを使用した検証環境です。</footer></main></>;
+}
+function PublicHome() {
+  return <>
+    <header className="brand"><div className="container"><span className="brand-mark" aria-hidden="true">つ</span><a className="brand-link" href="/">ごみつなぎ</a><a className="home-login" href="/login">ログイン</a></div></header>
+    <main className="container public-home">
+      <section className="home-hero" aria-labelledby="home-title">
+        <p className="eyebrow">ごみ出し支援サービス</p>
+        <h1 id="home-title">ごみ出しの支援を、<br/>人と人でつないでいく。</h1>
+        <p className="home-lead">ひとりでのごみ出しが難しい方のために。<br/>窓口・収集担当者・家族や関係者が、支援の予定と結果を共有します。</p>
+        <p className="home-assurance">支援を受けるご本人のスマートフォンやアカウントは必要ありません。</p>
+        <div className="home-actions"><a className="home-button" href="/login">利用者ログイン</a><a href="#how-it-works">支援の流れを見る ↓</a></div>
+      </section>
+      <section className="home-section" aria-labelledby="roles-title"><h2 id="roles-title">それぞれの立場から、支援をつなぐ</h2>
+        <div className="cards">
+          <article className="card"><p className="eyebrow">窓口</p><h3>予定と相談をまとめる</h3><p>本人と合意した支援計画を確認し、休止の相談や、対応が必要な報告を受け付けます。</p></article>
+          <article className="card"><p className="eyebrow">収集担当者</p><h3>担当の訪問を確認する</h3><p>訪問日と合意した置き場所を確認し、ごみの収集結果を記録します。</p></article>
+          <article className="card"><p className="eyebrow">家族・関係者</p><h3>予定と結果を見守る</h3><p>閲覧を許可された世帯の、次回の予定・休止日・最近の結果を確認できます。</p></article>
+        </div>
+      </section>
+      <section className="home-section" id="how-it-works" aria-labelledby="flow-title"><h2 id="flow-title">支援の流れ</h2>
+        <ol className="home-steps">
+          <li><h3>窓口と相談する</h3><p>支援の曜日やごみの置き場所、連絡方法を相談して決めます。</p></li>
+          <li><h3>合意した場所から収集する</h3><p>収集担当者が予定を確認して訪問し、結果を記録します。</p></li>
+          <li><h3>結果を共有し、必要な対応へ</h3><p>窓口と許可された家族・関係者が結果を確認。対応が必要なときは窓口が確認を進めます。</p></li>
+        </ol>
+      </section>
+      <aside className="notice"><h2>支援の相談・お休みの連絡について</h2><p>支援を受けている方は、事前に案内された窓口へご連絡ください。ご本人への連絡は、合意した方法で行います。</p><p>このサイトは架空データを使用した検証環境です。実際の支援申込みは受け付けていません。</p></aside>
+      <footer>ごみつなぎ · 支援の予定と結果をつなぐ</footer>
+    </main>
+  </>;
+}
+export function App() {
+  return location.pathname === '/' ? <PublicHome/> : <AuthenticatedApp/>;
 }
 const root = document.getElementById('root');
 if (root) createRoot(root).render(<StrictMode><App/></StrictMode>);
