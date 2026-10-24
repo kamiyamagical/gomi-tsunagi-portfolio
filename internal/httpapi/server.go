@@ -325,6 +325,13 @@ func New(reader CalendarReader, opts Options) http.Handler {
 	}))
 	mux.HandleFunc("GET /api/v1/visits", protect("desk,field", func(w http.ResponseWriter, r *http.Request, a auth.Account) {
 		f := views.VisitFilter{Date: r.URL.Query().Get("date"), Waiting: r.URL.Query().Get("waiting")}
+		f.Month = r.URL.Query().Get("month")
+		if f.Month != "" {
+			if _, err := time.Parse("2006-01", f.Month); err != nil || f.Date != "" {
+				writeError(w, r, 422, "invalid_date", "月をYYYY-MM形式で指定してください。日付との同時指定はできません。")
+				return
+			}
+		}
 		parseID := func(key string) (int64, error) {
 			raw := r.URL.Query().Get(key)
 			if raw == "" {
@@ -360,7 +367,7 @@ func New(reader CalendarReader, opts Options) http.Handler {
 				writeError(w, r, 422, "invalid_date", "日付をYYYY-MM-DD形式で指定してください。")
 				return
 			}
-		} else if a.Role == "field" || (f.Waiting == "" && f.HouseholdID == 0) {
+		} else if f.Month == "" && (a.Role == "field" || (f.Waiting == "" && f.HouseholdID == 0)) {
 			writeError(w, r, 422, "invalid_date", "日付を指定してください。")
 			return
 		}

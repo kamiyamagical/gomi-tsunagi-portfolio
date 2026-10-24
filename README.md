@@ -95,7 +95,7 @@ make api-check
 make integration-test
 ```
 
-`check` はGoテストとvet、`frontend-build` は型チェックとViteビルド、`api-check` はOpenAPI検証です。`integration-test` は専用の一時MySQLを127.0.0.1:13307で起動し、終了後に削除します。Dockerと空いている13307番が必要です。通常の `go test ./...` ではMySQL結合テストはスキップされます。
+`check` はGoテストとvet、`frontend-build` は型チェックとViteビルド、`api-check` はOpenAPI検証です。`integration-test` は実行ごとに独立した一時MySQLを起動し、終了後に削除します。Dockerが必要です。接続先は127.0.0.1の空きポートを自動割当し、実行時に表示します。複数の実行が重なってもDBを共有しません。同じ実行内のテストはデータを共有するため、パッケージを順番に実行します。通常の `go test ./...` ではMySQL結合テストはスキップされます。
 
 画面開発でホットリロードを使う場合のみ、API起動中に別ターミナルで `make frontend-dev` を実行し、[http://127.0.0.1:5173/](http://127.0.0.1:5173/) を開きます。Viteは `/api/v1` を8080番へ転送します。APIポートを変更する場合は `APP_ADDR` と `frontend/vite.config.ts` を合わせてください。
 

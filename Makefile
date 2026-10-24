@@ -1,5 +1,5 @@
 .PHONY: run build check db-up db-down db-status migrate import-calendar frontend-install frontend-dev frontend-check frontend-test frontend-build integration-test api-check
-run:
+run: frontend-build
 	go run ./cmd/server
 build:
 	go build -o bin/server ./cmd/server
@@ -57,8 +57,8 @@ clean-presentation-data:
 	go run ./cmd/clean-presentation-data -apply
 
 .PHONY: dev-preview
-dev-preview: frontend-build
-	DEV_ROLE_SWITCH=true APP_ADDR=127.0.0.1:8081 ALLOWED_ORIGINS=http://127.0.0.1:8081,http://localhost:8081 go run ./cmd/server
+# Compatibility alias: the application and role selector share port 8080.
+dev-preview: run
 
 .PHONY: municipal-demo-setup municipal-demo municipal-demo-stop municipal-status
 municipal-demo-setup:

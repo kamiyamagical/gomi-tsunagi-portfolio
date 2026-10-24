@@ -1,10 +1,19 @@
 import { useState } from 'react';
 import { type FieldVisit, type List } from './api';
-import { today, wasteName } from './display';
+import { today, visitDate, wasteName } from './display';
+import { VisitCalendar } from './visit-calendar';
 import { RemoteStatus, useRemote } from './remote';
 import { useSession } from './session';
 import { Assignee, VisitCards, VisitState, Work } from './visit-components';
 import { ReportForm } from './workflow';
+function FieldCalendar({ date, onSelect }: { date: string; onSelect: (date: string) => void }) {
+  const remote = useRemote<List<FieldVisit>>(`/visits?month=${date.slice(0, 7)}`);
+  return <section className="source" aria-label="自分の担当訪問カレンダー">
+    <h2>担当訪問のカレンダー</h2>
+    <RemoteStatus remote={remote} />
+    {remote.data && <VisitCalendar visits={remote.data.items} selectedDate={date} onSelectDate={onSelect} showDetails={false} compactSummary />}
+  </section>;
+}
 export function Field() {
   const { account } = useSession();
   const params = new URLSearchParams(location.search);
@@ -47,7 +56,7 @@ export function Field() {
             <input
               type="date"
               value={date}
-              onChange={(e) => setDate(e.target.value)}
+              onChange={(e) => { if (e.target.value) setDate(e.target.value); }}
             />
           </label>
           {date !== today() && (
@@ -55,6 +64,9 @@ export function Field() {
           )}
         </div>
       )}
+      {!id && <FieldCalendar date={date} onSelect={setDate} />}
+      <div id="field-daily-visits" className="calendar-details">
+      {!id && <h2 aria-live="polite">{visitDate(date)}の訪問予定・実績</h2>}
       <RemoteStatus remote={remote} />
       {id ? (
         items.map((v) => (
@@ -181,6 +193,7 @@ export function Field() {
           )}
         </>
       )}
+      </div>
     </>
   );
 }

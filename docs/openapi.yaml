@@ -584,6 +584,12 @@ paths:
       operationId: listVisits
       summary: deskは指定日の全件、fieldは自分の担当だけ。id指定で対象外は404。休止は未報告に含めない。
       parameters:
+        - name: month
+          in: query
+          description: カレンダー用の対象月。dateとの同時指定不可。fieldは自分の担当訪問のみ。
+          schema:
+            type: string
+            pattern: '^[0-9]{4}-(0[1-9]|1[0-2])$'
         - name: date
           in: query
           required: false
@@ -3385,12 +3391,18 @@ components:
       required:
         - id
         - label
+        - calendar_visits
         - next_visit
         - suspended
         - recent
         - desk_contact
         - pending
       properties:
+        calendar_visits:
+          type: array
+          description: 閲覧を許可された世帯の登録済み訪問。予定日を基準にカレンダー表示に使用する。
+          items:
+            $ref: '#/components/schemas/PublicVisit'
         id:
           type: integer
           format: int64

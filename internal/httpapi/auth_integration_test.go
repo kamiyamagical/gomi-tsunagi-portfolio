@@ -154,6 +154,33 @@ func TestMySQLAuthorization(t *testing.T) {
 			t.Fatalf("missing assigned display name: %s", path)
 		}
 	}
+	monthRes := req("GET", "/api/v1/visits?month=2026-10", "", field, "", "")
+	expect(monthRes, 200)
+	var monthItems struct {
+		Items []struct {
+			ID   int64  `json:"id"`
+			Date string `json:"visit_date"`
+		} `json:"items"`
+	}
+	if err := json.Unmarshal(monthRes.Body.Bytes(), &monthItems); err != nil {
+		t.Fatal(err)
+	}
+	if len(monthItems.Items) == 0 {
+		t.Fatal("empty assigned calendar")
+	}
+	for _, v := range monthItems.Items {
+		var owner int64
+		if err := db.QueryRow("SELECT assigned_to FROM visits WHERE id=?", v.ID).Scan(&owner); err != nil {
+			t.Fatal(err)
+		}
+		if owner != 3 || !strings.HasPrefix(v.Date, "2026-10-") {
+			t.Fatal("calendar scope", v)
+		}
+	}
+	expect(req("GET", "/api/v1/visits?month=2026-13", "", field, "", ""), 422)
+	expect(req("GET", "/api/v1/visits?month=2026-10&date=2026-10-19", "", field, "", ""), 422)
+	expect(req("GET", "/api/v1/visits?month=2026-10&household_id=2", "", field, "", ""), 403)
+	expect(req("GET", "/api/v1/visits?month=2026-10", "", family, "", ""), 403)
 	fieldRes := req("GET", "/api/v1/visits?date=2026-10-19", "", field, "", "")
 	expect(fieldRes, 200)
 	if !strings.Contains(fieldRes.Body.String(), schedule.InitialHouseholdNames[3]) || !strings.Contains(fieldRes.Body.String(), schedule.InitialHouseholdNames[5]) {
@@ -335,6 +362,10 @@ func TestMySQLAuthorization(t *testing.T) {
 	expect(w, 200)
 	var portal struct {
 		Data struct {
+			Calendar []struct {
+				Date        string `json:"visit_date"`
+				HouseholdID int64  `json:"household_id"`
+			} `json:"calendar_visits"`
 			Next struct {
 				Date string `json:"visit_date"`
 			} `json:"next_visit"`
@@ -348,6 +379,17 @@ func TestMySQLAuthorization(t *testing.T) {
 	}
 	if portal.Data.Next.Date != "2026-10-23" || len(portal.Data.Recent) != 10 || portal.Data.Recent[0].Date != "2026-10-19" || portal.Data.Recent[1].Date != "2026-10-12" {
 		t.Fatal("portal selection", w.Body.String())
+	}
+	oldVisit, futureVisit := false, false
+	for _, v := range portal.Data.Calendar {
+		if v.HouseholdID != 2 {
+			t.Fatal("calendar leaks another household")
+		}
+		oldVisit = oldVisit || v.Date == "2026-10-01"
+		futureVisit = futureVisit || v.Date > portal.Data.Next.Date
+	}
+	if !oldVisit || !futureVisit {
+		t.Fatal("calendar must include older history and visits beyond the next visit", w.Body.String())
 	}
 	expect(req("GET", "/api/v1/does-not-exist", "", "", "", ""), 404)
 	spa := req("GET", "/desk", "", "", "", "")

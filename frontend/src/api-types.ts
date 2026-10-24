@@ -92,6 +92,7 @@ export interface FieldVisit extends PublicVisit, WorkInfo {
 }
 
 export interface Portal extends Household {
+  calendar_visits?: PublicVisit[];
   pending: PublicVisit[];
   next_visit: PublicVisit | null;
   next_visits?: PublicVisit[];

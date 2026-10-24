@@ -63,7 +63,8 @@ type DeskVisit struct {
 	Unreported   bool    `json:"unreported"`
 }
 type Portal struct {
-	Pending []PublicVisit `json:"pending"`
+	CalendarVisits []PublicVisit `json:"calendar_visits"`
+	Pending        []PublicVisit `json:"pending"`
 	HouseholdSummary
 	NextVisits []PublicVisit `json:"next_visits"`
 	Next       *PublicVisit  `json:"next_visit"`
@@ -124,6 +125,7 @@ func (s Store) Household(ctx context.Context, id int64) (DeskHousehold, error) {
 }
 
 type VisitFilter struct {
+	Month           string
 	Date            string
 	ID, HouseholdID int64
 	Waiting         string
@@ -160,6 +162,11 @@ func readVisits(ctx context.Context, q queryer, role string, accountID int64, f 
 	if f.Date != "" {
 		query += " AND v.visit_date=?"
 		args = append(args, f.Date)
+	}
+	if f.Month != "" {
+		start, _ := time.Parse("2006-01", f.Month)
+		query += " AND v.visit_date>=? AND v.visit_date<?"
+		args = append(args, start.Format(time.DateOnly), start.AddDate(0, 1, 0).Format(time.DateOnly))
 	}
 	if role == "field" {
 		query += " AND v.assigned_to=?"
@@ -238,6 +245,7 @@ func readVisits(ctx context.Context, q queryer, role string, accountID int64, f 
 }
 func (s Store) Portal(ctx context.Context, accountID, id int64, now time.Time) (Portal, error) {
 	var p Portal
+	p.CalendarVisits = []PublicVisit{}
 	p.NextVisits = []PublicVisit{}
 	p.Recent = []PublicVisit{}
 	p.Pending = []PublicVisit{}
@@ -277,6 +285,7 @@ func (s Store) Portal(ctx context.Context, accountID, id int64, now time.Time) (
 		if _, _, err = metadata(ctx, tx, &v); err != nil {
 			return p, err
 		}
+		p.CalendarVisits = append(p.CalendarVisits, v)
 		if v.Date >= today && v.Status == "scheduled" && v.Result == nil {
 			copy := v
 			p.Next = &copy

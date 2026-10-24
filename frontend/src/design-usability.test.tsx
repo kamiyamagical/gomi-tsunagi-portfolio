@@ -358,3 +358,56 @@ it('prioritizes unreported visits and keeps reported suspended visits out of the
   await screen.findByRole('region', { name: 'これからの訪問予定' });
   expect(screen.queryByRole('heading', { name: '今日の報告待ち' })).toBeNull();
 });
+
+it('selects a field calendar day and keeps the report link on that date', async () => {
+  history.replaceState(null, '', '/field?date=2026-10-24');
+  const items = [
+    { id: 81, household_id: 1, label: '24日の担当世帯', visit_date: '2026-10-24', schedule_status: 'scheduled', result: null },
+    { id: 82, household_id: 2, label: '23日の担当世帯', visit_date: '2026-10-23', schedule_status: 'scheduled', result: 'collected' },
+  ];
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    const query = new URL(url, 'http://localhost').searchParams;
+    return new Response(JSON.stringify({ fetched_at: now, ...(url.endsWith('/session') ? {
+      data: { account: { id: 3, role: 'field', name: '収集担当' }, csrf_token: 'test' },
+    } : { items: url.includes('/visits?') ? query.has('month') ? items : items.filter(v => v.visit_date === query.get('date')) : [] }) }));
+  }));
+  render(<App />);
+  fireEvent.click(await screen.findByRole('button', { name: /2026年10月23日/ }));
+  expect(await screen.findByText('23日の担当世帯')).toBeTruthy();
+  expect(screen.queryByText('24日の担当世帯')).toBeNull();
+  expect(screen.getByRole('link', { name: '報告内容を確認 →' }).getAttribute('href')).toBe('/field?date=2026-10-23&visit=82');
+  expect((screen.getByLabelText('担当日') as HTMLInputElement).value).toBe('2026-10-23');
+});
+
+it('filters the desk calendar and daily visits by owner and preserves the owner across dates', async () => {
+  const month = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }).slice(0, 7);
+  const rows = [
+    { ...visit(91, 3, '同名担当'), visit_date: `${month}-01` },
+    { ...visit(92, 4, '同名担当'), visit_date: `${month}-01` },
+    { ...visit(93, 3, '同名担当'), visit_date: `${month}-02` },
+    { ...visit(94, null, null), visit_date: `${month}-02` },
+  ];
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    const q = new URL(url, 'http://localhost').searchParams;
+    return new Response(JSON.stringify({ fetched_at: now, import: { last_run_status: 'success', stale: false }, ...(url.endsWith('/session') ? {
+      data: { account: { id: 1, role: 'desk', name: '窓口' }, csrf_token: 'test' },
+    } : { items: url.includes('/visits?') && !q.has('waiting') ? q.has('month') ? rows.filter(v => v.visit_date.startsWith(q.get('month')!)) : rows.filter(v => v.visit_date === q.get('date')) : [] }) }));
+  }));
+  render(<App />);
+  await screen.findByRole('option', { name: '同名担当（ID：3）' });
+  fireEvent.change(screen.getByLabelText('収集担当者'), { target: { value: '3' } });
+  const calendar = screen.getByRole('group', { name: `${Number(month.slice(0, 4))}年${Number(month.slice(5))}月` });
+  fireEvent.click(within(calendar).getByRole('button', { name: /月1日.*1件/ }));
+  await screen.findByText('テスト世帯91');
+  expect(screen.queryByText('テスト世帯92')).toBeNull();
+  fireEvent.click(within(calendar).getByRole('button', { name: /月2日.*1件/ }));
+  await screen.findByText('テスト世帯93');
+  expect(screen.queryByText('テスト世帯94')).toBeNull();
+  expect((screen.getByLabelText('収集担当者') as HTMLSelectElement).value).toBe('3');
+  fireEvent.change(screen.getByLabelText('収集担当者'), { target: { value: 'unassigned' } });
+  expect(screen.getByText('テスト世帯94')).toBeTruthy();
+  expect(screen.queryByText('テスト世帯93')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: /^翌月$/ }));
+  await screen.findByRole('button', { name: /月1日.*0件/ });
+  expect((screen.getByLabelText('収集担当者') as HTMLSelectElement).value).toBe('unassigned');
+});

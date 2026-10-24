@@ -8,7 +8,7 @@ import {
   type List,
   type Rules,
 } from './api';
-import { days, time, today } from './display';
+import { days, time, today, visitDate } from './display';
 import { CasePage, CaseQueues, CasesPage } from './followup';
 import {
   HouseholdEditor,
@@ -18,6 +18,7 @@ import {
 } from './management';
 import { RemoteStatus, useRemote } from './remote';
 import { Assignee, VisitCards, Work } from './visit-components';
+import { VisitCalendar } from './visit-calendar';
 import {
   DecisionForm,
   NoticeForm,
@@ -109,9 +110,9 @@ export function DeskDetail({ id }: { id: string }) {
           <section className="source">
             <h2>この世帯の訪問と休止</h2>
             <RemoteStatus remote={planned} />
-            <VisitCards visits={planned.data?.items || []}>
+            {planned.data && <VisitCalendar key={id} visits={planned.data.items}>
               {(v) => <SuspensionLinks v={v as DeskVisit} />}
-            </VisitCards>
+            </VisitCalendar>}
             <SuspendForm household={h.id} visits={planned.data?.items || []} />
           </section>
           <section className="source">
@@ -246,6 +247,7 @@ export function Desk() {
   const [householdAssignee, setHouseholdAssignee] = useState('all');
   const households = useRemote<List<Household>>('/households');
   const visits = useRemote<List<DeskVisit>>(`/visits?date=${date}`);
+  const calendar = useRemote<List<DeskVisit>>(`/visits?month=${date.slice(0, 7)}`);
   const rules = useRemote<Rules>('/collection-rules');
   const pending = useRemote<List<DeskVisit>>('/visits?waiting=pending');
   const undelivered = useRemote<List<DeskVisit>>('/visits?waiting=undelivered');
@@ -291,7 +293,7 @@ export function Desk() {
           p.assigned_name || `担当者 #${p.assigned_to}`,
         );
   const visitOwners = new Map<number, string>();
-  for (const v of items)
+  for (const v of [...(calendar.data?.items || []), ...items])
     if (v.assigned_to !== null)
       visitOwners.set(
         v.assigned_to,
@@ -308,12 +310,12 @@ export function Desk() {
           matchesOwner(p.assigned_to, householdAssignee),
         )),
   );
-  const visible = items.filter(
-    (v) =>
+  const matchesVisit = (v: DeskVisit) =>
       (filter === 'all' ||
         (filter === 'unassigned' ? v.assigned_to === null : v.unreported)) &&
-      matchesOwner(v.assigned_to, assignee),
-  );
+      matchesOwner(v.assigned_to, assignee);
+  const visible = items.filter(matchesVisit);
+  const calendarVisits = (calendar.data?.items || []).filter(matchesVisit);
   return (
     <>
       <p className="eyebrow">窓口 / ワークスペース</p>
@@ -389,7 +391,7 @@ export function Desk() {
             <h2>日付別の訪問</h2>
           </div>
           <span className="section-count">
-            {visits.data ? items.length : '—'}件
+            {visits.data ? visible.length : '—'}件
           </span>
         </div>
         <div className="filter-bar">
@@ -399,8 +401,7 @@ export function Desk() {
               type="date"
               value={date}
               onChange={(e) => {
-                setDate(e.target.value);
-                setAssignee('all');
+                if (e.target.value) setDate(e.target.value);
               }}
             />
           </label>
@@ -412,6 +413,9 @@ export function Desk() {
             >
               <option value="all">すべての担当者</option>
               <option value="unassigned">未割当</option>
+              {assignee !== 'all' && assignee !== 'unassigned' && !visitOwners.has(Number(assignee)) && (
+                <option value={assignee}>担当者ID：{assignee}（この月の訪問なし）</option>
+              )}
               {Array.from(visitOwners, ([id, name]) => (
                 <option key={id} value={id}>
                   {name}（ID：{id}）
@@ -428,16 +432,22 @@ export function Desk() {
             </select>
           </label>
         </div>
+        <h3>世帯全体の訪問カレンダー</h3>
+        <p className="section-description">閲覧対象の世帯の訪問を表示します。収集担当者と訪問の絞り込みは、カレンダーと下の一覧の両方に反映されます。</p>
+        <RemoteStatus remote={calendar} />
+        {calendar.data && <VisitCalendar visits={calendarVisits} selectedDate={date} onSelectDate={setDate} showDetails={false} compactSummary detailsTargetId="desk-selected-visits" />}
+        <div id="desk-selected-visits" className="calendar-details">
+        <h3 aria-live="polite">{visitDate(date)}の訪問予定・実績</h3>
         <RemoteStatus remote={visits} />
         <div className="summary">
           <span>
-            全体 <strong>{visits.data ? items.length : '—'}</strong>件
+            表示対象 <strong>{visits.data ? visible.length : '—'}</strong>件
           </span>
           <span>
             未割当{' '}
             <strong>
               {visits.data
-                ? items.filter((v) => v.assigned_to === null).length
+                ? visible.filter((v) => v.assigned_to === null).length
                 : '—'}
             </strong>
             件
@@ -445,7 +455,7 @@ export function Desk() {
           <span>
             未報告{' '}
             <strong>
-              {visits.data ? items.filter((v) => v.unreported).length : '—'}
+              {visits.data ? visible.filter((v) => v.unreported).length : '—'}
             </strong>
             件
           </span>
@@ -467,6 +477,7 @@ export function Desk() {
             </VisitCards>
           </>
         )}
+        </div>
       </section>
       <section className="source" id="household-search">
         <p className="eyebrow">HOUSEHOLDS</p>

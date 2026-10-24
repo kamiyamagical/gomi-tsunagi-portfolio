@@ -8,7 +8,8 @@ import {
 import { resultNames, time, today, visitDate, wasteName } from './display';
 import { RemoteStatus, useRemote } from './remote';
 import { VisitState } from './visit-components';
-export function ResultExplanation({ v }: { v: PublicVisit }) {
+import { VisitCalendar } from './visit-calendar';
+export function ResultExplanation({ v, showPerformedAt = true }: { v: PublicVisit; showPerformedAt?: boolean }) {
   const explanation =
     v.result === 'collected'
       ? '収集したことが報告されています。'
@@ -26,7 +27,7 @@ export function ResultExplanation({ v }: { v: PublicVisit }) {
   return (
     <>
       <p>{explanation}</p>
-      {v.performed_at && (
+      {showPerformedAt && v.performed_at && (
         <p className="section-description">
           実施日時：{time(v.performed_at)}（日本時間）
         </p>
@@ -206,6 +207,16 @@ export function PortalDetail({
           </p>
         </section>
       )}
+      <section className="source" aria-labelledby="portal-calendar-title">
+        <h2 id="portal-calendar-title">回収予定と実績のカレンダー</h2>
+        {p.calendar_visits ? (
+          <VisitCalendar key={id} visits={p.calendar_visits}>
+            {(v) => <ResultExplanation v={v} showPerformedAt={false} />}
+          </VisitCalendar>
+        ) : (
+          <p className="notice">カレンダーの情報を取得できません。表示を更新してもう一度お試しください。</p>
+        )}
+      </section>
       <section className="source" id="portal-history">
         <div className="section-heading">
           <h2>最近の訪問履歴</h2>
