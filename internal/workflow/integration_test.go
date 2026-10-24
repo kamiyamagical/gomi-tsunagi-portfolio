@@ -37,7 +37,7 @@ func TestMySQLWorkflow(t *testing.T) {
 	if err = database.Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
-	for _, table := range []string{"idempotency_records", "notice_records", "suspensions", "followup_cases", "visit_reports", "sessions", "job_runs", "visits", "household_access_grants", "support_plans", "households", "accounts", "import_runs", "collection_rules", "calendar_datasets"} {
+	for _, table := range []string{"plan_revisions", "account_municipalities", "idempotency_records", "notice_records", "suspensions", "followup_case_events", "followup_cases", "visit_reports", "sessions", "job_runs", "visits", "household_access_grants", "support_plans", "households", "accounts", "import_runs", "collection_rules", "calendar_datasets"} {
 		if _, err = db.Exec("DELETE FROM " + table); err != nil {
 			t.Fatal(err)
 		}
@@ -88,6 +88,7 @@ func TestMySQLWorkflow(t *testing.T) {
 			t.Fatalf("want status %d got %v", want, err)
 		}
 	}
+	exec("UPDATE accounts SET active=TRUE WHERE role='desk'")
 	future := visit(1, "2026-10-26")
 	in := SuspendInput{future, "resident", "", "phone", now}
 	receipt, err := s.Suspend(ctx, 1, 1, "create-1", in, now)
@@ -254,7 +255,7 @@ func TestMySQLWorkflow(t *testing.T) {
 		wg.Add(1)
 		go func(actor int64) {
 			defer wg.Done()
-			_, e := s.Close(ctx, actor, caseID, CloseInput{"closed", 1, "本人に確認し、次回は合意場所へ準備することを確認"}, otherDay)
+			_, e := s.Close(ctx, actor, caseID, "close-race", CloseInput{"closed", 1, "本人に確認し、次回は合意場所へ準備することを確認"}, otherDay)
 			errs <- e
 		}(int64(i))
 	}
@@ -277,6 +278,8 @@ func TestMySQLWorkflow(t *testing.T) {
 	if count("SELECT COUNT(*) FROM followup_cases WHERE id=? AND status='closed' AND closed_by IN (1,2)", caseID) != 1 {
 		t.Fatal("reopened case")
 	}
+	// This workflow fixture explicitly authorizes household 6; demo seeds do not.
+	exec("INSERT INTO household_access_grants(account_id,household_id,active,approved_at) VALUES(5,6,TRUE,?)", otherDay)
 	portal, err := vstore.Portal(ctx, 5, 6, otherDay)
 	if err != nil {
 		t.Fatal(err)

@@ -7,23 +7,36 @@ import (
 	"fmt"
 	"time"
 
+	"gomi-support/internal/access"
 	"gomi-support/internal/database"
+	"gomi-support/internal/municipal"
 )
 
 var Tokyo = time.FixedZone("Asia/Tokyo", 9*60*60)
 
 type Plan struct {
-	ConfirmedWeekdays []int  `json:"confirmed_public_weekdays"`
-	CurrentWeekdays   []int  `json:"current_public_weekdays"`
-	ID                int64  `json:"id"`
-	HouseholdID       int64  `json:"household_id"`
-	Label             string `json:"label"`
-	District          string `json:"district"`
-	Weekdays          []int  `json:"agreed_weekdays"`
-	ValidFrom         string `json:"valid_from"`
-	ValidUntil        string `json:"valid_until_exclusive"`
-	AssignedTo        *int64 `json:"assigned_to"`
-	NeedsReview       bool   `json:"needs_review"`
+	MunicipalityCode   string                `json:"municipality_code"`
+	WasteType          string                `json:"waste_type"`
+	CategoryLabel      string                `json:"category_label"`
+	AreaKey            string                `json:"area_key"`
+	Recurrence         *municipal.Recurrence `json:"recurrence"`
+	MunicipalDatasetID *int64                `json:"municipal_dataset_id"`
+	PublicStatus       string                `json:"public_status"`
+	Version            int                   `json:"version"`
+	AgreementNote      string                `json:"agreement_note"`
+
+	ConfirmedWeekdays []int   `json:"confirmed_public_weekdays"`
+	CurrentWeekdays   []int   `json:"current_public_weekdays"`
+	ID                int64   `json:"id"`
+	HouseholdID       int64   `json:"household_id"`
+	Label             string  `json:"label"`
+	District          string  `json:"district"`
+	Weekdays          []int   `json:"agreed_weekdays"`
+	ValidFrom         string  `json:"valid_from"`
+	ValidUntil        string  `json:"valid_until_exclusive"`
+	AssignedName      *string `json:"assigned_name"`
+	AssignedTo        *int64  `json:"assigned_to"`
+	NeedsReview       bool    `json:"needs_review"`
 }
 
 // Dates intersects [today,today+28) with [validFrom,validUntil); holidays do not shift dates.
@@ -69,37 +82,114 @@ type Store struct{ DB *sql.DB }
 
 // Plans compares the confirmed public weekdays, not the individually agreed weekdays.
 func (s Store) Plans(ctx context.Context) ([]Plan, error) {
+	predicate, args := access.Scope(ctx, "h")
 	rows, err := s.DB.QueryContext(ctx, `SELECT p.id,p.household_id,h.label,h.district,p.weekdays,
- DATE_FORMAT(p.valid_from,'%Y-%m-%d'),DATE_FORMAT(p.valid_until,'%Y-%m-%d'),p.assigned_to,
- NOT (old.weekdays = current_rule.weekdays), old.weekdays, current_rule.weekdays
- FROM support_plans p JOIN households h ON h.id=p.household_id
- JOIN calendar_datasets active ON active.active_slot=1
- JOIN collection_rules old ON old.dataset_id=p.confirmed_dataset_id AND old.district=h.district AND old.waste_type=p.waste_type
- JOIN collection_rules current_rule ON current_rule.dataset_id=active.id AND current_rule.district=h.district AND current_rule.waste_type=p.waste_type
- ORDER BY p.id`)
+ DATE_FORMAT(p.valid_from,'%Y-%m-%d'),DATE_FORMAT(p.valid_until,'%Y-%m-%d'),p.assigned_to,a.display_name,
+ h.municipality_code,p.waste_type,p.category_label,p.area_key,p.recurrence,p.municipal_dataset_id,p.version,p.agreement_note,p.confirmed_dataset_id
+ FROM support_plans p JOIN households h ON h.id=p.household_id LEFT JOIN accounts a ON a.id=p.assigned_to WHERE `+predicate+` ORDER BY p.id`, args...)
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-	plans := []Plan{}
+	out := []Plan{}
+	legacy := map[int64]*int64{}
 	for rows.Next() {
 		var p Plan
-		var days, confirmed, current []byte
-		if err := rows.Scan(&p.ID, &p.HouseholdID, &p.Label, &p.District, &days, &p.ValidFrom, &p.ValidUntil, &p.AssignedTo, &p.NeedsReview, &confirmed, &current); err != nil {
+		var days, rec []byte
+		var old *int64
+		if err = rows.Scan(&p.ID, &p.HouseholdID, &p.Label, &p.District, &days, &p.ValidFrom, &p.ValidUntil, &p.AssignedTo, &p.AssignedName, &p.MunicipalityCode, &p.WasteType, &p.CategoryLabel, &p.AreaKey, &rec, &p.MunicipalDatasetID, &p.Version, &p.AgreementNote, &old); err != nil {
+			rows.Close()
 			return nil, err
 		}
-		if err := json.Unmarshal(days, &p.Weekdays); err != nil {
+		if err = json.Unmarshal(days, &p.Weekdays); err != nil {
+			rows.Close()
 			return nil, err
 		}
-		if err := json.Unmarshal(confirmed, &p.ConfirmedWeekdays); err != nil {
-			return nil, err
+		if len(rec) > 0 {
+			if err = json.Unmarshal(rec, &p.Recurrence); err != nil {
+				rows.Close()
+				return nil, err
+			}
 		}
-		if err := json.Unmarshal(current, &p.CurrentWeekdays); err != nil {
-			return nil, err
-		}
-		plans = append(plans, p)
+		p.ConfirmedWeekdays = []int{}
+		p.CurrentWeekdays = []int{}
+		p.PublicStatus = "unverified"
+		out = append(out, p)
+		legacy[p.ID] = old
 	}
-	return plans, rows.Err()
+	err = rows.Err()
+	rows.Close()
+	if err != nil {
+		return nil, err
+	}
+	for i := range out {
+		p := &out[i]
+		if p.MunicipalDatasetID != nil {
+			old, e := (municipal.Store{DB: s.DB}).Document(ctx, *p.MunicipalDatasetID)
+			if e != nil {
+				p.NeedsReview = true
+				continue
+			}
+			var currentID int64
+			var reviewRequired bool
+			e = s.DB.QueryRowContext(ctx, "SELECT active_dataset_id,review_required OR EXISTS(SELECT 1 FROM municipal_datasets d WHERE d.source_id=municipal_sources.id AND d.status='pending') FROM municipal_sources WHERE id=?", old.SourceID).Scan(&currentID, &reviewRequired)
+			if e != nil {
+				p.NeedsReview = true
+				continue
+			}
+			current, e := (municipal.Store{DB: s.DB}).Document(ctx, currentID)
+			if e != nil {
+				return nil, e
+			}
+			before, ok1 := old.Find(p.AreaKey, p.WasteType)
+			after, ok2 := current.Find(p.AreaKey, p.WasteType)
+			p.NeedsReview = !ok1 || !ok2
+			p.PublicStatus = "verified"
+			if ok1 {
+				p.ConfirmedWeekdays = before.Schedule.Weekdays
+			}
+			if ok2 {
+				p.CurrentWeekdays = after.Schedule.Weekdays
+			}
+			if ok1 && ok2 {
+				a, _ := json.Marshal(before.Schedule.Canonical())
+				b, _ := json.Marshal(after.Schedule.Canonical())
+				p.NeedsReview = string(a) != string(b) || before.ScopeNote != after.ScopeNote || before.CategoryLabel != after.CategoryLabel
+			}
+			today := time.Now().In(Tokyo).Format(time.DateOnly)
+			if current.PeriodStatus == "not_stated" {
+				p.PublicStatus = "period_unknown"
+				p.NeedsReview = true
+			} else if today < current.ValidFrom || today >= current.ValidUntil {
+				p.PublicStatus = "out_of_period"
+				p.NeedsReview = true
+			}
+			if reviewRequired {
+				p.NeedsReview = true
+				p.PublicStatus = "review_required"
+			}
+			if !ok2 {
+				p.PublicStatus = "missing_rule"
+			}
+		} else if legacy[p.ID] != nil {
+			var before, after []byte
+			e := s.DB.QueryRowContext(ctx, `SELECT old.weekdays,current_rule.weekdays FROM collection_rules old JOIN calendar_datasets active ON active.active_slot=1 JOIN collection_rules current_rule ON current_rule.dataset_id=active.id AND current_rule.district=old.district AND current_rule.waste_type=old.waste_type WHERE old.dataset_id=? AND old.district=? AND old.waste_type=? LIMIT 1`, *legacy[p.ID], p.District, p.WasteType).Scan(&before, &after)
+			if e == nil {
+				if e = json.Unmarshal(before, &p.ConfirmedWeekdays); e != nil {
+					return nil, e
+				}
+				if e = json.Unmarshal(after, &p.CurrentWeekdays); e != nil {
+					return nil, e
+				}
+				p.NeedsReview = string(before) != string(after)
+				p.PublicStatus = "legacy"
+			} else if e == sql.ErrNoRows {
+				p.NeedsReview = true
+			} else {
+				return nil, e
+			}
+		}
+	}
+	return out, nil
 }
 
 func (s Store) Generate(ctx context.Context, now time.Time) (int64, error) {
@@ -113,25 +203,27 @@ func (s Store) Generate(ctx context.Context, now time.Time) (int64, error) {
 		return 0, err
 	}
 	defer tx.Rollback()
-	var active int64
-	if err = tx.QueryRowContext(ctx, "SELECT id FROM calendar_datasets WHERE active_slot=1").Scan(&active); err != nil {
-		return 0, err
-	}
-	rows, err := tx.QueryContext(ctx, `SELECT id,household_id,weekdays,DATE_FORMAT(valid_from,'%Y-%m-%d'),DATE_FORMAT(valid_until,'%Y-%m-%d'),assigned_to FROM support_plans ORDER BY id`)
+	rows, err := tx.QueryContext(ctx, `SELECT id,household_id,weekdays,DATE_FORMAT(valid_from,'%Y-%m-%d'),DATE_FORMAT(valid_until,'%Y-%m-%d'),assigned_to,waste_type,recurrence FROM support_plans ORDER BY id`)
 	if err != nil {
 		return 0, err
 	}
 	var plans []Plan
 	for rows.Next() {
 		var p Plan
-		var days []byte
-		if err = rows.Scan(&p.ID, &p.HouseholdID, &days, &p.ValidFrom, &p.ValidUntil, &p.AssignedTo); err != nil {
+		var days, rec []byte
+		if err = rows.Scan(&p.ID, &p.HouseholdID, &days, &p.ValidFrom, &p.ValidUntil, &p.AssignedTo, &p.WasteType, &rec); err != nil {
 			rows.Close()
 			return 0, err
 		}
 		if err = json.Unmarshal(days, &p.Weekdays); err != nil {
 			rows.Close()
 			return 0, err
+		}
+		if len(rec) > 0 {
+			if err = json.Unmarshal(rec, &p.Recurrence); err != nil {
+				rows.Close()
+				return 0, err
+			}
 		}
 		plans = append(plans, p)
 	}
@@ -142,14 +234,15 @@ func (s Store) Generate(ctx context.Context, now time.Time) (int64, error) {
 	}
 	var count int64
 	for _, p := range plans {
-		dates, err := Dates(now, p.Weekdays, p.ValidFrom, p.ValidUntil)
+		dates, err := PlanDates(now, p)
+
 		if err != nil {
 			return 0, err
 		}
 		for _, date := range dates {
 			// A duplicate performs no update: suspension, assignment and result remain untouched.
 			result, err := tx.ExecContext(ctx, `INSERT INTO visits (household_id,plan_id,waste_type,visit_date,assigned_to,created_at)
- VALUES (?,?,'burnable',?,?,?) ON DUPLICATE KEY UPDATE id=id`, p.HouseholdID, p.ID, date, p.AssignedTo, now.UTC())
+ VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE id=id`, p.HouseholdID, p.ID, p.WasteType, date, p.AssignedTo, now.UTC())
 			if err != nil {
 				return 0, err
 			}
@@ -161,4 +254,22 @@ func (s Store) Generate(ctx context.Context, now time.Time) (int64, error) {
 		}
 	}
 	return count, tx.Commit()
+}
+
+func PlanDates(now time.Time, p Plan) ([]string, error) {
+	if p.Recurrence == nil {
+		return Dates(now, p.Weekdays, p.ValidFrom, p.ValidUntil)
+	}
+	start := now.In(Tokyo).Format(time.DateOnly)
+	end := now.In(Tokyo).AddDate(0, 0, 28).Format(time.DateOnly)
+	if p.ValidFrom > start {
+		start = p.ValidFrom
+	}
+	if p.ValidUntil < end {
+		end = p.ValidUntil
+	}
+	if start >= end {
+		return []string{}, nil
+	}
+	return p.Recurrence.Between(start, end)
 }

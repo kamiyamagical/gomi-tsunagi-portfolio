@@ -60,15 +60,20 @@ export function useAuthentication() {
       document.removeEventListener('visibilitychange', visible);
     };
   }, [adopt, expire, invalidate]);
-  async function login(name: string, password: string) {
+  async function startSession(path: string, body: object, resetRoute = false) {
     if (changing.current) return;
     changing.current = true; setBusy(true);
     const generation = invalidate();
     try {
-      const r = await api<Detail<Session>>('/session', { method: 'POST', notifyUnauthorized: false, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login_name: name, password }) });
-      if (mounted.current && generation === authGeneration()) adopt(r.data);
+      const r = await api<Detail<Session>>(path, { method: 'POST', notifyUnauthorized: false, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (mounted.current && generation === authGeneration()) {
+        if (resetRoute) history.replaceState(null, '', `/${r.data.account.role}`);
+        adopt(r.data);
+      }
     } finally { changing.current = false; if (mounted.current) setBusy(false); }
   }
+  const login = (name: string, password: string) => startSession('/session', { login_name: name, password });
+  const switchAccount = (name: string) => startSession('/dev/session', { login_name: name }, true);
   async function logout() {
     if (!session || changing.current) return;
     changing.current = true; setBusy(true);
@@ -83,5 +88,5 @@ export function useAuthentication() {
       }
     } finally { changing.current = false; if (mounted.current) setBusy(false); }
   }
-  return { session, checking, error, busy, login, logout };
+  return { session, checking, error, busy, login, logout, switchAccount };
 }

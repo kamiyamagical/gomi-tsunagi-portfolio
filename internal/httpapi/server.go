@@ -14,8 +14,10 @@ import (
 	"strings"
 	"time"
 
+	"gomi-support/internal/access"
 	"gomi-support/internal/auth"
 	"gomi-support/internal/calendar"
+	"gomi-support/internal/municipal"
 	"gomi-support/internal/schedule"
 	"gomi-support/internal/views"
 	"gomi-support/internal/workflow"
@@ -30,6 +32,7 @@ type AuthStore interface {
 	Logout(context.Context, string) error
 }
 type Options struct {
+	DevAccounts  []DevAccount
 	DB           *sql.DB
 	Auth         AuthStore
 	Origins      []string
@@ -76,6 +79,59 @@ func New(reader CalendarReader, opts Options) http.Handler {
 		http.SetCookie(w, &http.Cookie{Name: cookieName, Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: opts.SecureCookie || r.TLS != nil, MaxAge: maxAge})
 	}
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { writeJSON(w, 200, map[string]string{"status": "ok"}) })
+	if len(opts.DevAccounts) > 0 {
+		mux.HandleFunc("GET /api/v1/dev/accounts", func(w http.ResponseWriter, r *http.Request) {
+			if !localDevelopmentRequest(r) {
+				http.NotFound(w, r)
+				return
+			}
+			envelope(w, "items", opts.DevAccounts)
+		})
+		mux.HandleFunc("POST /api/v1/dev/session", func(w http.ResponseWriter, r *http.Request) {
+			if !localDevelopmentRequest(r) {
+				http.NotFound(w, r)
+				return
+			}
+			if !allowed[r.Header.Get("Origin")] {
+				writeError(w, r, 403, "origin_forbidden", "接続元が許可されていません。")
+				return
+			}
+			var input struct {
+				LoginName string `json:"login_name"`
+			}
+			d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024))
+			d.DisallowUnknownFields()
+			if strings.Split(r.Header.Get("Content-Type"), ";")[0] != "application/json" || d.Decode(&input) != nil || d.Decode(&struct{}{}) != io.EOF {
+				writeError(w, r, 400, "invalid_json", "入力を読み取れません。")
+				return
+			}
+			var selected *DevAccount
+			for i := range opts.DevAccounts {
+				if opts.DevAccounts[i].LoginName == input.LoginName {
+					selected = &opts.DevAccounts[i]
+					break
+				}
+			}
+			if selected == nil {
+				writeError(w, r, 422, "invalid_input", "開発用の役割を選択してください。")
+				return
+			}
+			a, token, err := opts.Auth.Login(r.Context(), selected.LoginName, selected.Password, opts.Now())
+			if err != nil {
+				errResponse(w, r, err)
+				return
+			}
+			if old, e := r.Cookie(cookieName); e == nil {
+				if err = opts.Auth.Logout(r.Context(), old.Value); err != nil {
+					_ = opts.Auth.Logout(r.Context(), token)
+					errResponse(w, r, err)
+					return
+				}
+			}
+			setCookie(w, r, token, int(auth.Lifetime.Seconds()))
+			envelope(w, "data", map[string]any{"account": a, "csrf_token": auth.CSRF(token)})
+		})
+	}
 	mux.HandleFunc("/api/v1/session", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == "POST" {
 			if !allowed[r.Header.Get("Origin")] {
@@ -172,21 +228,57 @@ func New(reader CalendarReader, opts Options) http.Handler {
 					return
 				}
 			}
+			r = r.WithContext(access.With(r.Context(), a.ID, a.Role))
+			if raw := r.PathValue("id"); raw != "" && opts.DB != nil {
+				id, e := strconv.ParseInt(raw, 10, 64)
+				parts := strings.Split(strings.Trim(r.URL.Path, "/"), "/")
+				if e != nil || id < 1 {
+					errResponse(w, r, sql.ErrNoRows)
+					return
+				}
+				if len(parts) > 2 {
+					kind := parts[2]
+					if kind == "portal" {
+						kind = "households"
+					}
+					if e = access.Resource(r.Context(), opts.DB, kind, id); e != nil {
+						errResponse(w, r, e)
+						return
+					}
+				}
+			}
 			fn(w, r, a)
 		}
 	}
 	registerWorkflow(mux, opts, protect, errResponse, envelope)
+	registerManagement(mux, opts, protect, errResponse, envelope)
 	mux.HandleFunc("/api/v1/collection-rules", protect("desk", func(w http.ResponseWriter, r *http.Request, a auth.Account) {
 		if r.Method != "GET" {
 			writeError(w, r, 405, "method_not_allowed", "この操作は利用できません。")
 			return
 		}
 		res, err := reader.Current(r.Context(), opts.Now())
+		if errors.Is(err, calendar.ErrUnavailable) && opts.DB != nil {
+			res = calendar.Response{Items: []calendar.Rule{}, FetchedAt: opts.Now().UTC()}
+			err = nil
+		}
 		if err != nil {
 			errResponse(w, r, err)
 			return
 		}
-		writeJSON(w, 200, res)
+		if opts.DB == nil {
+			writeJSON(w, 200, res)
+			return
+		}
+		sources, e := (municipal.Store{DB: opts.DB}).Snapshots(r.Context(), opts.Now())
+		if e != nil {
+			errResponse(w, r, e)
+			return
+		}
+		writeJSON(w, 200, struct {
+			calendar.Response
+			Sources []municipal.Snapshot `json:"sources"`
+		}{res, sources})
 	}))
 	mux.HandleFunc("GET /api/v1/households", protect("desk", func(w http.ResponseWriter, r *http.Request, a auth.Account) {
 		items, err := store.Households(r.Context(), a.ID, false, r.URL.Query().Get("q"))
@@ -201,17 +293,20 @@ func New(reader CalendarReader, opts Options) http.Handler {
 		}
 		type Summary struct {
 			views.HouseholdSummary
-			NeedsReview bool `json:"needs_review"`
+			NeedsReview bool            `json:"needs_review"`
+			Plans       []schedule.Plan `json:"plans"`
 		}
 		out := []Summary{}
 		for _, h := range items {
 			needs := false
+			householdPlans := []schedule.Plan{}
 			for _, p := range plans {
-				if p.HouseholdID == h.ID && p.NeedsReview {
-					needs = true
+				if p.HouseholdID == h.ID {
+					householdPlans = append(householdPlans, p)
+					needs = needs || p.NeedsReview
 				}
 			}
-			out = append(out, Summary{h, needs})
+			out = append(out, Summary{h, needs, householdPlans})
 		}
 		envelope(w, "items", out)
 	}))

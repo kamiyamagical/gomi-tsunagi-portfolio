@@ -1,0 +1,2425 @@
+{
+  "municipality_code": "13105",
+  "source_id": "bunkyo-schedule",
+  "source_url": "https://www.city.bunkyo.lg.jp/documents/6059/syusyubi.csv",
+  "parser_version": "csv-v2",
+  "license": "CC BY 4.0",
+  "license_url": "https://www.city.bunkyo.lg.jp/b004/p006286.html",
+  "valid_from": "",
+  "valid_until_exclusive": "",
+  "coverage_note": "原本の33行から132件の地域・区分ルールを変換。建物・集積所は個別確認が必要。年末年始等の別途告知は未統合。",
+  "period_status": "not_stated",
+  "source_rows": 33,
+  "structure_hash": "strict-csv-13105",
+  "rules": [
+    {
+      "area_key": "75633353aaf87cd821886c2c",
+      "area_label": "後楽 / 1丁目",
+      "scope_note": "後楽 / 1丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 2 column 可燃ごみ（週2回）",
+      "original_text": "[\"後楽\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "75633353aaf87cd821886c2c",
+      "area_label": "後楽 / 1丁目",
+      "scope_note": "後楽 / 1丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 2 column 不燃ごみ（月2回）",
+      "original_text": "[\"後楽\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "75633353aaf87cd821886c2c",
+      "area_label": "後楽 / 1丁目",
+      "scope_note": "後楽 / 1丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 2 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"後楽\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "75633353aaf87cd821886c2c",
+      "area_label": "後楽 / 1丁目",
+      "scope_note": "後楽 / 1丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 2 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"後楽\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "90535f8faa8280fcceb11aa5",
+      "area_label": "後楽 / 2丁目",
+      "scope_note": "後楽 / 2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 3 column 可燃ごみ（週2回）",
+      "original_text": "[\"後楽\",\"2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "90535f8faa8280fcceb11aa5",
+      "area_label": "後楽 / 2丁目",
+      "scope_note": "後楽 / 2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 3 column 不燃ごみ（月2回）",
+      "original_text": "[\"後楽\",\"2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "90535f8faa8280fcceb11aa5",
+      "area_label": "後楽 / 2丁目",
+      "scope_note": "後楽 / 2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 3 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"後楽\",\"2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "90535f8faa8280fcceb11aa5",
+      "area_label": "後楽 / 2丁目",
+      "scope_note": "後楽 / 2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 3 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"後楽\",\"2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "fade049a1450bd9e0bbc9af1",
+      "area_label": "春日 / 1丁目",
+      "scope_note": "春日 / 1丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 4 column 可燃ごみ（週2回）",
+      "original_text": "[\"春日\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "fade049a1450bd9e0bbc9af1",
+      "area_label": "春日 / 1丁目",
+      "scope_note": "春日 / 1丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 4 column 不燃ごみ（月2回）",
+      "original_text": "[\"春日\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "fade049a1450bd9e0bbc9af1",
+      "area_label": "春日 / 1丁目",
+      "scope_note": "春日 / 1丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 4 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"春日\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "fade049a1450bd9e0bbc9af1",
+      "area_label": "春日 / 1丁目",
+      "scope_note": "春日 / 1丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 4 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"春日\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6b7c33ea9c192204a967983f",
+      "area_label": "春日 / 2丁目",
+      "scope_note": "春日 / 2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 5 column 可燃ごみ（週2回）",
+      "original_text": "[\"春日\",\"2丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6b7c33ea9c192204a967983f",
+      "area_label": "春日 / 2丁目",
+      "scope_note": "春日 / 2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 5 column 不燃ごみ（月2回）",
+      "original_text": "[\"春日\",\"2丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6b7c33ea9c192204a967983f",
+      "area_label": "春日 / 2丁目",
+      "scope_note": "春日 / 2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 5 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"春日\",\"2丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6b7c33ea9c192204a967983f",
+      "area_label": "春日 / 2丁目",
+      "scope_note": "春日 / 2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 5 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"春日\",\"2丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1efa964c0dbbeb17b7d35e30",
+      "area_label": "小石川 / 1丁目1～16番",
+      "scope_note": "小石川 / 1丁目1～16番",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 6 column 可燃ごみ（週2回）",
+      "original_text": "[\"小石川\",\"1丁目1～16番\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1efa964c0dbbeb17b7d35e30",
+      "area_label": "小石川 / 1丁目1～16番",
+      "scope_note": "小石川 / 1丁目1～16番",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 6 column 不燃ごみ（月2回）",
+      "original_text": "[\"小石川\",\"1丁目1～16番\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1efa964c0dbbeb17b7d35e30",
+      "area_label": "小石川 / 1丁目1～16番",
+      "scope_note": "小石川 / 1丁目1～16番",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 6 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"小石川\",\"1丁目1～16番\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1efa964c0dbbeb17b7d35e30",
+      "area_label": "小石川 / 1丁目1～16番",
+      "scope_note": "小石川 / 1丁目1～16番",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 6 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"小石川\",\"1丁目1～16番\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1c2341ee9313768952def853",
+      "area_label": "小石川 / 1丁目17～28番",
+      "scope_note": "小石川 / 1丁目17～28番",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 7 column 可燃ごみ（週2回）",
+      "original_text": "[\"小石川\",\"1丁目17～28番\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1c2341ee9313768952def853",
+      "area_label": "小石川 / 1丁目17～28番",
+      "scope_note": "小石川 / 1丁目17～28番",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 7 column 不燃ごみ（月2回）",
+      "original_text": "[\"小石川\",\"1丁目17～28番\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1c2341ee9313768952def853",
+      "area_label": "小石川 / 1丁目17～28番",
+      "scope_note": "小石川 / 1丁目17～28番",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 7 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"小石川\",\"1丁目17～28番\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1c2341ee9313768952def853",
+      "area_label": "小石川 / 1丁目17～28番",
+      "scope_note": "小石川 / 1丁目17～28番",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 7 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"小石川\",\"1丁目17～28番\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1fe63461ed8da182592761ba",
+      "area_label": "小石川 / 2・3丁目",
+      "scope_note": "小石川 / 2・3丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 8 column 可燃ごみ（週2回）",
+      "original_text": "[\"小石川\",\"2・3丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1fe63461ed8da182592761ba",
+      "area_label": "小石川 / 2・3丁目",
+      "scope_note": "小石川 / 2・3丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 8 column 不燃ごみ（月2回）",
+      "original_text": "[\"小石川\",\"2・3丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1fe63461ed8da182592761ba",
+      "area_label": "小石川 / 2・3丁目",
+      "scope_note": "小石川 / 2・3丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 8 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"小石川\",\"2・3丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1fe63461ed8da182592761ba",
+      "area_label": "小石川 / 2・3丁目",
+      "scope_note": "小石川 / 2・3丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 8 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"小石川\",\"2・3丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f4850d841ba6f5dea8b82914",
+      "area_label": "小石川 / 4丁目1～14番",
+      "scope_note": "小石川 / 4丁目1～14番",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 9 column 可燃ごみ（週2回）",
+      "original_text": "[\"小石川\",\"4丁目1～14番\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f4850d841ba6f5dea8b82914",
+      "area_label": "小石川 / 4丁目1～14番",
+      "scope_note": "小石川 / 4丁目1～14番",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 9 column 不燃ごみ（月2回）",
+      "original_text": "[\"小石川\",\"4丁目1～14番\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f4850d841ba6f5dea8b82914",
+      "area_label": "小石川 / 4丁目1～14番",
+      "scope_note": "小石川 / 4丁目1～14番",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 9 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"小石川\",\"4丁目1～14番\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f4850d841ba6f5dea8b82914",
+      "area_label": "小石川 / 4丁目1～14番",
+      "scope_note": "小石川 / 4丁目1～14番",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 9 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"小石川\",\"4丁目1～14番\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "038da758d30fd6379ee016dd",
+      "area_label": "小石川 / 4丁目15～22番",
+      "scope_note": "小石川 / 4丁目15～22番",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 10 column 可燃ごみ（週2回）",
+      "original_text": "[\"小石川\",\"4丁目15～22番\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "038da758d30fd6379ee016dd",
+      "area_label": "小石川 / 4丁目15～22番",
+      "scope_note": "小石川 / 4丁目15～22番",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 10 column 不燃ごみ（月2回）",
+      "original_text": "[\"小石川\",\"4丁目15～22番\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "038da758d30fd6379ee016dd",
+      "area_label": "小石川 / 4丁目15～22番",
+      "scope_note": "小石川 / 4丁目15～22番",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 10 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"小石川\",\"4丁目15～22番\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "038da758d30fd6379ee016dd",
+      "area_label": "小石川 / 4丁目15～22番",
+      "scope_note": "小石川 / 4丁目15～22番",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 10 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"小石川\",\"4丁目15～22番\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5ab3619f2f233df16cedf378",
+      "area_label": "小石川 / 5丁目",
+      "scope_note": "小石川 / 5丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 11 column 可燃ごみ（週2回）",
+      "original_text": "[\"小石川\",\"5丁目\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5ab3619f2f233df16cedf378",
+      "area_label": "小石川 / 5丁目",
+      "scope_note": "小石川 / 5丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 11 column 不燃ごみ（月2回）",
+      "original_text": "[\"小石川\",\"5丁目\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5ab3619f2f233df16cedf378",
+      "area_label": "小石川 / 5丁目",
+      "scope_note": "小石川 / 5丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 11 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"小石川\",\"5丁目\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5ab3619f2f233df16cedf378",
+      "area_label": "小石川 / 5丁目",
+      "scope_note": "小石川 / 5丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 11 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"小石川\",\"5丁目\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "aad2337686222a7d5d842568",
+      "area_label": "白山 / 1丁目",
+      "scope_note": "白山 / 1丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 12 column 可燃ごみ（週2回）",
+      "original_text": "[\"白山\",\"1丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "aad2337686222a7d5d842568",
+      "area_label": "白山 / 1丁目",
+      "scope_note": "白山 / 1丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 12 column 不燃ごみ（月2回）",
+      "original_text": "[\"白山\",\"1丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "aad2337686222a7d5d842568",
+      "area_label": "白山 / 1丁目",
+      "scope_note": "白山 / 1丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 12 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"白山\",\"1丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "aad2337686222a7d5d842568",
+      "area_label": "白山 / 1丁目",
+      "scope_note": "白山 / 1丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 12 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"白山\",\"1丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "529a089f0e981042824b1447",
+      "area_label": "白山 / 2・5丁目",
+      "scope_note": "白山 / 2・5丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 13 column 可燃ごみ（週2回）",
+      "original_text": "[\"白山\",\"2・5丁目\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "529a089f0e981042824b1447",
+      "area_label": "白山 / 2・5丁目",
+      "scope_note": "白山 / 2・5丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 13 column 不燃ごみ（月2回）",
+      "original_text": "[\"白山\",\"2・5丁目\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "529a089f0e981042824b1447",
+      "area_label": "白山 / 2・5丁目",
+      "scope_note": "白山 / 2・5丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 13 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"白山\",\"2・5丁目\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "529a089f0e981042824b1447",
+      "area_label": "白山 / 2・5丁目",
+      "scope_note": "白山 / 2・5丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 13 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"白山\",\"2・5丁目\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d21ae0a922381f47383ac23a",
+      "area_label": "白山 / 3・4丁目",
+      "scope_note": "白山 / 3・4丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 14 column 可燃ごみ（週2回）",
+      "original_text": "[\"白山\",\"3・4丁目\",\"水曜日・土曜日\",\"第1・第3金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d21ae0a922381f47383ac23a",
+      "area_label": "白山 / 3・4丁目",
+      "scope_note": "白山 / 3・4丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 14 column 不燃ごみ（月2回）",
+      "original_text": "[\"白山\",\"3・4丁目\",\"水曜日・土曜日\",\"第1・第3金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d21ae0a922381f47383ac23a",
+      "area_label": "白山 / 3・4丁目",
+      "scope_note": "白山 / 3・4丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 14 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"白山\",\"3・4丁目\",\"水曜日・土曜日\",\"第1・第3金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d21ae0a922381f47383ac23a",
+      "area_label": "白山 / 3・4丁目",
+      "scope_note": "白山 / 3・4丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 14 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"白山\",\"3・4丁目\",\"水曜日・土曜日\",\"第1・第3金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ef24cb76cecf38f74b42e569",
+      "area_label": "千石 / 1～4丁目",
+      "scope_note": "千石 / 1～4丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 15 column 可燃ごみ（週2回）",
+      "original_text": "[\"千石\",\"1～4丁目\",\"水曜日・土曜日\",\"第1・第3金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ef24cb76cecf38f74b42e569",
+      "area_label": "千石 / 1～4丁目",
+      "scope_note": "千石 / 1～4丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 15 column 不燃ごみ（月2回）",
+      "original_text": "[\"千石\",\"1～4丁目\",\"水曜日・土曜日\",\"第1・第3金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ef24cb76cecf38f74b42e569",
+      "area_label": "千石 / 1～4丁目",
+      "scope_note": "千石 / 1～4丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 15 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"千石\",\"1～4丁目\",\"水曜日・土曜日\",\"第1・第3金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ef24cb76cecf38f74b42e569",
+      "area_label": "千石 / 1～4丁目",
+      "scope_note": "千石 / 1～4丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 15 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"千石\",\"1～4丁目\",\"水曜日・土曜日\",\"第1・第3金曜日\",\"木曜日\",\"月曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "04c107b64fa1aba52883a64c",
+      "area_label": "水道 / 1・2丁目",
+      "scope_note": "水道 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 16 column 可燃ごみ（週2回）",
+      "original_text": "[\"水道\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "04c107b64fa1aba52883a64c",
+      "area_label": "水道 / 1・2丁目",
+      "scope_note": "水道 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 16 column 不燃ごみ（月2回）",
+      "original_text": "[\"水道\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "04c107b64fa1aba52883a64c",
+      "area_label": "水道 / 1・2丁目",
+      "scope_note": "水道 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 16 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"水道\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "04c107b64fa1aba52883a64c",
+      "area_label": "水道 / 1・2丁目",
+      "scope_note": "水道 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 16 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"水道\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c2d0854d371cbb2ff89cab45",
+      "area_label": "小日向 / 1～4丁目",
+      "scope_note": "小日向 / 1～4丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 17 column 可燃ごみ（週2回）",
+      "original_text": "[\"小日向\",\"1～4丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c2d0854d371cbb2ff89cab45",
+      "area_label": "小日向 / 1～4丁目",
+      "scope_note": "小日向 / 1～4丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 17 column 不燃ごみ（月2回）",
+      "original_text": "[\"小日向\",\"1～4丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c2d0854d371cbb2ff89cab45",
+      "area_label": "小日向 / 1～4丁目",
+      "scope_note": "小日向 / 1～4丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 17 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"小日向\",\"1～4丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c2d0854d371cbb2ff89cab45",
+      "area_label": "小日向 / 1～4丁目",
+      "scope_note": "小日向 / 1～4丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 17 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"小日向\",\"1～4丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e3f5f1958d49151a29a02032",
+      "area_label": "大塚 / 1・2丁目",
+      "scope_note": "大塚 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 18 column 可燃ごみ（週2回）",
+      "original_text": "[\"大塚\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e3f5f1958d49151a29a02032",
+      "area_label": "大塚 / 1・2丁目",
+      "scope_note": "大塚 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 18 column 不燃ごみ（月2回）",
+      "original_text": "[\"大塚\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e3f5f1958d49151a29a02032",
+      "area_label": "大塚 / 1・2丁目",
+      "scope_note": "大塚 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 18 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"大塚\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e3f5f1958d49151a29a02032",
+      "area_label": "大塚 / 1・2丁目",
+      "scope_note": "大塚 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 18 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"大塚\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "513315705c8f36e584f0b5da",
+      "area_label": "大塚 / 3～6丁目",
+      "scope_note": "大塚 / 3～6丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 19 column 可燃ごみ（週2回）",
+      "original_text": "[\"大塚\",\"3～6丁目\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "513315705c8f36e584f0b5da",
+      "area_label": "大塚 / 3～6丁目",
+      "scope_note": "大塚 / 3～6丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 19 column 不燃ごみ（月2回）",
+      "original_text": "[\"大塚\",\"3～6丁目\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "513315705c8f36e584f0b5da",
+      "area_label": "大塚 / 3～6丁目",
+      "scope_note": "大塚 / 3～6丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 19 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"大塚\",\"3～6丁目\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "513315705c8f36e584f0b5da",
+      "area_label": "大塚 / 3～6丁目",
+      "scope_note": "大塚 / 3～6丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 19 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"大塚\",\"3～6丁目\",\"月曜日・木曜日\",\"第2・第4土曜日\",\"金曜日\",\"火曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "00ae7799d940f657e541df58",
+      "area_label": "関口 / 1～3丁目",
+      "scope_note": "関口 / 1～3丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 20 column 可燃ごみ（週2回）",
+      "original_text": "[\"関口\",\"1～3丁目\",\"火曜日・金曜日\",\"第2・第4月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "00ae7799d940f657e541df58",
+      "area_label": "関口 / 1～3丁目",
+      "scope_note": "関口 / 1～3丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 20 column 不燃ごみ（月2回）",
+      "original_text": "[\"関口\",\"1～3丁目\",\"火曜日・金曜日\",\"第2・第4月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "00ae7799d940f657e541df58",
+      "area_label": "関口 / 1～3丁目",
+      "scope_note": "関口 / 1～3丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 20 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"関口\",\"1～3丁目\",\"火曜日・金曜日\",\"第2・第4月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "00ae7799d940f657e541df58",
+      "area_label": "関口 / 1～3丁目",
+      "scope_note": "関口 / 1～3丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 20 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"関口\",\"1～3丁目\",\"火曜日・金曜日\",\"第2・第4月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "66b9ef48acf872cc15f37ae4",
+      "area_label": "目白台 / 1～3丁目",
+      "scope_note": "目白台 / 1～3丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 21 column 可燃ごみ（週2回）",
+      "original_text": "[\"目白台\",\"1～3丁目\",\"火曜日・金曜日\",\"第2・第4月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "66b9ef48acf872cc15f37ae4",
+      "area_label": "目白台 / 1～3丁目",
+      "scope_note": "目白台 / 1～3丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 21 column 不燃ごみ（月2回）",
+      "original_text": "[\"目白台\",\"1～3丁目\",\"火曜日・金曜日\",\"第2・第4月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "66b9ef48acf872cc15f37ae4",
+      "area_label": "目白台 / 1～3丁目",
+      "scope_note": "目白台 / 1～3丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 21 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"目白台\",\"1～3丁目\",\"火曜日・金曜日\",\"第2・第4月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "66b9ef48acf872cc15f37ae4",
+      "area_label": "目白台 / 1～3丁目",
+      "scope_note": "目白台 / 1～3丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 21 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"目白台\",\"1～3丁目\",\"火曜日・金曜日\",\"第2・第4月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "034b9ed57940d121e827d85c",
+      "area_label": "音羽 / 1・2丁目",
+      "scope_note": "音羽 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 22 column 可燃ごみ（週2回）",
+      "original_text": "[\"音羽\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "034b9ed57940d121e827d85c",
+      "area_label": "音羽 / 1・2丁目",
+      "scope_note": "音羽 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 22 column 不燃ごみ（月2回）",
+      "original_text": "[\"音羽\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "034b9ed57940d121e827d85c",
+      "area_label": "音羽 / 1・2丁目",
+      "scope_note": "音羽 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 22 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"音羽\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "034b9ed57940d121e827d85c",
+      "area_label": "音羽 / 1・2丁目",
+      "scope_note": "音羽 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 22 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"音羽\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3月曜日\",\"土曜日\",\"水曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c7dee38eb1a2b0700600d760",
+      "area_label": "本郷 / 1・2丁目",
+      "scope_note": "本郷 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 23 column 可燃ごみ（週2回）",
+      "original_text": "[\"本郷\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c7dee38eb1a2b0700600d760",
+      "area_label": "本郷 / 1・2丁目",
+      "scope_note": "本郷 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 23 column 不燃ごみ（月2回）",
+      "original_text": "[\"本郷\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c7dee38eb1a2b0700600d760",
+      "area_label": "本郷 / 1・2丁目",
+      "scope_note": "本郷 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 23 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"本郷\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c7dee38eb1a2b0700600d760",
+      "area_label": "本郷 / 1・2丁目",
+      "scope_note": "本郷 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 23 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"本郷\",\"1・2丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "798f0ca14a66084ffd8c3b8b",
+      "area_label": "本郷 / 3～7丁目",
+      "scope_note": "本郷 / 3～7丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 24 column 可燃ごみ（週2回）",
+      "original_text": "[\"本郷\",\"3～7丁目\",\"火曜日・金曜日\",\"第2・第4木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "798f0ca14a66084ffd8c3b8b",
+      "area_label": "本郷 / 3～7丁目",
+      "scope_note": "本郷 / 3～7丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 24 column 不燃ごみ（月2回）",
+      "original_text": "[\"本郷\",\"3～7丁目\",\"火曜日・金曜日\",\"第2・第4木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "798f0ca14a66084ffd8c3b8b",
+      "area_label": "本郷 / 3～7丁目",
+      "scope_note": "本郷 / 3～7丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 24 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"本郷\",\"3～7丁目\",\"火曜日・金曜日\",\"第2・第4木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "798f0ca14a66084ffd8c3b8b",
+      "area_label": "本郷 / 3～7丁目",
+      "scope_note": "本郷 / 3～7丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 24 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"本郷\",\"3～7丁目\",\"火曜日・金曜日\",\"第2・第4木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0d418edbbb8be5679af43812",
+      "area_label": "湯島 / 1丁目",
+      "scope_note": "湯島 / 1丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 25 column 可燃ごみ（週2回）",
+      "original_text": "[\"湯島\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0d418edbbb8be5679af43812",
+      "area_label": "湯島 / 1丁目",
+      "scope_note": "湯島 / 1丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 25 column 不燃ごみ（月2回）",
+      "original_text": "[\"湯島\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0d418edbbb8be5679af43812",
+      "area_label": "湯島 / 1丁目",
+      "scope_note": "湯島 / 1丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 25 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"湯島\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0d418edbbb8be5679af43812",
+      "area_label": "湯島 / 1丁目",
+      "scope_note": "湯島 / 1丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 25 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"湯島\",\"1丁目\",\"火曜日・金曜日\",\"第1・第3木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f733696ec8642b126b0307ea",
+      "area_label": "湯島 / 2～4丁目",
+      "scope_note": "湯島 / 2～4丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 26 column 可燃ごみ（週2回）",
+      "original_text": "[\"湯島\",\"2～4丁目\",\"火曜日・金曜日\",\"第2・第4木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f733696ec8642b126b0307ea",
+      "area_label": "湯島 / 2～4丁目",
+      "scope_note": "湯島 / 2～4丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 26 column 不燃ごみ（月2回）",
+      "original_text": "[\"湯島\",\"2～4丁目\",\"火曜日・金曜日\",\"第2・第4木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f733696ec8642b126b0307ea",
+      "area_label": "湯島 / 2～4丁目",
+      "scope_note": "湯島 / 2～4丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 26 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"湯島\",\"2～4丁目\",\"火曜日・金曜日\",\"第2・第4木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f733696ec8642b126b0307ea",
+      "area_label": "湯島 / 2～4丁目",
+      "scope_note": "湯島 / 2～4丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 26 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"湯島\",\"2～4丁目\",\"火曜日・金曜日\",\"第2・第4木曜日\",\"水曜日\",\"土曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c4f331a9744d3f970ec4045b",
+      "area_label": "西片 / 1・2丁目",
+      "scope_note": "西片 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 27 column 可燃ごみ（週2回）",
+      "original_text": "[\"西片\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c4f331a9744d3f970ec4045b",
+      "area_label": "西片 / 1・2丁目",
+      "scope_note": "西片 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 27 column 不燃ごみ（月2回）",
+      "original_text": "[\"西片\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c4f331a9744d3f970ec4045b",
+      "area_label": "西片 / 1・2丁目",
+      "scope_note": "西片 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 27 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"西片\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c4f331a9744d3f970ec4045b",
+      "area_label": "西片 / 1・2丁目",
+      "scope_note": "西片 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 27 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"西片\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3土曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9460b7930dd156d78e13a6ea",
+      "area_label": "向丘 / 1・2丁目",
+      "scope_note": "向丘 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 28 column 可燃ごみ（週2回）",
+      "original_text": "[\"向丘\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9460b7930dd156d78e13a6ea",
+      "area_label": "向丘 / 1・2丁目",
+      "scope_note": "向丘 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 28 column 不燃ごみ（月2回）",
+      "original_text": "[\"向丘\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9460b7930dd156d78e13a6ea",
+      "area_label": "向丘 / 1・2丁目",
+      "scope_note": "向丘 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 28 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"向丘\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9460b7930dd156d78e13a6ea",
+      "area_label": "向丘 / 1・2丁目",
+      "scope_note": "向丘 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 28 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"向丘\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "cb6afc07c9702d59bb8a4c83",
+      "area_label": "弥生 / 1・2丁目",
+      "scope_note": "弥生 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 29 column 可燃ごみ（週2回）",
+      "original_text": "[\"弥生\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "cb6afc07c9702d59bb8a4c83",
+      "area_label": "弥生 / 1・2丁目",
+      "scope_note": "弥生 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 29 column 不燃ごみ（月2回）",
+      "original_text": "[\"弥生\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "cb6afc07c9702d59bb8a4c83",
+      "area_label": "弥生 / 1・2丁目",
+      "scope_note": "弥生 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 29 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"弥生\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "cb6afc07c9702d59bb8a4c83",
+      "area_label": "弥生 / 1・2丁目",
+      "scope_note": "弥生 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 29 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"弥生\",\"1・2丁目\",\"月曜日・木曜日\",\"第1・第3水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "17e03113e8a86ba97e80d479",
+      "area_label": "根津 / 1・2丁目",
+      "scope_note": "根津 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 30 column 可燃ごみ（週2回）",
+      "original_text": "[\"根津\",\"1・2丁目\",\"月曜日・木曜日\",\"第2・第4水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "17e03113e8a86ba97e80d479",
+      "area_label": "根津 / 1・2丁目",
+      "scope_note": "根津 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 30 column 不燃ごみ（月2回）",
+      "original_text": "[\"根津\",\"1・2丁目\",\"月曜日・木曜日\",\"第2・第4水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "17e03113e8a86ba97e80d479",
+      "area_label": "根津 / 1・2丁目",
+      "scope_note": "根津 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 30 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"根津\",\"1・2丁目\",\"月曜日・木曜日\",\"第2・第4水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "17e03113e8a86ba97e80d479",
+      "area_label": "根津 / 1・2丁目",
+      "scope_note": "根津 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 30 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"根津\",\"1・2丁目\",\"月曜日・木曜日\",\"第2・第4水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e595eca8bbe39e4b4ad22ea1",
+      "area_label": "千駄木 / 1・2丁目",
+      "scope_note": "千駄木 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 31 column 可燃ごみ（週2回）",
+      "original_text": "[\"千駄木\",\"1・2丁目\",\"月曜日・木曜日\",\"第2・第4水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e595eca8bbe39e4b4ad22ea1",
+      "area_label": "千駄木 / 1・2丁目",
+      "scope_note": "千駄木 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 31 column 不燃ごみ（月2回）",
+      "original_text": "[\"千駄木\",\"1・2丁目\",\"月曜日・木曜日\",\"第2・第4水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e595eca8bbe39e4b4ad22ea1",
+      "area_label": "千駄木 / 1・2丁目",
+      "scope_note": "千駄木 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 31 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"千駄木\",\"1・2丁目\",\"月曜日・木曜日\",\"第2・第4水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e595eca8bbe39e4b4ad22ea1",
+      "area_label": "千駄木 / 1・2丁目",
+      "scope_note": "千駄木 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 31 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"千駄木\",\"1・2丁目\",\"月曜日・木曜日\",\"第2・第4水曜日\",\"火曜日\",\"金曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "28f84103502380f1cc34c13b",
+      "area_label": "千駄木 / 3～5丁目",
+      "scope_note": "千駄木 / 3～5丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 32 column 可燃ごみ（週2回）",
+      "original_text": "[\"千駄木\",\"3～5丁目\",\"水曜日・土曜日\",\"第1・第3火曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "28f84103502380f1cc34c13b",
+      "area_label": "千駄木 / 3～5丁目",
+      "scope_note": "千駄木 / 3～5丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          2
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 32 column 不燃ごみ（月2回）",
+      "original_text": "[\"千駄木\",\"3～5丁目\",\"水曜日・土曜日\",\"第1・第3火曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "28f84103502380f1cc34c13b",
+      "area_label": "千駄木 / 3～5丁目",
+      "scope_note": "千駄木 / 3～5丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 32 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"千駄木\",\"3～5丁目\",\"水曜日・土曜日\",\"第1・第3火曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "28f84103502380f1cc34c13b",
+      "area_label": "千駄木 / 3～5丁目",
+      "scope_note": "千駄木 / 3～5丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 32 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"千駄木\",\"3～5丁目\",\"水曜日・土曜日\",\"第1・第3火曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4c645f0b478eb2651f54287a",
+      "area_label": "本駒込 / 1・2丁目",
+      "scope_note": "本駒込 / 1・2丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 33 column 可燃ごみ（週2回）",
+      "original_text": "[\"本駒込\",\"1・2丁目\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4c645f0b478eb2651f54287a",
+      "area_label": "本駒込 / 1・2丁目",
+      "scope_note": "本駒込 / 1・2丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 33 column 不燃ごみ（月2回）",
+      "original_text": "[\"本駒込\",\"1・2丁目\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4c645f0b478eb2651f54287a",
+      "area_label": "本駒込 / 1・2丁目",
+      "scope_note": "本駒込 / 1・2丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 33 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"本駒込\",\"1・2丁目\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4c645f0b478eb2651f54287a",
+      "area_label": "本駒込 / 1・2丁目",
+      "scope_note": "本駒込 / 1・2丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 33 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"本駒込\",\"1・2丁目\",\"水曜日・土曜日\",\"第2・第4金曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1f0d49ebae812c4a2cc3d454",
+      "area_label": "本駒込 / 3～6丁目",
+      "scope_note": "本駒込 / 3～6丁目",
+      "category_id": "burnable",
+      "category_label": "可燃ごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 34 column 可燃ごみ（週2回）",
+      "original_text": "[\"本駒込\",\"3～6丁目\",\"水曜日・土曜日\",\"第2・第4火曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1f0d49ebae812c4a2cc3d454",
+      "area_label": "本駒込 / 3～6丁目",
+      "scope_note": "本駒込 / 3～6丁目",
+      "category_id": "nonburnable",
+      "category_label": "不燃ごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          2
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 34 column 不燃ごみ（月2回）",
+      "original_text": "[\"本駒込\",\"3～6丁目\",\"水曜日・土曜日\",\"第2・第4火曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1f0d49ebae812c4a2cc3d454",
+      "area_label": "本駒込 / 3～6丁目",
+      "scope_note": "本駒込 / 3～6丁目",
+      "category_id": "resources",
+      "category_label": "新聞・雑誌・雑がみ・段ボール・びん・缶・ペットボトル",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 34 column 資源（新聞、雑誌、雑がみ、段ボール、びん、缶、ペットボトル）（週1回）",
+      "original_text": "[\"本駒込\",\"3～6丁目\",\"水曜日・土曜日\",\"第2・第4火曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1f0d49ebae812c4a2cc3d454",
+      "area_label": "本駒込 / 3～6丁目",
+      "scope_note": "本駒込 / 3～6丁目",
+      "category_id": "plastic",
+      "category_label": "プラスチック",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 34 column 資源（プラスチック）（週1回）",
+      "original_text": "[\"本駒込\",\"3～6丁目\",\"水曜日・土曜日\",\"第2・第4火曜日\",\"月曜日\",\"木曜日\",\"資源・ごみ収集日（資源とごみは収集日の朝8時までにお出しください）\"]",
+      "requires_confirmation": true
+    }
+  ]
+}

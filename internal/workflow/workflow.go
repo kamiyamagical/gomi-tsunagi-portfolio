@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"gomi-support/internal/access"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -71,6 +72,9 @@ type lockedVisit struct {
 
 func lockVisit(ctx context.Context, tx *sql.Tx, id int64) (lockedVisit, error) {
 	var v lockedVisit
+	if e := access.Resource(ctx, tx, "visits", id); e != nil {
+		return v, e
+	}
 	err := tx.QueryRowContext(ctx, `SELECT v.id,v.household_id,DATE_FORMAT(v.visit_date,'%Y-%m-%d'),v.schedule_status,v.assigned_to,v.result,h.no_waste_action FROM visits v JOIN households h ON h.id=v.household_id WHERE v.id=? FOR UPDATE`, id).Scan(&v.ID, &v.HouseholdID, &v.Date, &v.Status, &v.Assigned, &v.Result, &v.Policy)
 	return v, err
 }
@@ -137,6 +141,9 @@ func (s Store) idempotent(ctx context.Context, actor int64, op, key string, inpu
 	return response, tx.Commit()
 }
 func (s Store) Suspend(ctx context.Context, actor, household int64, key string, in SuspendInput, now time.Time) (Receipt, error) {
+	if e := access.Resource(ctx, s.DB, "households", household); e != nil {
+		return Receipt{}, e
+	}
 	in.RequesterName = strings.TrimSpace(in.RequesterName)
 	in.ReceivedAt = in.ReceivedAt.UTC()
 	return s.idempotent(ctx, actor, "suspension", key, struct {
@@ -152,6 +159,9 @@ func (s Store) Suspend(ctx context.Context, actor, household int64, key string, 
 		}
 		if v.Date <= today(now) {
 			return Receipt{}, invalid("休止は日本時間の明日以降の訪問だけ受け付けます。")
+		}
+		if v.Status == "cancelled" {
+			return Receipt{}, conflict("取消済みの訪問は変更できません。")
 		}
 		if v.Result != nil {
 			return Receipt{}, conflict("報告済みの訪問は休止できません。")
@@ -175,6 +185,9 @@ func (s Store) Suspend(ctx context.Context, actor, household int64, key string, 
 	})
 }
 func (s Store) Decide(ctx context.Context, actor, id int64, in DecisionInput, now time.Time) (Receipt, error) {
+	if e := access.Resource(ctx, s.DB, "suspensions", id); e != nil {
+		return Receipt{}, e
+	}
 	tx, err := s.DB.BeginTx(ctx, nil)
 	if err != nil {
 		return Receipt{}, err
@@ -223,6 +236,9 @@ func (s Store) Decide(ctx context.Context, actor, id int64, in DecisionInput, no
 	return Receipt{id, version + 1, now.UTC()}, tx.Commit()
 }
 func (s Store) Notice(ctx context.Context, actor, id int64, key string, in NoticeInput, now time.Time) (Receipt, error) {
+	if e := access.Resource(ctx, s.DB, "suspensions", id); e != nil {
+		return Receipt{}, e
+	}
 	in.Recipient = strings.TrimSpace(in.Recipient)
 	in.ContactedAt = in.ContactedAt.UTC()
 	return s.idempotent(ctx, actor, "notice", key, struct {
@@ -262,6 +278,9 @@ func (s Store) Notice(ctx context.Context, actor, id int64, key string, in Notic
 	})
 }
 func ValidateReport(in ReportInput, vDate, status, policy string, now time.Time) error {
+	if status == "cancelled" {
+		return conflict("取消済みの訪問は報告できません。")
+	}
 	if in.RequestFollowup == nil || !textOK(in.Note, 1000, false) || !textOK(in.Reason, 32, false) || vDate > today(now) {
 		return invalid("報告日・確認依頼の要否・入力文字数を確認してください。")
 	}
@@ -308,6 +327,9 @@ func ValidateReport(in ReportInput, vDate, status, policy string, now time.Time)
 	return nil
 }
 func (s Store) Report(ctx context.Context, actor, id int64, in ReportInput, now time.Time) (Receipt, error) {
+	if e := access.Resource(ctx, s.DB, "visits", id); e != nil {
+		return Receipt{}, e
+	}
 	in.Note = strings.TrimSpace(in.Note)
 	if in.PerformedAt != nil {
 		t := in.PerformedAt.UTC()
@@ -352,40 +374,21 @@ func (s Store) Report(ctx context.Context, actor, id int64, in ReportInput, now 
 	}
 	mismatch := v.Status == "suspended" && in.Result != "not_visited"
 	if mismatch || *in.RequestFollowup {
-		_, err = tx.ExecContext(ctx, "INSERT INTO followup_cases (visit_id,requested,schedule_report_mismatch,created_at) VALUES (?,?,?,?)", id, *in.RequestFollowup, mismatch, now.UTC())
-		if err != nil {
-			return Receipt{}, err
+		result, insertErr := tx.ExecContext(ctx, "INSERT INTO followup_cases (visit_id,requested,schedule_report_mismatch,created_at) VALUES (?,?,?,?)", id, *in.RequestFollowup, mismatch, now.UTC())
+		if insertErr != nil {
+			return Receipt{}, insertErr
+		}
+		caseID, e := result.LastInsertId()
+		if e != nil {
+			return Receipt{}, e
+		}
+		c, _, e := readCaseState(ctx, tx, caseID, false)
+		if e != nil {
+			return Receipt{}, e
+		}
+		if e = appendCaseEvent(ctx, tx, caseID, 1, "created", actor, "", nil, c, now); e != nil {
+			return Receipt{}, e
 		}
 	}
 	return Receipt{id, 1, now.UTC()}, tx.Commit()
-}
-func (s Store) Close(ctx context.Context, actor, id int64, in CloseInput, now time.Time) (Receipt, error) {
-	if in.Status != "closed" || !textOK(in.Resolution, 1000, true) {
-		return Receipt{}, invalid("確認結果を入力して完了してください。")
-	}
-	tx, err := s.DB.BeginTx(ctx, nil)
-	if err != nil {
-		return Receipt{}, err
-	}
-	defer tx.Rollback()
-	var visit int64
-	if err = tx.QueryRowContext(ctx, "SELECT visit_id FROM followup_cases WHERE id=?", id).Scan(&visit); err != nil {
-		return Receipt{}, err
-	}
-	if _, err = lockVisit(ctx, tx, visit); err != nil {
-		return Receipt{}, err
-	}
-	var status string
-	var version int
-	if err = tx.QueryRowContext(ctx, "SELECT status,version FROM followup_cases WHERE id=? FOR UPDATE", id).Scan(&status, &version); err != nil {
-		return Receipt{}, err
-	}
-	if status != "open" || version != in.ExpectedVersion {
-		return Receipt{}, conflict("他の操作で更新されています。最新情報を取得してください。")
-	}
-	_, err = tx.ExecContext(ctx, "UPDATE followup_cases SET status='closed',resolution=?,closed_at=?,closed_by=?,version=version+1 WHERE id=?", strings.TrimSpace(in.Resolution), now.UTC(), actor, id)
-	if err != nil {
-		return Receipt{}, err
-	}
-	return Receipt{id, version + 1, now.UTC()}, tx.Commit()
 }

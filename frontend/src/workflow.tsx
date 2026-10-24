@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { api, type Detail, type Receipt, type DeskVisit, type FieldVisit, type Suspension, type Case } from './api';
+import { api, APIError, type Detail, type Receipt, type DeskVisit, type FieldVisit, type Suspension } from './api';
 import { useSession } from './session';
 
 export const localNow=()=>new Date(Date.now()+9*60*60*1000).toISOString().slice(0,-1);
@@ -8,28 +8,27 @@ const newKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toSt
 const today=()=>localNow().slice(0,10);
 const stamp=(v:string)=>new Date(v+'+09:00').toISOString();
 const reasonLabels:Record<string,string>={not_present:'対象のごみがない',sorting:'分別不備',hazard:'危険物の疑い',inaccessible:'接近不可',other:'その他',weather:'天候',route:'経路上の問題',suspension:'確定した休止'};
-const resultLabels:Record<string,string>={collected:'収集済み',no_waste:'ごみなし',unable_to_collect:'収集できず',not_visited:'未訪問'};
 const methods=[['phone','電話'],['in_person','対面'],['paper','紙']];
 const format=(v:string)=>new Date(v).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});
 export const statusText={pending:'窓口で確認中',applied:'休止確定',rejected:'休止を適用せず'};
 export function useMutation(){
- const session=useSession();const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [success,setSuccess]=useState('');const lock=useRef(false);const retry=useRef(new Map<string,string>());
+ const session=useSession();const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [success,setSuccess]=useState('');const [errorStatus,setErrorStatus]=useState<number|null>(null);const lock=useRef(false);const retry=useRef(new Map<string,string>());
  async function send(path:string,method:string,body:unknown,idempotent=false){
-  if(lock.current)return null;lock.current=true;setBusy(true);setError('');setSuccess('');
+  if(lock.current)return null;lock.current=true;setBusy(true);setError('');setErrorStatus(null);setSuccess('');
   try{const json=JSON.stringify(body);const identity=JSON.stringify([method,path,json]);
    if(idempotent&&!retry.current.has(identity))retry.current.set(identity,newKey());
    const result=await api<Detail<Receipt>>(path,{method,headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrf_token,...(idempotent?{'Idempotency-Key':retry.current.get(identity)!}:{})},body:json});retry.current.delete(identity);setSuccess('保存しました。');return result.data;
-  }catch(e){setError(e instanceof Error?e.message:'保存できませんでした。入力を保持しています。');return null;}finally{lock.current=false;setBusy(false);}
+  }catch(e){setErrorStatus(e instanceof APIError?e.status:null);setError(e instanceof Error?e.message:'保存できませんでした。入力を保持しています。');return null;}finally{lock.current=false;setBusy(false);}
  }
- return {busy,error,success,send};
+ return {busy,error,errorStatus,success,send};
 }
 function Feedback({m}:{m:ReturnType<typeof useMutation>}){return <div aria-live="polite">{m.error&&<p role="alert" className="error">{m.error} 入力は保持しています。内容と最新状態を確認して再送してください。</p>}{m.success&&<p className="notice">{m.success}</p>}</div>;}
 export function SuspendForm({household,visits}:{household:number;visits:DeskVisit[]}){
  const [visit,setVisit]=useState('');const [type,setType]=useState('resident');const [name,setName]=useState('');const [method,setMethod]=useState('phone');const [received,setReceived]=useState(localNow);const m=useMutation();
- const eligible=visits.filter(v=>v.visit_date>today()&&!v.result&&v.schedule_status!=='suspended'&&v.pending_suspension_ids.length===0);
+ const eligible=visits.filter(v=>v.visit_date>today()&&!v.result&&v.schedule_status==='scheduled'&&v.pending_suspension_ids.length===0);
  async function submit(e:FormEvent){e.preventDefault();const saved=await m.send(`/households/${household}/suspensions`,'POST',{visit_id:Number(visit),requester_type:type,requester_name:name,received_method:method,received_at:stamp(received)},true);if(saved)location.href=`/desk?suspension=${saved.id}`;}
  return <section className="source"><h2>未来の訪問を1回休む</h2><p>受付だけでは休止になりません。判断と本人への結果連絡まで記録します。</p>{eligible.length===0?<p>受付できる未来の訪問はありません。</p>:<form onSubmit={e=>void submit(e)}>
-  <label>対象の訪問<select required value={visit} onChange={e=>setVisit(e.target.value)}><option value="">訪問日を選択</option>{eligible.map(v=><option key={v.id} value={v.id}>{v.visit_date} · 燃やすごみ</option>)}</select></label>
+  <label>対象の訪問<select required value={visit} onChange={e=>setVisit(e.target.value)}><option value="">訪問日を選択</option>{eligible.map(v=><option key={v.id} value={v.id}>{v.visit_date} · {v.category_label||v.waste_type}</option>)}</select></label>
   <label>申し出た人<select value={type} onChange={e=>setType(e.target.value)}><option value="resident">本人</option><option value="proxy">代理の方</option></select></label>
   {type==='proxy'&&<label>申出者名<input required maxLength={100} value={name} onChange={e=>setName(e.target.value)}/></label>}
   <label>受付方法<select value={method} onChange={e=>setMethod(e.target.value)}>{methods.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
@@ -68,10 +67,4 @@ export function ReportForm({v,onSaved}:{v:FieldVisit;onSaved:()=>void}){
  <label className="check"><input type="checkbox" checked={need||request} disabled={need} onChange={e=>setRequest(e.target.checked)}/>窓口へ確認を依頼する{need?'（この結果・世帯方針では必須）':''}</label>
  {v.schedule_status==='suspended'&&result!=='not_visited'&&<p className="warning">休止予定と実訪問の両方を保存し、窓口の確認案件を作成します。</p>}
  <Feedback m={m}/><button className="primary" disabled={m.busy}>{m.busy?'保存中…':'内容を確認して送信'}</button></form>}</section>;
-}
-export function CaseForm({c,onSaved}:{c:Case;onSaved:()=>void}){
- const [resolution,setResolution]=useState('');const m=useMutation();
- async function submit(e:FormEvent){e.preventDefault();if(await m.send(`/followup-cases/${c.id}`,'PATCH',{status:'closed',expected_version:c.version,resolution}))onSaved();}
- return <article className="card" id={`case-${c.id}`}><h3>{c.label} · {c.visit_date}</h3><p>案件 {c.id} · {c.status==='open'?'未解決':'確認結果を記録済み'}</p><p>{c.schedule_report_mismatch?'休止予定と実訪問の不一致':''} {c.requested?'現場からの確認依頼':''}</p><p>結果：{resultLabels[c.result]}</p><p>理由：{reasonLabels[c.reason] || 'なし'}</p><p>{c.note}</p>{c.other_open_ids.length>0&&<p>同じ世帯の別の未解決案件：{c.other_open_ids.map(id=><a key={id} href={`/desk?cases=open#case-${id}`}>案件{id} </a>)}</p>}
- {c.status==='open'?<form onSubmit={e=>void submit(e)}><label>確認できた結果<textarea required maxLength={1000} value={resolution} onChange={e=>setResolution(e.target.value)}/></label><p className="muted">連絡しただけでは完了にせず、確認結果を記録します。</p><Feedback m={m}/><button disabled={m.busy}>{m.busy?'保存中…':'確認結果を記録して完了'}</button></form>:<p>確認結果：{c.resolution}</p>}</article>;
 }

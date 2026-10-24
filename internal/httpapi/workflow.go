@@ -34,6 +34,10 @@ func body[T any](w http.ResponseWriter, r *http.Request) (T, error) {
 	var required []string
 	nullable := ""
 	switch any(in).(type) {
+	case workflow.HouseholdInput:
+		required = []string{"municipality_code", "label", "district", "building_address", "address_verified", "room", "collection_point", "work_notes", "contact_method", "private_contact", "no_waste_action", "eligibility_confirmed", "expected_version"}
+	case workflow.PlanInput:
+		required = []string{"household_id", "waste_type", "category_label", "area_key", "municipal_dataset_id", "recurrence", "valid_from", "valid_until_exclusive", "assigned_to", "agreement_note", "area_evidence", "area_checked_on", "expected_version"}
 	case workflow.SuspendInput:
 		required = []string{"visit_id", "requester_type", "received_method", "received_at"}
 	case workflow.DecisionInput:
@@ -43,6 +47,36 @@ func body[T any](w http.ResponseWriter, r *http.Request) (T, error) {
 	case workflow.ReportInput:
 		required = []string{"result", "performed_at", "reason", "note", "request_followup"}
 		nullable = "performed_at"
+	case workflow.ClaimInput:
+		required = []string{"expected_version", "next_action", "due_at"}
+	case workflow.ProgressInput:
+		required = []string{"expected_version", "note", "next_action", "due_at", "due_change_reason"}
+	case workflow.HandoverInput:
+		required = []string{"expected_version", "to_account_id", "reason"}
+	case workflow.TakeoverInput:
+		required = []string{"expected_version", "reason", "next_action", "due_at", "due_change_reason"}
+	case workflow.HandoverDecisionInput:
+		required = []string{"expected_version", "decision"}
+		var decision string
+		_ = json.Unmarshal(fields["decision"], &decision)
+		if decision == "accept" {
+			required = append(required, "next_action", "due_at", "due_change_reason")
+		} else if decision == "decline" || decision == "cancel" {
+			required = append(required, "reason")
+		} else {
+			return in, &workflow.Problem{Status: 400, Message: "引継ぎの操作を選んでください。"}
+		}
+		for key := range fields {
+			found := false
+			for _, name := range required {
+				if key == name {
+					found = true
+				}
+			}
+			if !found {
+				return in, &workflow.Problem{Status: 400, Message: "この操作には不要な項目があります。"}
+			}
+		}
 	case workflow.CloseInput:
 		required = []string{"status", "expected_version", "resolution"}
 	}
@@ -120,7 +154,7 @@ func registerWorkflow(mux *http.ServeMux, opts Options, protect func(string, fun
 		if err != nil {
 			return workflow.Receipt{}, err
 		}
-		return s.Close(r.Context(), a.ID, id, in, opts.Now())
+		return s.Close(r.Context(), a.ID, id, r.Header.Get("Idempotency-Key"), in, opts.Now())
 	})))
 	mux.HandleFunc("GET /api/v1/suspensions/{id}", protect("desk", func(w http.ResponseWriter, r *http.Request, a auth.Account) {
 		id, err := pathID(r)
@@ -135,16 +169,5 @@ func registerWorkflow(mux *http.ServeMux, opts Options, protect func(string, fun
 		}
 		envelope(w, "data", data)
 	}))
-	mux.HandleFunc("GET /api/v1/followup-cases", protect("desk", func(w http.ResponseWriter, r *http.Request, a auth.Account) {
-		status := r.URL.Query().Get("status")
-		if status == "" {
-			status = "open"
-		}
-		data, err := s.Cases(r.Context(), status)
-		if err != nil {
-			fail(w, r, err)
-			return
-		}
-		envelope(w, "items", data)
-	}))
+	registerFollowup(mux, opts, protect, fail, envelope, mutation, s)
 }

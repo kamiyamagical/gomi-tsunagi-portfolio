@@ -46,7 +46,7 @@ func TestMySQLImport(t *testing.T) {
 		t.Fatalf("repeat migration: %v", err)
 	}
 	// This account has access only to the disposable test database.
-	for _, table := range []string{"idempotency_records", "notice_records", "suspensions", "followup_cases", "visit_reports", "sessions", "job_runs", "visits", "household_access_grants", "support_plans", "households", "accounts", "import_runs", "collection_rules", "calendar_datasets"} {
+	for _, table := range []string{"plan_revisions", "account_municipalities", "idempotency_records", "notice_records", "suspensions", "followup_case_events", "followup_cases", "visit_reports", "sessions", "job_runs", "visits", "household_access_grants", "support_plans", "households", "accounts", "import_runs", "collection_rules", "calendar_datasets"} {
 		if _, err := db.ExecContext(ctx, "DELETE FROM "+table); err != nil {
 			t.Fatal(err)
 		}
@@ -137,7 +137,7 @@ func TestMySQLImport(t *testing.T) {
 	if err := schedules.Seed(ctx, now.AddDate(0, 0, 1)); err != nil {
 		t.Fatal(err)
 	}
-	for table, want := range map[string]int{"accounts": 6, "households": 10, "support_plans": 10, "household_access_grants": 10} {
+	for table, want := range map[string]int{"accounts": 6, "households": 10, "support_plans": 10, "household_access_grants": 2} {
 		var n int
 		if err := db.QueryRowContext(ctx, "SELECT COUNT(*) FROM "+table).Scan(&n); err != nil || n != want {
 			t.Fatalf("seed %s %d %v", table, n, err)

@@ -1,8 +1,10 @@
 openapi: 3.0.3
 info:
-  title: ごみつなぎ API
-  version: 1.0.0
-  description: 仕様書v0.4のフェーズ1・16操作。ローカル架空データ用。日付は日本時間、保存はUTC。
+  title: >-
+    ごみつなぎ
+    API
+  version: 1.1.0
+  description: 23区の共通基盤・区別運営を検証するローカル架空データ用API。公開資料と合意計画を区別する。従来のcollection-rulesは中央区の互換表示、新規の地域・区分参照はcollection-areasを使用。
 servers:
   - url: /api/v1
 paths:
@@ -328,6 +330,92 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    post:
+      operationId: createHousehold
+      summary: desk専用：支援利用決定済みの架空世帯を登録
+      parameters:
+        - name: Origin
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-CSRF-Token
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ManagementReceipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HouseholdInput'
   /households/{id}:
     get:
       operationId: getHousehold
@@ -399,6 +487,98 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    patch:
+      operationId: updateHousehold
+      summary: desk専用：世帯情報を版番号付きで更新
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        - name: Origin
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-CSRF-Token
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ManagementReceipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HouseholdInput'
   /visits:
     get:
       operationId: listVisits
@@ -1088,6 +1268,19 @@ paths:
               - open
               - closed
             default: open
+        - in: query
+          name: queue
+          schema:
+            type: string
+            enum:
+              - all
+              - unassigned
+              - mine
+              - incoming
+              - overdue
+              - needs_reassignment
+            default: all
+          description: closedではallのみ。countsは絞込前の全未解決案件。
       responses:
         '200':
           description: 成功
@@ -1099,6 +1292,7 @@ paths:
                 required:
                   - items
                   - fetched_at
+                  - counts
                 properties:
                   items:
                     type: array
@@ -1107,6 +1301,35 @@ paths:
                   fetched_at:
                     type: string
                     format: date-time
+                  counts:
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - all
+                      - unassigned
+                      - mine
+                      - incoming
+                      - overdue
+                      - needs_reassignment
+                    properties:
+                      all:
+                        type: integer
+                        minimum: 0
+                      unassigned:
+                        type: integer
+                        minimum: 0
+                      mine:
+                        type: integer
+                        minimum: 0
+                      incoming:
+                        type: integer
+                        minimum: 0
+                      overdue:
+                        type: integer
+                        minimum: 0
+                      needs_reassignment:
+                        type: integer
+                        minimum: 0
         '400':
           description: 構文不正
           content:
@@ -1152,9 +1375,10 @@ paths:
   /followup-cases/{id}:
     patch:
       operationId: closeCase
-      summary: desk：確認結果を記録し版検証付きで完了
+      summary: desk：担当者が確認結果を記録して完了。未担当なら同時引受。引継ぎ待ちは取消が必要。
       parameters:
-        - in: path
+        - &ref_0
+          in: path
           name: id
           required: true
           schema:
@@ -1171,6 +1395,13 @@ paths:
           required: true
           schema:
             type: string
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
       requestBody:
         required: true
         content:
@@ -1236,6 +1467,1244 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    get:
+      operationId: getCase
+      summary: desk：現在値・操作可否・履歴を同じスナップショットで取得
+      parameters:
+        - *ref_0
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Case'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /municipalities:
+    get:
+      operationId: listMunicipalities
+      summary: desk専用：所属が許可された区と業務設定
+      parameters: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - fetched_at
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Municipality'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /municipal-sources:
+    get:
+      operationId: listMunicipalSources
+      summary: desk専用：公開資料の取得・確認状態
+      parameters: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - fetched_at
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/MunicipalSource'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /collection-areas:
+    get:
+      operationId: listCollectionAreas
+      summary: desk専用：指定区の公開ルールと出典・対象期間
+      parameters:
+        - name: municipality_code
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - fetched_at
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/MunicipalSource'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /assignees:
+    get:
+      operationId: listAssignees
+      summary: desk専用：指定区の有効な現場担当者
+      parameters:
+        - name: municipality_code
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - fetched_at
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Assignee'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /plans/preview:
+    post:
+      operationId: previewNewPlan
+      summary: desk専用：新規計画の訪問をプレビュー
+      parameters:
+        - name: Origin
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-CSRF-Token
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/PlanPreview'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanInput'
+  /plans:
+    post:
+      operationId: createPlan
+      summary: desk専用：プレビューした合意計画を保存
+      parameters:
+        - name: Origin
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-CSRF-Token
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ManagementReceipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanInput'
+  /plans/{id}/preview:
+    post:
+      operationId: previewPlanChange
+      summary: desk専用：翌日以降の計画変更をプレビュー
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        - name: Origin
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-CSRF-Token
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/PlanPreview'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanInput'
+  /plans/{id}:
+    patch:
+      operationId: updatePlan
+      summary: desk専用：版番号とプレビュートークンを検証して変更
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        - name: Origin
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-CSRF-Token
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ManagementReceipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合・プレビュー失効・関連記録による変更不可
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 入力・権限・データ利用エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanInput'
+  /followup-cases/{id}/claim:
+    post:
+      operationId: claimCase
+      summary: desk：自分で引受
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaimInput'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /followup-cases/{id}/progress:
+    post:
+      operationId: progressCase
+      summary: desk：経過と次の行動を記録
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressInput'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /followup-cases/{id}/handover:
+    post:
+      operationId: requestCaseHandover
+      summary: desk：窓口同士の引継ぎを依頼（担当は維持）
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HandoverInput'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /followup-cases/{id}/handover/decision:
+    post:
+      operationId: decideCaseHandover
+      summary: desk：引継ぎを受諾・辞退・取消
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HandoverDecisionInput'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /followup-cases/{id}/takeover:
+    post:
+      operationId: takeoverCase
+      summary: desk：理由を記録し代理で引受
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - in: header
+          name: Origin
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TakeoverInput'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                  - fetched_at
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Receipt'
+                  fetched_at:
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /followup-cases/{id}/assignees:
+    get:
+      operationId: caseAssignees
+      summary: desk：同一自治体の有効な窓口担当候補
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - items
+                  - fetched_at
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                        - name
+                      properties:
+                        id: &ref_15
+                          type: integer
+                          format: int64
+                          minimum: 1
+                        name: &ref_1
+                          type: string
+                  fetched_at: &ref_2
+                    type: string
+                    format: date-time
+        '400':
+          description: 構文不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 役割・Origin・CSRF違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 対象なし・担当外・許可外
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複・版競合・異なる再送
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 入力・日付条件違反
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: DB利用不能
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
   schemas:
     CollectionRulesResponse:
@@ -1249,8 +2718,6 @@ components:
       properties:
         items:
           type: array
-          minItems: 3
-          maxItems: 3
           items:
             $ref: '#/components/schemas/CollectionRule'
         dataset:
@@ -1260,6 +2727,10 @@ components:
         fetched_at:
           type: string
           format: date-time
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/MunicipalSource'
     CollectionRule:
       type: object
       additionalProperties: false
@@ -1276,8 +2747,6 @@ components:
             - 佃
         waste_type:
           type: string
-          enum:
-            - burnable
         weekdays:
           type: array
           minItems: 1
@@ -1425,8 +2894,13 @@ components:
       required:
         - id
         - label
+        - plans
         - needs_review
       properties:
+        plans:
+          type: array
+          items:
+            $ref: '#/components/schemas/Plan'
         id:
           type: integer
           format: int64
@@ -1447,6 +2921,7 @@ components:
         - valid_from
         - valid_until_exclusive
         - assigned_to
+        - assigned_name
         - needs_review
         - confirmed_public_weekdays
         - current_public_weekdays
@@ -1475,6 +2950,10 @@ components:
         valid_until_exclusive:
           type: string
           format: date
+        assigned_name:
+          type: string
+          nullable: true
+          description: 収集担当者の表示名。窓口のみ。
         assigned_to:
           type: integer
           format: int64
@@ -1494,6 +2973,29 @@ components:
             type: integer
             minimum: 1
             maximum: 7
+        municipality_code:
+          type: string
+        waste_type:
+          type: string
+        category_label:
+          type: string
+        area_key:
+          type: string
+        recurrence:
+          allOf:
+            - $ref: '#/components/schemas/Recurrence'
+          nullable: true
+        municipal_dataset_id:
+          type: integer
+          minimum: 1
+          nullable: true
+        public_status:
+          type: string
+        version:
+          type: integer
+          minimum: 1
+        agreement_note:
+          type: string
     DeskHousehold:
       type: object
       additionalProperties: false
@@ -1544,6 +3046,13 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Plan'
+        municipality_code:
+          type: string
+        version:
+          type: integer
+          minimum: 1
+        address_verified:
+          type: boolean
     PublicVisit:
       type: object
       additionalProperties: false
@@ -1579,13 +3088,12 @@ components:
           format: date
         waste_type:
           type: string
-          enum:
-            - burnable
         schedule_status:
           type: string
           enum:
             - scheduled
             - suspended
+            - cancelled
         result:
           type: string
           nullable: true
@@ -1612,6 +3120,8 @@ components:
           nullable: true
         schedule_report_mismatch:
           type: boolean
+        category_label:
+          type: string
     FieldVisit:
       type: object
       additionalProperties: false
@@ -1654,13 +3164,12 @@ components:
           format: date
         waste_type:
           type: string
-          enum:
-            - burnable
         schedule_status:
           type: string
           enum:
             - scheduled
             - suspended
+            - cancelled
         result:
           type: string
           nullable: true
@@ -1737,6 +3246,8 @@ components:
               type: string
               format: date-time
           nullable: true
+        category_label:
+          type: string
     DeskVisit:
       type: object
       additionalProperties: false
@@ -1750,6 +3261,7 @@ components:
         - schedule_status
         - result
         - assigned_to
+        - assigned_name
         - unreported
         - suspension_status
         - followup_status
@@ -1777,13 +3289,12 @@ components:
           format: date
         waste_type:
           type: string
-          enum:
-            - burnable
         schedule_status:
           type: string
           enum:
             - scheduled
             - suspended
+            - cancelled
         result:
           type: string
           nullable: true
@@ -1793,6 +3304,10 @@ components:
             - unable_to_collect
             - not_visited
             - null
+        assigned_name:
+          type: string
+          nullable: true
+          description: 収集担当者の表示名。窓口のみ。
         assigned_to:
           type: integer
           format: int64
@@ -1862,6 +3377,8 @@ components:
             type: integer
             format: int64
             minimum: 1
+        category_label:
+          type: string
     Portal:
       type: object
       additionalProperties: false
@@ -1915,13 +3432,12 @@ components:
               format: date
             waste_type:
               type: string
-              enum:
-                - burnable
             schedule_status:
               type: string
               enum:
                 - scheduled
                 - suspended
+                - cancelled
             result:
               type: string
               nullable: true
@@ -1948,6 +3464,8 @@ components:
               nullable: true
             schedule_report_mismatch:
               type: boolean
+            category_label:
+              type: string
           nullable: true
         suspended:
           type: array
@@ -1964,6 +3482,77 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PublicVisit'
+        next_visits:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - performed_at
+              - id
+              - household_id
+              - label
+              - visit_date
+              - waste_type
+              - schedule_status
+              - result
+              - suspension_status
+              - followup_status
+              - schedule_report_mismatch
+            properties:
+              performed_at:
+                type: string
+                format: date-time
+                nullable: true
+              id:
+                type: integer
+                format: int64
+                minimum: 1
+              household_id:
+                type: integer
+                format: int64
+                minimum: 1
+              label:
+                type: string
+              visit_date:
+                type: string
+                format: date
+              waste_type:
+                type: string
+              schedule_status:
+                type: string
+                enum:
+                  - scheduled
+                  - suspended
+                  - cancelled
+              result:
+                type: string
+                nullable: true
+                enum:
+                  - collected
+                  - no_waste
+                  - unable_to_collect
+                  - not_visited
+                  - null
+              suspension_status:
+                type: string
+                enum:
+                  - pending
+                  - applied
+                  - rejected
+                  - null
+                nullable: true
+              followup_status:
+                type: string
+                enum:
+                  - open
+                  - closed
+                  - null
+                nullable: true
+              schedule_report_mismatch:
+                type: boolean
+              category_label:
+                type: string
     ReportView:
       type: object
       additionalProperties: false
@@ -2282,6 +3871,23 @@ components:
         - reason
         - note
         - other_open_ids
+        - owner_id
+        - owner_name
+        - owner_since
+        - next_action
+        - due_at
+        - handover_to
+        - handover_name
+        - handover_requested_by
+        - handover_requested_at
+        - handover_reason
+        - created_at
+        - updated_at
+        - municipality_code
+        - owner_available
+        - handover_target_available
+        - is_overdue
+        - allowed_actions
       properties:
         id:
           type: integer
@@ -2304,21 +3910,21 @@ components:
           type: boolean
         schedule_report_mismatch:
           type: boolean
-        status:
+        status: &ref_3
           type: string
           enum:
             - open
             - closed
         version:
           type: integer
-        resolution:
+        resolution: &ref_12
           type: string
           maxLength: 1000
-        closed_at:
+        closed_at: &ref_13
           type: string
           format: date-time
           nullable: true
-        closed_by:
+        closed_by: &ref_14
           type: integer
           format: int64
           minimum: 1
@@ -2336,6 +3942,646 @@ components:
             type: integer
             format: int64
             minimum: 1
+        owner_id: &ref_4
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        owner_name: *ref_1
+        owner_since: &ref_5
+          type: string
+          format: date-time
+          nullable: true
+        next_action: &ref_6
+          type: string
+          maxLength: 300
+        due_at: &ref_7
+          type: string
+          format: date-time
+          nullable: true
+        handover_to: &ref_8
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        handover_name: *ref_1
+        handover_requested_by: &ref_9
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        handover_requested_at: &ref_10
+          type: string
+          format: date-time
+          nullable: true
+        handover_reason: &ref_11
+          type: string
+          maxLength: 1000
+        created_at: *ref_2
+        updated_at:
+          type: string
+          format: date-time
+          nullable: true
+        municipality_code: *ref_1
+        owner_available:
+          type: boolean
+        handover_target_available:
+          type: boolean
+        is_overdue:
+          type: boolean
+        allowed_actions:
+          type: array
+          items:
+            type: string
+            enum:
+              - claim
+              - progress
+              - handover
+              - accept
+              - decline
+              - cancel
+              - takeover
+              - close
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseEvent'
+    Recurrence:
+      type: object
+      additionalProperties: false
+      required:
+        - kind
+      properties:
+        kind:
+          type: string
+          enum:
+            - weekly
+            - monthly
+            - biweekly
+            - dates
+        weekdays:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            maximum: 7
+        ordinals:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            maximum: 5
+        anchor:
+          type: string
+          format: date
+        dates:
+          type: array
+          items:
+            type: string
+            format: date
+        include:
+          type: array
+          items:
+            type: string
+            format: date
+        exclude:
+          type: array
+          items:
+            type: string
+            format: date
+    HouseholdInput:
+      type: object
+      additionalProperties: false
+      required:
+        - municipality_code
+        - label
+        - district
+        - building_address
+        - address_verified
+        - room
+        - collection_point
+        - work_notes
+        - contact_method
+        - private_contact
+        - no_waste_action
+        - eligibility_confirmed
+        - expected_version
+      properties:
+        municipality_code:
+          type: string
+          pattern: ^131(0[1-9]|1[0-9]|2[0-3])$
+        label:
+          type: string
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        building_address:
+          type: string
+          maxLength: 255
+        address_verified:
+          type: boolean
+        room:
+          type: string
+          maxLength: 100
+        collection_point:
+          type: string
+          maxLength: 255
+        work_notes:
+          type: string
+          maxLength: 1000
+        contact_method:
+          type: string
+          enum:
+            - phone
+            - in_person
+            - paper
+        private_contact:
+          type: string
+          maxLength: 255
+        no_waste_action:
+          type: string
+          enum:
+            - report_only
+            - contact_desk
+        eligibility_confirmed:
+          type: boolean
+        expected_version:
+          type: integer
+          minimum: 0
+    PlanInput:
+      type: object
+      additionalProperties: false
+      required:
+        - household_id
+        - waste_type
+        - category_label
+        - area_key
+        - municipal_dataset_id
+        - recurrence
+        - valid_from
+        - valid_until_exclusive
+        - assigned_to
+        - agreement_note
+        - area_evidence
+        - area_checked_on
+        - expected_version
+      properties:
+        household_id:
+          type: integer
+          minimum: 1
+        waste_type:
+          type: string
+          maxLength: 32
+        category_label:
+          type: string
+          maxLength: 100
+        area_key:
+          type: string
+          maxLength: 200
+        municipal_dataset_id:
+          type: integer
+          minimum: 0
+        recurrence:
+          $ref: '#/components/schemas/Recurrence'
+        valid_from:
+          type: string
+          format: date
+        valid_until_exclusive:
+          type: string
+          format: date
+        assigned_to:
+          type: integer
+          minimum: 0
+        agreement_note:
+          type: string
+          maxLength: 1000
+        area_evidence:
+          type: string
+          maxLength: 1000
+        area_checked_on:
+          type: string
+          format: date
+        expected_version:
+          type: integer
+          minimum: 0
+        preview_token:
+          type: string
+    PlanPreview:
+      type: object
+      additionalProperties: false
+      required:
+        - added
+        - changed
+        - cancelled
+        - blocked
+        - preview_token
+      properties:
+        added:
+          type: array
+          items:
+            type: string
+            format: date
+        changed:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        cancelled:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        blocked:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        preview_token:
+          type: string
+    ManagementReceipt:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - version
+        - fetched_at
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        version:
+          type: integer
+          minimum: 1
+        fetched_at:
+          type: string
+          format: date-time
+    Municipality:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name
+        - desk_contact
+        - support_url
+        - no_waste_actions
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        desk_contact:
+          type: string
+        support_url:
+          type: string
+        no_waste_actions:
+          type: array
+          items:
+            type: string
+    MunicipalRule:
+      type: object
+      additionalProperties: false
+      required:
+        - area_key
+        - area_label
+        - scope_note
+        - category_id
+        - category_label
+        - family
+        - schedule
+        - locator
+        - original_text
+        - requires_confirmation
+      properties:
+        area_key:
+          type: string
+        area_label:
+          type: string
+        scope_note:
+          type: string
+        category_id:
+          type: string
+        category_label:
+          type: string
+        family:
+          type: string
+        schedule:
+          $ref: '#/components/schemas/Recurrence'
+        locator:
+          type: string
+        original_text:
+          type: string
+        requires_confirmation:
+          type: boolean
+    MunicipalDocument:
+      type: object
+      additionalProperties: false
+      required:
+        - municipality_code
+        - source_id
+        - source_url
+        - parser_version
+        - license
+        - license_url
+        - valid_from
+        - valid_until_exclusive
+        - coverage_note
+        - rules
+      properties:
+        municipality_code:
+          type: string
+        source_id:
+          type: string
+        source_url:
+          type: string
+        parser_version:
+          type: string
+        license:
+          type: string
+        license_url:
+          type: string
+        valid_from:
+          type: string
+          description: YYYY-MM-DD。対象期間の明記がない資料は空文字。
+        valid_until_exclusive:
+          type: string
+          description: YYYY-MM-DD。対象期間の明記がない資料は空文字。
+        period_status:
+          type: string
+        source_rows:
+          type: integer
+        structure_hash:
+          type: string
+        issues:
+          type: array
+          items:
+            type: string
+        coverage_note:
+          type: string
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/MunicipalRule'
+    MunicipalSource:
+      type: object
+      additionalProperties: false
+      required:
+        - municipality_code
+        - source_id
+        - source_url
+        - dataset_id
+        - last_fetched_at
+        - last_fetch_status
+        - checked_at
+        - status
+        - document
+        - pending_count
+      properties:
+        municipality_code:
+          type: string
+        source_id:
+          type: string
+        source_url:
+          type: string
+        dataset_id:
+          type: integer
+          minimum: 1
+          nullable: true
+        last_fetched_at:
+          type: string
+          format: date-time
+          nullable: true
+        last_error:
+          type: string
+        last_fetch_status:
+          type: string
+        checked_at:
+          type: string
+          format: date-time
+          nullable: true
+        status:
+          type: string
+          enum:
+            - unverified
+            - verified
+            - period_unknown
+            - out_of_period
+            - review_required
+        document:
+          allOf:
+            - $ref: '#/components/schemas/MunicipalDocument'
+          nullable: true
+        source:
+          type: object
+          nullable: true
+          additionalProperties: true
+        parse_status:
+          type: string
+        parse_error:
+          type: string
+        rule_count:
+          type: integer
+        source_rows:
+          type: integer
+        pending_count:
+          type: integer
+          minimum: 0
+    Assignee:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        name:
+          type: string
+    CaseState:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - owner_id
+        - owner_name
+        - owner_since
+        - next_action
+        - due_at
+        - handover_to
+        - handover_name
+        - handover_requested_by
+        - handover_requested_at
+        - handover_reason
+        - resolution
+        - closed_at
+        - closed_by
+      properties: &ref_16
+        status: *ref_3
+        owner_id: *ref_4
+        owner_name: *ref_1
+        owner_since: *ref_5
+        next_action: *ref_6
+        due_at: *ref_7
+        handover_to: *ref_8
+        handover_name: *ref_1
+        handover_requested_by: *ref_9
+        handover_requested_at: *ref_10
+        handover_reason: *ref_11
+        resolution: *ref_12
+        closed_at: *ref_13
+        closed_by: *ref_14
+    CaseEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - case_version
+        - event_type
+        - actor_id
+        - actor_name
+        - recorded_at
+        - note
+        - before
+        - after
+      properties:
+        id: *ref_15
+        case_version: *ref_15
+        event_type:
+          type: string
+          enum:
+            - created
+            - claimed
+            - progress_recorded
+            - handover_requested
+            - handover_accepted
+            - handover_declined
+            - handover_cancelled
+            - taken_over
+            - closed
+        actor_id: *ref_15
+        actor_name: *ref_1
+        recorded_at: *ref_2
+        note: *ref_1
+        before:
+          type: object
+          additionalProperties: false
+          required:
+            - status
+            - owner_id
+            - owner_name
+            - owner_since
+            - next_action
+            - due_at
+            - handover_to
+            - handover_name
+            - handover_requested_by
+            - handover_requested_at
+            - handover_reason
+            - resolution
+            - closed_at
+            - closed_by
+          properties: *ref_16
+          nullable: true
+        after:
+          $ref: '#/components/schemas/CaseState'
+    ClaimInput:
+      type: object
+      additionalProperties: false
+      required:
+        - expected_version
+        - next_action
+        - due_at
+      properties:
+        expected_version: *ref_15
+        next_action: &ref_17
+          type: string
+          minLength: 1
+          maxLength: 300
+        due_at: &ref_18
+          type: string
+          format: date-time
+          description: タイムゾーン付き・分単位。新しい値は未来。元の期限を維持する場合は超過していても可。
+    ProgressInput:
+      type: object
+      additionalProperties: false
+      required:
+        - expected_version
+        - note
+        - next_action
+        - due_at
+        - due_change_reason
+      properties:
+        expected_version: *ref_15
+        note: &ref_19
+          type: string
+          minLength: 1
+          maxLength: 1000
+        next_action: *ref_17
+        due_at: *ref_18
+        due_change_reason: &ref_20
+          type: string
+          maxLength: 1000
+          description: 既存期限を変更するとき必須。維持時は空文字。
+    HandoverInput:
+      type: object
+      additionalProperties: false
+      required:
+        - expected_version
+        - to_account_id
+        - reason
+      properties:
+        expected_version: *ref_15
+        to_account_id: *ref_15
+        reason: *ref_19
+    TakeoverInput:
+      type: object
+      additionalProperties: false
+      required:
+        - expected_version
+        - reason
+        - next_action
+        - due_at
+        - due_change_reason
+      properties:
+        expected_version: *ref_15
+        reason: *ref_19
+        next_action: *ref_17
+        due_at: *ref_18
+        due_change_reason: *ref_20
+    HandoverDecisionInput:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required:
+            - expected_version
+            - decision
+            - next_action
+            - due_at
+            - due_change_reason
+          properties:
+            expected_version: *ref_15
+            decision:
+              type: string
+              enum:
+                - accept
+            next_action: *ref_17
+            due_at: *ref_18
+            due_change_reason: *ref_20
+        - type: object
+          additionalProperties: false
+          required:
+            - expected_version
+            - decision
+            - reason
+          properties:
+            expected_version: *ref_15
+            decision:
+              type: string
+              enum:
+                - decline
+                - cancel
+            reason: *ref_19
   securitySchemes:
     sessionCookie:
       type: apiKey

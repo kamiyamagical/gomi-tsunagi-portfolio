@@ -27,7 +27,7 @@ func Lock(ctx context.Context, db *sql.DB, name string) (*sql.Conn, func(), erro
 		return nil, nil, err
 	}
 	var ok sql.NullInt64
-	err = c.QueryRowContext(ctx, "SELECT GET_LOCK(CONCAT(DATABASE(), ?), 10)", ":"+name).Scan(&ok)
+	err = c.QueryRowContext(ctx, "SELECT GET_LOCK(SHA2(CONCAT(DATABASE(), ?), 256), 10)", ":"+name).Scan(&ok)
 	if err != nil || !ok.Valid || ok.Int64 != 1 {
 		c.Close()
 		if err == nil {
@@ -38,7 +38,7 @@ func Lock(ctx context.Context, db *sql.DB, name string) (*sql.Conn, func(), erro
 	return c, func() {
 		cleanup, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
-		_, _ = c.ExecContext(cleanup, "SELECT RELEASE_LOCK(CONCAT(DATABASE(), ?))", ":"+name)
+		_, _ = c.ExecContext(cleanup, "SELECT RELEASE_LOCK(SHA2(CONCAT(DATABASE(), ?), 256))", ":"+name)
 		c.Close()
 	}, nil
 }

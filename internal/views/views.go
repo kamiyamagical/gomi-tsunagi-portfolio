@@ -3,6 +3,7 @@ package views
 import (
 	"context"
 	"database/sql"
+	"gomi-support/internal/access"
 	"gomi-support/internal/schedule"
 	"net/url"
 	"strings"
@@ -23,6 +24,9 @@ type WorkInfo struct {
 	MapURL          *string `json:"map_url"`
 }
 type DeskHousehold struct {
+	MunicipalityCode string `json:"municipality_code"`
+	Version          int    `json:"version"`
+	AddressVerified  bool   `json:"address_verified"`
 	HouseholdSummary
 	WorkInfo
 	District       string          `json:"district"`
@@ -39,6 +43,7 @@ type PublicVisit struct {
 	HouseholdID      int64      `json:"household_id"`
 	Label            string     `json:"label"`
 	Date             string     `json:"visit_date"`
+	CategoryLabel    string     `json:"category_label"`
 	WasteType        string     `json:"waste_type"`
 	Status           string     `json:"schedule_status"`
 	Result           *string    `json:"result"`
@@ -53,21 +58,26 @@ type DeskVisit struct {
 	PendingIDs     []int64     `json:"pending_suspension_ids"`
 	UndeliveredIDs []int64     `json:"undelivered_suspension_ids"`
 	PublicVisit
-	AssignedTo *int64 `json:"assigned_to"`
-	Unreported bool   `json:"unreported"`
+	AssignedName *string `json:"assigned_name"`
+	AssignedTo   *int64  `json:"assigned_to"`
+	Unreported   bool    `json:"unreported"`
 }
 type Portal struct {
 	Pending []PublicVisit `json:"pending"`
 	HouseholdSummary
-	Next      *PublicVisit  `json:"next_visit"`
-	Suspended []PublicVisit `json:"suspended"`
-	Recent    []PublicVisit `json:"recent"`
-	Contact   string        `json:"desk_contact"`
+	NextVisits []PublicVisit `json:"next_visits"`
+	Next       *PublicVisit  `json:"next_visit"`
+	Suspended  []PublicVisit `json:"suspended"`
+	Recent     []PublicVisit `json:"recent"`
+	Contact    string        `json:"desk_contact"`
 }
 
 func (s Store) Households(ctx context.Context, accountID int64, portal bool, q string) ([]HouseholdSummary, error) {
 	query := "SELECT h.id,h.label FROM households h WHERE h.label LIKE ?"
 	args := []any{"%" + q + "%"}
+	predicate, scopeArgs := access.Scope(ctx, "h")
+	query += " AND " + predicate
+	args = append(args, scopeArgs...)
 	if portal {
 		query += " AND EXISTS (SELECT 1 FROM household_access_grants g WHERE g.household_id=h.id AND g.account_id=? AND g.active=TRUE AND g.revoked_at IS NULL)"
 		args = append(args, accountID)
@@ -96,11 +106,15 @@ func mapLink(address string, verified bool) *string {
 }
 func (s Store) Household(ctx context.Context, id int64) (DeskHousehold, error) {
 	var h DeskHousehold
+	if e := access.Resource(ctx, s.DB, "households", id); e != nil {
+		return h, e
+	}
 	var verified bool
-	err := s.DB.QueryRowContext(ctx, `SELECT id,label,district,building_address,room,collection_point,work_notes,no_waste_action,address_verified,contact_method,private_contact FROM households WHERE id=?`, id).Scan(&h.ID, &h.Label, &h.District, &h.BuildingAddress, &h.Room, &h.CollectionPoint, &h.WorkNotes, &h.NoWasteAction, &verified, &h.ContactMethod, &h.PrivateContact)
+	err := s.DB.QueryRowContext(ctx, `SELECT id,label,district,building_address,room,collection_point,work_notes,no_waste_action,address_verified,contact_method,private_contact,municipality_code,version FROM households WHERE id=?`, id).Scan(&h.ID, &h.Label, &h.District, &h.BuildingAddress, &h.Room, &h.CollectionPoint, &h.WorkNotes, &h.NoWasteAction, &verified, &h.ContactMethod, &h.PrivateContact, &h.MunicipalityCode, &h.Version)
 	if err != nil {
 		return h, err
 	}
+	h.AddressVerified = verified
 	h.MapURL = mapLink(h.BuildingAddress, verified)
 	h.Plans = []schedule.Plan{}
 	plans, err := (schedule.Store{DB: s.DB}).Plans(ctx)
@@ -145,9 +159,10 @@ func (s Store) visitSnapshot(ctx context.Context, read func(queryer) (any, error
 
 func readVisits(ctx context.Context, q queryer, role string, accountID int64, f VisitFilter, now time.Time) (any, error) {
 	query := `SELECT v.id,v.household_id,h.label,DATE_FORMAT(v.visit_date,'%Y-%m-%d'),v.waste_type,v.schedule_status,v.result,v.performed_at,
- v.assigned_to,h.building_address,h.room,h.collection_point,h.work_notes,h.no_waste_action,h.address_verified
- FROM visits v JOIN households h ON h.id=v.household_id WHERE 1=1`
-	args := []any{}
+ v.assigned_to,a.display_name,h.building_address,h.room,h.collection_point,h.work_notes,h.no_waste_action,h.address_verified,p.category_label
+ FROM visits v JOIN support_plans p ON p.id=v.plan_id JOIN households h ON h.id=v.household_id LEFT JOIN accounts a ON a.id=v.assigned_to WHERE 1=1`
+	predicate, args := access.Scope(ctx, "h")
+	query += " AND " + predicate
 	if f.Date != "" {
 		query += " AND v.visit_date=?"
 		args = append(args, f.Date)
@@ -174,8 +189,9 @@ func readVisits(ctx context.Context, q queryer, role string, accountID int64, f 
 		var v PublicVisit
 		var work WorkInfo
 		var assigned *int64
+		var assignedName *string
 		var verified bool
-		if err = rows.Scan(&v.ID, &v.HouseholdID, &v.Label, &v.Date, &v.WasteType, &v.Status, &v.Result, &v.PerformedAt, &assigned, &work.BuildingAddress, &work.Room, &work.CollectionPoint, &work.WorkNotes, &work.NoWasteAction, &verified); err != nil {
+		if err = rows.Scan(&v.ID, &v.HouseholdID, &v.Label, &v.Date, &v.WasteType, &v.Status, &v.Result, &v.PerformedAt, &assigned, &assignedName, &work.BuildingAddress, &work.Room, &work.CollectionPoint, &work.WorkNotes, &work.NoWasteAction, &verified, &v.CategoryLabel); err != nil {
 			rows.Close()
 			return nil, err
 		}
@@ -183,7 +199,7 @@ func readVisits(ctx context.Context, q queryer, role string, accountID int64, f 
 			work.MapURL = mapLink(work.BuildingAddress, verified)
 			field = append(field, FieldVisit{PublicVisit: v, WorkInfo: work})
 		} else {
-			desk = append(desk, DeskVisit{PublicVisit: v, AssignedTo: assigned, Unreported: v.Date <= now.In(schedule.Tokyo).Format(time.DateOnly) && v.Status == "scheduled" && v.Result == nil})
+			desk = append(desk, DeskVisit{PublicVisit: v, AssignedTo: assigned, AssignedName: assignedName, Unreported: v.Date <= now.In(schedule.Tokyo).Format(time.DateOnly) && v.Status == "scheduled" && v.Result == nil})
 		}
 	}
 	err = rows.Err()
@@ -228,6 +244,7 @@ func readVisits(ctx context.Context, q queryer, role string, accountID int64, f 
 }
 func (s Store) Portal(ctx context.Context, accountID, id int64, now time.Time) (Portal, error) {
 	var p Portal
+	p.NextVisits = []PublicVisit{}
 	p.Recent = []PublicVisit{}
 	p.Pending = []PublicVisit{}
 	p.Suspended = []PublicVisit{}
@@ -238,11 +255,11 @@ func (s Store) Portal(ctx context.Context, accountID, id int64, now time.Time) (
 		return p, err
 	}
 	defer tx.Rollback()
-	err = tx.QueryRowContext(ctx, `SELECT h.id,h.label FROM households h JOIN household_access_grants g ON g.household_id=h.id WHERE h.id=? AND g.account_id=? AND g.active=TRUE AND g.revoked_at IS NULL`, id, accountID).Scan(&p.ID, &p.Label)
+	err = tx.QueryRowContext(ctx, `SELECT h.id,h.label,m.desk_contact FROM households h JOIN municipalities m ON m.code=h.municipality_code JOIN household_access_grants g ON g.household_id=h.id WHERE h.id=? AND g.account_id=? AND g.active=TRUE AND g.revoked_at IS NULL`, id, accountID).Scan(&p.ID, &p.Label, &p.Contact)
 	if err != nil {
 		return p, err
 	}
-	rows, err := tx.QueryContext(ctx, `SELECT id,household_id,DATE_FORMAT(visit_date,'%Y-%m-%d'),waste_type,schedule_status,result,performed_at FROM visits WHERE household_id=? ORDER BY visit_date DESC,id DESC`, id)
+	rows, err := tx.QueryContext(ctx, `SELECT v.id,v.household_id,DATE_FORMAT(v.visit_date,'%Y-%m-%d'),v.waste_type,v.schedule_status,v.result,v.performed_at,p.category_label FROM visits v JOIN support_plans p ON p.id=v.plan_id WHERE v.household_id=? ORDER BY v.visit_date DESC,v.id DESC`, id)
 	if err != nil {
 		return p, err
 	}
@@ -251,7 +268,7 @@ func (s Store) Portal(ctx context.Context, accountID, id int64, now time.Time) (
 	for rows.Next() {
 		var v PublicVisit
 		v.Label = p.Label
-		if err = rows.Scan(&v.ID, &v.HouseholdID, &v.Date, &v.WasteType, &v.Status, &v.Result, &v.PerformedAt); err != nil {
+		if err = rows.Scan(&v.ID, &v.HouseholdID, &v.Date, &v.WasteType, &v.Status, &v.Result, &v.PerformedAt, &v.CategoryLabel); err != nil {
 			rows.Close()
 			return p, err
 		}
@@ -278,6 +295,13 @@ func (s Store) Portal(ctx context.Context, accountID, id int64, now time.Time) (
 		}
 		if v.Date <= today && len(p.Recent) < 10 {
 			p.Recent = append(p.Recent, v)
+		}
+	}
+	if p.Next != nil {
+		for _, v := range all {
+			if v.Date == p.Next.Date && v.Status == "scheduled" && v.Result == nil {
+				p.NextVisits = append(p.NextVisits, v)
+			}
 		}
 	}
 	return p, tx.Commit()

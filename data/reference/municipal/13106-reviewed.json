@@ -1,0 +1,2200 @@
+{
+  "municipality_code": "13106",
+  "source_id": "taito-schedule",
+  "source_url": "https://www.city.taito.lg.jp/kusei/online/opendata/koutu/gomibunbetuitiran.files/tiikibetusyuusyuuyoubiitiran.csv",
+  "parser_version": "csv-v2",
+  "license": "CC BY 4.0",
+  "license_url": "https://www.city.taito.lg.jp/kusei/online/opendata/koutu/gomibunbetuitiran.html",
+  "valid_from": "",
+  "valid_until_exclusive": "",
+  "coverage_note": "原本の39行から117件の地域・区分ルールを変換。建物・集積所は個別確認が必要。年末年始等の別途告知は未統合。",
+  "period_status": "not_stated",
+  "source_rows": 39,
+  "structure_hash": "strict-csv-13106",
+  "rules": [
+    {
+      "area_key": "b69776e5a4fdabe5625d6e1a",
+      "area_label": "秋葉原",
+      "scope_note": "秋葉原",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 2 column 資源",
+      "original_text": "[\"あ\",\"秋葉原\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "b69776e5a4fdabe5625d6e1a",
+      "area_label": "秋葉原",
+      "scope_note": "秋葉原",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 2 column 燃やすごみ",
+      "original_text": "[\"あ\",\"秋葉原\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "b69776e5a4fdabe5625d6e1a",
+      "area_label": "秋葉原",
+      "scope_note": "秋葉原",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 2 column 燃やさないごみ",
+      "original_text": "[\"あ\",\"秋葉原\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d9e9609d0e16568cee48d0ec",
+      "area_label": "浅草1丁目・浅草2丁目",
+      "scope_note": "浅草1丁目・浅草2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 3 column 資源",
+      "original_text": "[\"あ\",\"浅草1丁目・浅草2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d9e9609d0e16568cee48d0ec",
+      "area_label": "浅草1丁目・浅草2丁目",
+      "scope_note": "浅草1丁目・浅草2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 3 column 燃やすごみ",
+      "original_text": "[\"あ\",\"浅草1丁目・浅草2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d9e9609d0e16568cee48d0ec",
+      "area_label": "浅草1丁目・浅草2丁目",
+      "scope_note": "浅草1丁目・浅草2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 3 column 燃やさないごみ",
+      "original_text": "[\"あ\",\"浅草1丁目・浅草2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f575a236a410178a14771778",
+      "area_label": "浅草3丁目・浅草4丁目・浅草5丁目・浅草6丁目・浅草7丁目",
+      "scope_note": "浅草3丁目・浅草4丁目・浅草5丁目・浅草6丁目・浅草7丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 4 column 資源",
+      "original_text": "[\"あ\",\"浅草3丁目・浅草4丁目・浅草5丁目・浅草6丁目・浅草7丁目\",\"月曜\",\"火曜・金曜\",\"その月の1回目・3回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f575a236a410178a14771778",
+      "area_label": "浅草3丁目・浅草4丁目・浅草5丁目・浅草6丁目・浅草7丁目",
+      "scope_note": "浅草3丁目・浅草4丁目・浅草5丁目・浅草6丁目・浅草7丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 4 column 燃やすごみ",
+      "original_text": "[\"あ\",\"浅草3丁目・浅草4丁目・浅草5丁目・浅草6丁目・浅草7丁目\",\"月曜\",\"火曜・金曜\",\"その月の1回目・3回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f575a236a410178a14771778",
+      "area_label": "浅草3丁目・浅草4丁目・浅草5丁目・浅草6丁目・浅草7丁目",
+      "scope_note": "浅草3丁目・浅草4丁目・浅草5丁目・浅草6丁目・浅草7丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 4 column 燃やさないごみ",
+      "original_text": "[\"あ\",\"浅草3丁目・浅草4丁目・浅草5丁目・浅草6丁目・浅草7丁目\",\"月曜\",\"火曜・金曜\",\"その月の1回目・3回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6316b296690a4123ad191cd6",
+      "area_label": "浅草橋1丁目・浅草橋2丁目・浅草橋3丁目・浅草橋4丁目・浅草橋5丁目",
+      "scope_note": "浅草橋1丁目・浅草橋2丁目・浅草橋3丁目・浅草橋4丁目・浅草橋5丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 5 column 資源",
+      "original_text": "[\"あ\",\"浅草橋1丁目・浅草橋2丁目・浅草橋3丁目・浅草橋4丁目・浅草橋5丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6316b296690a4123ad191cd6",
+      "area_label": "浅草橋1丁目・浅草橋2丁目・浅草橋3丁目・浅草橋4丁目・浅草橋5丁目",
+      "scope_note": "浅草橋1丁目・浅草橋2丁目・浅草橋3丁目・浅草橋4丁目・浅草橋5丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 5 column 燃やすごみ",
+      "original_text": "[\"あ\",\"浅草橋1丁目・浅草橋2丁目・浅草橋3丁目・浅草橋4丁目・浅草橋5丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6316b296690a4123ad191cd6",
+      "area_label": "浅草橋1丁目・浅草橋2丁目・浅草橋3丁目・浅草橋4丁目・浅草橋5丁目",
+      "scope_note": "浅草橋1丁目・浅草橋2丁目・浅草橋3丁目・浅草橋4丁目・浅草橋5丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 5 column 燃やさないごみ",
+      "original_text": "[\"あ\",\"浅草橋1丁目・浅草橋2丁目・浅草橋3丁目・浅草橋4丁目・浅草橋5丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a7c30041dbd062ad8f53e333",
+      "area_label": "池之端1丁目・池之端2丁目・池之端3丁目・池之端4丁目",
+      "scope_note": "池之端1丁目・池之端2丁目・池之端3丁目・池之端4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 6 column 資源",
+      "original_text": "[\"い\",\"池之端1丁目・池之端2丁目・池之端3丁目・池之端4丁目\",\"水曜\",\"月曜・木曜\",\"その月の2回目・4回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a7c30041dbd062ad8f53e333",
+      "area_label": "池之端1丁目・池之端2丁目・池之端3丁目・池之端4丁目",
+      "scope_note": "池之端1丁目・池之端2丁目・池之端3丁目・池之端4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 6 column 燃やすごみ",
+      "original_text": "[\"い\",\"池之端1丁目・池之端2丁目・池之端3丁目・池之端4丁目\",\"水曜\",\"月曜・木曜\",\"その月の2回目・4回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a7c30041dbd062ad8f53e333",
+      "area_label": "池之端1丁目・池之端2丁目・池之端3丁目・池之端4丁目",
+      "scope_note": "池之端1丁目・池之端2丁目・池之端3丁目・池之端4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 6 column 燃やさないごみ",
+      "original_text": "[\"い\",\"池之端1丁目・池之端2丁目・池之端3丁目・池之端4丁目\",\"水曜\",\"月曜・木曜\",\"その月の2回目・4回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "797dd657700c0443174f20c9",
+      "area_label": "今戸1丁目・今戸2丁目",
+      "scope_note": "今戸1丁目・今戸2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 7 column 資源",
+      "original_text": "[\"い\",\"今戸1丁目・今戸2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "797dd657700c0443174f20c9",
+      "area_label": "今戸1丁目・今戸2丁目",
+      "scope_note": "今戸1丁目・今戸2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 7 column 燃やすごみ",
+      "original_text": "[\"い\",\"今戸1丁目・今戸2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "797dd657700c0443174f20c9",
+      "area_label": "今戸1丁目・今戸2丁目",
+      "scope_note": "今戸1丁目・今戸2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 7 column 燃やさないごみ",
+      "original_text": "[\"い\",\"今戸1丁目・今戸2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e9cd734cdef1361382a7dc33",
+      "area_label": "入谷1丁目・入谷2丁目",
+      "scope_note": "入谷1丁目・入谷2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 8 column 資源",
+      "original_text": "[\"い\",\"入谷1丁目・入谷2丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e9cd734cdef1361382a7dc33",
+      "area_label": "入谷1丁目・入谷2丁目",
+      "scope_note": "入谷1丁目・入谷2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 8 column 燃やすごみ",
+      "original_text": "[\"い\",\"入谷1丁目・入谷2丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e9cd734cdef1361382a7dc33",
+      "area_label": "入谷1丁目・入谷2丁目",
+      "scope_note": "入谷1丁目・入谷2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          2
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 8 column 燃やさないごみ",
+      "original_text": "[\"い\",\"入谷1丁目・入谷2丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4be0a516a18a2a66e8a0e333",
+      "area_label": "上野1丁目・上野2丁目・上野3丁目・上野4丁目・上野5丁目・上野6丁目・上野7丁目",
+      "scope_note": "上野1丁目・上野2丁目・上野3丁目・上野4丁目・上野5丁目・上野6丁目・上野7丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 9 column 資源",
+      "original_text": "[\"う\",\"上野1丁目・上野2丁目・上野3丁目・上野4丁目・上野5丁目・上野6丁目・上野7丁目\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4be0a516a18a2a66e8a0e333",
+      "area_label": "上野1丁目・上野2丁目・上野3丁目・上野4丁目・上野5丁目・上野6丁目・上野7丁目",
+      "scope_note": "上野1丁目・上野2丁目・上野3丁目・上野4丁目・上野5丁目・上野6丁目・上野7丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 9 column 燃やすごみ",
+      "original_text": "[\"う\",\"上野1丁目・上野2丁目・上野3丁目・上野4丁目・上野5丁目・上野6丁目・上野7丁目\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4be0a516a18a2a66e8a0e333",
+      "area_label": "上野1丁目・上野2丁目・上野3丁目・上野4丁目・上野5丁目・上野6丁目・上野7丁目",
+      "scope_note": "上野1丁目・上野2丁目・上野3丁目・上野4丁目・上野5丁目・上野6丁目・上野7丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 9 column 燃やさないごみ",
+      "original_text": "[\"う\",\"上野1丁目・上野2丁目・上野3丁目・上野4丁目・上野5丁目・上野6丁目・上野7丁目\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1b933d1b98cee22613b55c4a",
+      "area_label": "上野公園",
+      "scope_note": "上野公園",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 10 column 資源",
+      "original_text": "[\"う\",\"上野公園\",\"水曜\",\"月曜・木曜\",\"その月の2回目・4回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1b933d1b98cee22613b55c4a",
+      "area_label": "上野公園",
+      "scope_note": "上野公園",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 10 column 燃やすごみ",
+      "original_text": "[\"う\",\"上野公園\",\"水曜\",\"月曜・木曜\",\"その月の2回目・4回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1b933d1b98cee22613b55c4a",
+      "area_label": "上野公園",
+      "scope_note": "上野公園",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 10 column 燃やさないごみ",
+      "original_text": "[\"う\",\"上野公園\",\"水曜\",\"月曜・木曜\",\"その月の2回目・4回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3f8ae69259a24367f0f82604",
+      "area_label": "上野桜木1丁目・上野桜木2丁目",
+      "scope_note": "上野桜木1丁目・上野桜木2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 11 column 資源",
+      "original_text": "[\"う\",\"上野桜木1丁目・上野桜木2丁目\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3f8ae69259a24367f0f82604",
+      "area_label": "上野桜木1丁目・上野桜木2丁目",
+      "scope_note": "上野桜木1丁目・上野桜木2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 11 column 燃やすごみ",
+      "original_text": "[\"う\",\"上野桜木1丁目・上野桜木2丁目\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3f8ae69259a24367f0f82604",
+      "area_label": "上野桜木1丁目・上野桜木2丁目",
+      "scope_note": "上野桜木1丁目・上野桜木2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 11 column 燃やさないごみ",
+      "original_text": "[\"う\",\"上野桜木1丁目・上野桜木2丁目\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "94f94d87e664c5e23f8382e1",
+      "area_label": "雷門1丁目・雷門2丁目",
+      "scope_note": "雷門1丁目・雷門2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 12 column 資源",
+      "original_text": "[\"か\",\"雷門1丁目・雷門2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "94f94d87e664c5e23f8382e1",
+      "area_label": "雷門1丁目・雷門2丁目",
+      "scope_note": "雷門1丁目・雷門2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 12 column 燃やすごみ",
+      "original_text": "[\"か\",\"雷門1丁目・雷門2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "94f94d87e664c5e23f8382e1",
+      "area_label": "雷門1丁目・雷門2丁目",
+      "scope_note": "雷門1丁目・雷門2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 12 column 燃やさないごみ",
+      "original_text": "[\"か\",\"雷門1丁目・雷門2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f69e2f4bc44862c378a4962d",
+      "area_label": "北上野1丁目・北上野2丁目",
+      "scope_note": "北上野1丁目・北上野2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 13 column 資源",
+      "original_text": "[\"き\",\"北上野1丁目・北上野2丁目\",\"月曜\",\"火曜・金曜\",\"その月の2回目・4回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f69e2f4bc44862c378a4962d",
+      "area_label": "北上野1丁目・北上野2丁目",
+      "scope_note": "北上野1丁目・北上野2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 13 column 燃やすごみ",
+      "original_text": "[\"き\",\"北上野1丁目・北上野2丁目\",\"月曜\",\"火曜・金曜\",\"その月の2回目・4回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f69e2f4bc44862c378a4962d",
+      "area_label": "北上野1丁目・北上野2丁目",
+      "scope_note": "北上野1丁目・北上野2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 13 column 燃やさないごみ",
+      "original_text": "[\"き\",\"北上野1丁目・北上野2丁目\",\"月曜\",\"火曜・金曜\",\"その月の2回目・4回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "8ddfec675a504b93bfedb355",
+      "area_label": "清川1丁目・清川2丁目",
+      "scope_note": "清川1丁目・清川2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 14 column 資源",
+      "original_text": "[\"き\",\"清川1丁目・清川2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "8ddfec675a504b93bfedb355",
+      "area_label": "清川1丁目・清川2丁目",
+      "scope_note": "清川1丁目・清川2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 14 column 燃やすごみ",
+      "original_text": "[\"き\",\"清川1丁目・清川2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "8ddfec675a504b93bfedb355",
+      "area_label": "清川1丁目・清川2丁目",
+      "scope_note": "清川1丁目・清川2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 14 column 燃やさないごみ",
+      "original_text": "[\"き\",\"清川1丁目・清川2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a977d9958358b68817f395b0",
+      "area_label": "蔵前1丁目・蔵前2丁目・蔵前3丁目・蔵前4丁目",
+      "scope_note": "蔵前1丁目・蔵前2丁目・蔵前3丁目・蔵前4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 15 column 資源",
+      "original_text": "[\"く\",\"蔵前1丁目・蔵前2丁目・蔵前3丁目・蔵前4丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a977d9958358b68817f395b0",
+      "area_label": "蔵前1丁目・蔵前2丁目・蔵前3丁目・蔵前4丁目",
+      "scope_note": "蔵前1丁目・蔵前2丁目・蔵前3丁目・蔵前4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 15 column 燃やすごみ",
+      "original_text": "[\"く\",\"蔵前1丁目・蔵前2丁目・蔵前3丁目・蔵前4丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a977d9958358b68817f395b0",
+      "area_label": "蔵前1丁目・蔵前2丁目・蔵前3丁目・蔵前4丁目",
+      "scope_note": "蔵前1丁目・蔵前2丁目・蔵前3丁目・蔵前4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 15 column 燃やさないごみ",
+      "original_text": "[\"く\",\"蔵前1丁目・蔵前2丁目・蔵前3丁目・蔵前4丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6559f9dc1b3cc70ecab2f57d",
+      "area_label": "小島1丁目・小島2丁目",
+      "scope_note": "小島1丁目・小島2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 16 column 資源",
+      "original_text": "[\"こ\",\"小島1丁目・小島2丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6559f9dc1b3cc70ecab2f57d",
+      "area_label": "小島1丁目・小島2丁目",
+      "scope_note": "小島1丁目・小島2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 16 column 燃やすごみ",
+      "original_text": "[\"こ\",\"小島1丁目・小島2丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6559f9dc1b3cc70ecab2f57d",
+      "area_label": "小島1丁目・小島2丁目",
+      "scope_note": "小島1丁目・小島2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 16 column 燃やさないごみ",
+      "original_text": "[\"こ\",\"小島1丁目・小島2丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d12b6fd48065a09be728e505",
+      "area_label": "寿1丁目・寿2丁目",
+      "scope_note": "寿1丁目・寿2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 17 column 資源",
+      "original_text": "[\"こ\",\"寿1丁目・寿2丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d12b6fd48065a09be728e505",
+      "area_label": "寿1丁目・寿2丁目",
+      "scope_note": "寿1丁目・寿2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 17 column 燃やすごみ",
+      "original_text": "[\"こ\",\"寿1丁目・寿2丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d12b6fd48065a09be728e505",
+      "area_label": "寿1丁目・寿2丁目",
+      "scope_note": "寿1丁目・寿2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 17 column 燃やさないごみ",
+      "original_text": "[\"こ\",\"寿1丁目・寿2丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1c3bd2d5fa0d4343d9461eed",
+      "area_label": "寿3丁目・寿4丁目",
+      "scope_note": "寿3丁目・寿4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 18 column 資源",
+      "original_text": "[\"こ\",\"寿3丁目・寿4丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1c3bd2d5fa0d4343d9461eed",
+      "area_label": "寿3丁目・寿4丁目",
+      "scope_note": "寿3丁目・寿4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 18 column 燃やすごみ",
+      "original_text": "[\"こ\",\"寿3丁目・寿4丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1c3bd2d5fa0d4343d9461eed",
+      "area_label": "寿3丁目・寿4丁目",
+      "scope_note": "寿3丁目・寿4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 18 column 燃やさないごみ",
+      "original_text": "[\"こ\",\"寿3丁目・寿4丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "abe41a53392e20c3e715bea2",
+      "area_label": "駒形1丁目・駒形2丁目",
+      "scope_note": "駒形1丁目・駒形2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 19 column 資源",
+      "original_text": "[\"こ\",\"駒形1丁目・駒形2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "abe41a53392e20c3e715bea2",
+      "area_label": "駒形1丁目・駒形2丁目",
+      "scope_note": "駒形1丁目・駒形2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 19 column 燃やすごみ",
+      "original_text": "[\"こ\",\"駒形1丁目・駒形2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "abe41a53392e20c3e715bea2",
+      "area_label": "駒形1丁目・駒形2丁目",
+      "scope_note": "駒形1丁目・駒形2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 19 column 燃やさないごみ",
+      "original_text": "[\"こ\",\"駒形1丁目・駒形2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "48669a30e41483df00fe8f64",
+      "area_label": "下谷1丁目",
+      "scope_note": "下谷1丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 20 column 資源",
+      "original_text": "[\"し\",\"下谷1丁目\",\"金曜\",\"水曜・土曜\",\"その月の2回目・4回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "48669a30e41483df00fe8f64",
+      "area_label": "下谷1丁目",
+      "scope_note": "下谷1丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 20 column 燃やすごみ",
+      "original_text": "[\"し\",\"下谷1丁目\",\"金曜\",\"水曜・土曜\",\"その月の2回目・4回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "48669a30e41483df00fe8f64",
+      "area_label": "下谷1丁目",
+      "scope_note": "下谷1丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          2
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 20 column 燃やさないごみ",
+      "original_text": "[\"し\",\"下谷1丁目\",\"金曜\",\"水曜・土曜\",\"その月の2回目・4回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "b4314b01aac16a466e9be9ab",
+      "area_label": "下谷2丁目・下谷3丁目",
+      "scope_note": "下谷2丁目・下谷3丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 21 column 資源",
+      "original_text": "[\"し\",\"下谷2丁目・下谷3丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "b4314b01aac16a466e9be9ab",
+      "area_label": "下谷2丁目・下谷3丁目",
+      "scope_note": "下谷2丁目・下谷3丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 21 column 燃やすごみ",
+      "original_text": "[\"し\",\"下谷2丁目・下谷3丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "b4314b01aac16a466e9be9ab",
+      "area_label": "下谷2丁目・下谷3丁目",
+      "scope_note": "下谷2丁目・下谷3丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          2
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 21 column 燃やさないごみ",
+      "original_text": "[\"し\",\"下谷2丁目・下谷3丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4830a2fba3dfb503f4fb03ce",
+      "area_label": "千束1丁目・千束2丁目・千束3丁目・千束4丁目",
+      "scope_note": "千束1丁目・千束2丁目・千束3丁目・千束4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 22 column 資源",
+      "original_text": "[\"せ\",\"千束1丁目・千束2丁目・千束3丁目・千束4丁目\",\"火曜\",\"水曜・土曜\",\"その月の2回目・4回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4830a2fba3dfb503f4fb03ce",
+      "area_label": "千束1丁目・千束2丁目・千束3丁目・千束4丁目",
+      "scope_note": "千束1丁目・千束2丁目・千束3丁目・千束4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 22 column 燃やすごみ",
+      "original_text": "[\"せ\",\"千束1丁目・千束2丁目・千束3丁目・千束4丁目\",\"火曜\",\"水曜・土曜\",\"その月の2回目・4回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4830a2fba3dfb503f4fb03ce",
+      "area_label": "千束1丁目・千束2丁目・千束3丁目・千束4丁目",
+      "scope_note": "千束1丁目・千束2丁目・千束3丁目・千束4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 22 column 燃やさないごみ",
+      "original_text": "[\"せ\",\"千束1丁目・千束2丁目・千束3丁目・千束4丁目\",\"火曜\",\"水曜・土曜\",\"その月の2回目・4回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1a206ddb5e06084b50a9e3e2",
+      "area_label": "台東1丁目・台東2丁目・台東3丁目・台東4丁目",
+      "scope_note": "台東1丁目・台東2丁目・台東3丁目・台東4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 23 column 資源",
+      "original_text": "[\"た\",\"台東1丁目・台東2丁目・台東3丁目・台東4丁目\",\"土曜\",\"月曜・木曜\",\"その月の2回目・4回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1a206ddb5e06084b50a9e3e2",
+      "area_label": "台東1丁目・台東2丁目・台東3丁目・台東4丁目",
+      "scope_note": "台東1丁目・台東2丁目・台東3丁目・台東4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 23 column 燃やすごみ",
+      "original_text": "[\"た\",\"台東1丁目・台東2丁目・台東3丁目・台東4丁目\",\"土曜\",\"月曜・木曜\",\"その月の2回目・4回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1a206ddb5e06084b50a9e3e2",
+      "area_label": "台東1丁目・台東2丁目・台東3丁目・台東4丁目",
+      "scope_note": "台東1丁目・台東2丁目・台東3丁目・台東4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 23 column 燃やさないごみ",
+      "original_text": "[\"た\",\"台東1丁目・台東2丁目・台東3丁目・台東4丁目\",\"土曜\",\"月曜・木曜\",\"その月の2回目・4回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9f9cf99d50d8bf68fd928d1e",
+      "area_label": "鳥越1丁目・鳥越2丁目",
+      "scope_note": "鳥越1丁目・鳥越2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 24 column 資源",
+      "original_text": "[\"と\",\"鳥越1丁目・鳥越2丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9f9cf99d50d8bf68fd928d1e",
+      "area_label": "鳥越1丁目・鳥越2丁目",
+      "scope_note": "鳥越1丁目・鳥越2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 24 column 燃やすごみ",
+      "original_text": "[\"と\",\"鳥越1丁目・鳥越2丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9f9cf99d50d8bf68fd928d1e",
+      "area_label": "鳥越1丁目・鳥越2丁目",
+      "scope_note": "鳥越1丁目・鳥越2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 24 column 燃やさないごみ",
+      "original_text": "[\"と\",\"鳥越1丁目・鳥越2丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c0ff5c459790791642e83538",
+      "area_label": "西浅草1丁目・西浅草2丁目",
+      "scope_note": "西浅草1丁目・西浅草2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 25 column 資源",
+      "original_text": "[\"に\",\"西浅草1丁目・西浅草2丁目\",\"月曜\",\"火曜・金曜\",\"その月の2回目・4回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c0ff5c459790791642e83538",
+      "area_label": "西浅草1丁目・西浅草2丁目",
+      "scope_note": "西浅草1丁目・西浅草2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 25 column 燃やすごみ",
+      "original_text": "[\"に\",\"西浅草1丁目・西浅草2丁目\",\"月曜\",\"火曜・金曜\",\"その月の2回目・4回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c0ff5c459790791642e83538",
+      "area_label": "西浅草1丁目・西浅草2丁目",
+      "scope_note": "西浅草1丁目・西浅草2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 25 column 燃やさないごみ",
+      "original_text": "[\"に\",\"西浅草1丁目・西浅草2丁目\",\"月曜\",\"火曜・金曜\",\"その月の2回目・4回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "08ca59ad4d0fd0d54e5cd336",
+      "area_label": "西浅草3丁目",
+      "scope_note": "西浅草3丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 26 column 資源",
+      "original_text": "[\"に\",\"西浅草3丁目\",\"月曜\",\"火曜・金曜\",\"その月の1回目・3回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "08ca59ad4d0fd0d54e5cd336",
+      "area_label": "西浅草3丁目",
+      "scope_note": "西浅草3丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 26 column 燃やすごみ",
+      "original_text": "[\"に\",\"西浅草3丁目\",\"月曜\",\"火曜・金曜\",\"その月の1回目・3回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "08ca59ad4d0fd0d54e5cd336",
+      "area_label": "西浅草3丁目",
+      "scope_note": "西浅草3丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 26 column 燃やさないごみ",
+      "original_text": "[\"に\",\"西浅草3丁目\",\"月曜\",\"火曜・金曜\",\"その月の1回目・3回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6c71cbed72ba9a3f0aec121b",
+      "area_label": "日本堤1丁目・日本堤2丁目",
+      "scope_note": "日本堤1丁目・日本堤2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 27 column 資源",
+      "original_text": "[\"に\",\"日本堤1丁目・日本堤2丁目\",\"火曜\",\"水曜・土曜\",\"その月の2回目・4回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6c71cbed72ba9a3f0aec121b",
+      "area_label": "日本堤1丁目・日本堤2丁目",
+      "scope_note": "日本堤1丁目・日本堤2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 27 column 燃やすごみ",
+      "original_text": "[\"に\",\"日本堤1丁目・日本堤2丁目\",\"火曜\",\"水曜・土曜\",\"その月の2回目・4回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6c71cbed72ba9a3f0aec121b",
+      "area_label": "日本堤1丁目・日本堤2丁目",
+      "scope_note": "日本堤1丁目・日本堤2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 27 column 燃やさないごみ",
+      "original_text": "[\"に\",\"日本堤1丁目・日本堤2丁目\",\"火曜\",\"水曜・土曜\",\"その月の2回目・4回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ac35380f5010d51890d4275a",
+      "area_label": "根岸1丁目、根岸2丁目・根岸3丁目・根岸4丁目・根岸5丁目",
+      "scope_note": "根岸1丁目、根岸2丁目・根岸3丁目・根岸4丁目・根岸5丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 28 column 資源",
+      "original_text": "[\"ね\",\"根岸1丁目、根岸2丁目・根岸3丁目・根岸4丁目・根岸5丁目\",\"金曜\",\"水曜・土曜\",\"その月の2回目・4回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ac35380f5010d51890d4275a",
+      "area_label": "根岸1丁目、根岸2丁目・根岸3丁目・根岸4丁目・根岸5丁目",
+      "scope_note": "根岸1丁目、根岸2丁目・根岸3丁目・根岸4丁目・根岸5丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 28 column 燃やすごみ",
+      "original_text": "[\"ね\",\"根岸1丁目、根岸2丁目・根岸3丁目・根岸4丁目・根岸5丁目\",\"金曜\",\"水曜・土曜\",\"その月の2回目・4回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ac35380f5010d51890d4275a",
+      "area_label": "根岸1丁目、根岸2丁目・根岸3丁目・根岸4丁目・根岸5丁目",
+      "scope_note": "根岸1丁目、根岸2丁目・根岸3丁目・根岸4丁目・根岸5丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          2
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 28 column 燃やさないごみ",
+      "original_text": "[\"ね\",\"根岸1丁目、根岸2丁目・根岸3丁目・根岸4丁目・根岸5丁目\",\"金曜\",\"水曜・土曜\",\"その月の2回目・4回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5f155ffbec48dad14a8fccd8",
+      "area_label": "橋場1丁目・橋場2丁目",
+      "scope_note": "橋場1丁目・橋場2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 29 column 資源",
+      "original_text": "[\"は\",\"橋場1丁目・橋場2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5f155ffbec48dad14a8fccd8",
+      "area_label": "橋場1丁目・橋場2丁目",
+      "scope_note": "橋場1丁目・橋場2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 29 column 燃やすごみ",
+      "original_text": "[\"は\",\"橋場1丁目・橋場2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5f155ffbec48dad14a8fccd8",
+      "area_label": "橋場1丁目・橋場2丁目",
+      "scope_note": "橋場1丁目・橋場2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 29 column 燃やさないごみ",
+      "original_text": "[\"は\",\"橋場1丁目・橋場2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "14fbfdecf6f741134dec01ec",
+      "area_label": "花川戸1丁目・花川戸2丁目",
+      "scope_note": "花川戸1丁目・花川戸2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 30 column 資源",
+      "original_text": "[\"は\",\"花川戸1丁目・花川戸2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "14fbfdecf6f741134dec01ec",
+      "area_label": "花川戸1丁目・花川戸2丁目",
+      "scope_note": "花川戸1丁目・花川戸2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 30 column 燃やすごみ",
+      "original_text": "[\"は\",\"花川戸1丁目・花川戸2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "14fbfdecf6f741134dec01ec",
+      "area_label": "花川戸1丁目・花川戸2丁目",
+      "scope_note": "花川戸1丁目・花川戸2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 30 column 燃やさないごみ",
+      "original_text": "[\"は\",\"花川戸1丁目・花川戸2丁目\",\"木曜\",\"火曜・金曜\",\"その月の1回目・3回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "320553078941778ee5b5bbe8",
+      "area_label": "東浅草1丁目・東浅草2丁目",
+      "scope_note": "東浅草1丁目・東浅草2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 31 column 資源",
+      "original_text": "[\"ひ\",\"東浅草1丁目・東浅草2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "320553078941778ee5b5bbe8",
+      "area_label": "東浅草1丁目・東浅草2丁目",
+      "scope_note": "東浅草1丁目・東浅草2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 31 column 燃やすごみ",
+      "original_text": "[\"ひ\",\"東浅草1丁目・東浅草2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "320553078941778ee5b5bbe8",
+      "area_label": "東浅草1丁目・東浅草2丁目",
+      "scope_note": "東浅草1丁目・東浅草2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          5
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 31 column 燃やさないごみ",
+      "original_text": "[\"ひ\",\"東浅草1丁目・東浅草2丁目\",\"火曜\",\"水曜・土曜\",\"その月の1回目・3回目の金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "18bb956ce870a46a50aab2e8",
+      "area_label": "東上野1丁目・東上野2丁目・東上野3丁目",
+      "scope_note": "東上野1丁目・東上野2丁目・東上野3丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 32 column 資源",
+      "original_text": "[\"ひ\",\"東上野1丁目・東上野2丁目・東上野3丁目\",\"土曜\",\"月曜・木曜\",\"その月の2回目・4回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "18bb956ce870a46a50aab2e8",
+      "area_label": "東上野1丁目・東上野2丁目・東上野3丁目",
+      "scope_note": "東上野1丁目・東上野2丁目・東上野3丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 32 column 燃やすごみ",
+      "original_text": "[\"ひ\",\"東上野1丁目・東上野2丁目・東上野3丁目\",\"土曜\",\"月曜・木曜\",\"その月の2回目・4回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "18bb956ce870a46a50aab2e8",
+      "area_label": "東上野1丁目・東上野2丁目・東上野3丁目",
+      "scope_note": "東上野1丁目・東上野2丁目・東上野3丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 32 column 燃やさないごみ",
+      "original_text": "[\"ひ\",\"東上野1丁目・東上野2丁目・東上野3丁目\",\"土曜\",\"月曜・木曜\",\"その月の2回目・4回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0066aca2ee1e49cefa9a1da6",
+      "area_label": "東上野4丁目・東上野5丁目・東上野6丁目",
+      "scope_note": "東上野4丁目・東上野5丁目・東上野6丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 33 column 資源",
+      "original_text": "[\"ひ\",\"東上野4丁目・東上野5丁目・東上野6丁目\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0066aca2ee1e49cefa9a1da6",
+      "area_label": "東上野4丁目・東上野5丁目・東上野6丁目",
+      "scope_note": "東上野4丁目・東上野5丁目・東上野6丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 33 column 燃やすごみ",
+      "original_text": "[\"ひ\",\"東上野4丁目・東上野5丁目・東上野6丁目\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0066aca2ee1e49cefa9a1da6",
+      "area_label": "東上野4丁目・東上野5丁目・東上野6丁目",
+      "scope_note": "東上野4丁目・東上野5丁目・東上野6丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 33 column 燃やさないごみ",
+      "original_text": "[\"ひ\",\"東上野4丁目・東上野5丁目・東上野6丁目\",\"水曜\",\"月曜・木曜\",\"その月の1回目・3回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5916e8a536182eda01a6918a",
+      "area_label": "松が谷1丁目・松が谷2丁目・松が谷3丁目・松が谷4丁目",
+      "scope_note": "松が谷1丁目・松が谷2丁目・松が谷3丁目・松が谷4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 34 column 資源",
+      "original_text": "[\"ま\",\"松が谷1丁目・松が谷2丁目・松が谷3丁目・松が谷4丁目\",\"月曜\",\"火曜・金曜\",\"その月の2回目・4回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5916e8a536182eda01a6918a",
+      "area_label": "松が谷1丁目・松が谷2丁目・松が谷3丁目・松が谷4丁目",
+      "scope_note": "松が谷1丁目・松が谷2丁目・松が谷3丁目・松が谷4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 34 column 燃やすごみ",
+      "original_text": "[\"ま\",\"松が谷1丁目・松が谷2丁目・松が谷3丁目・松が谷4丁目\",\"月曜\",\"火曜・金曜\",\"その月の2回目・4回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5916e8a536182eda01a6918a",
+      "area_label": "松が谷1丁目・松が谷2丁目・松が谷3丁目・松が谷4丁目",
+      "scope_note": "松が谷1丁目・松が谷2丁目・松が谷3丁目・松が谷4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          4
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 34 column 燃やさないごみ",
+      "original_text": "[\"ま\",\"松が谷1丁目・松が谷2丁目・松が谷3丁目・松が谷4丁目\",\"月曜\",\"火曜・金曜\",\"その月の2回目・4回目の木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "2655875fa9dbe32a22a92773",
+      "area_label": "三筋1丁目・三筋2丁目",
+      "scope_note": "三筋1丁目・三筋2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 35 column 資源",
+      "original_text": "[\"み\",\"三筋1丁目・三筋2丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "2655875fa9dbe32a22a92773",
+      "area_label": "三筋1丁目・三筋2丁目",
+      "scope_note": "三筋1丁目・三筋2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 35 column 燃やすごみ",
+      "original_text": "[\"み\",\"三筋1丁目・三筋2丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "2655875fa9dbe32a22a92773",
+      "area_label": "三筋1丁目・三筋2丁目",
+      "scope_note": "三筋1丁目・三筋2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 35 column 燃やさないごみ",
+      "original_text": "[\"み\",\"三筋1丁目・三筋2丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0913eb906f5bd9b1f1480910",
+      "area_label": "三ノ輪1丁目・三ノ輪2丁目",
+      "scope_note": "三ノ輪1丁目・三ノ輪2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 36 column 資源",
+      "original_text": "[\"み\",\"三ノ輪1丁目・三ノ輪2丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0913eb906f5bd9b1f1480910",
+      "area_label": "三ノ輪1丁目・三ノ輪2丁目",
+      "scope_note": "三ノ輪1丁目・三ノ輪2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 36 column 燃やすごみ",
+      "original_text": "[\"み\",\"三ノ輪1丁目・三ノ輪2丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0913eb906f5bd9b1f1480910",
+      "area_label": "三ノ輪1丁目・三ノ輪2丁目",
+      "scope_note": "三ノ輪1丁目・三ノ輪2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          2
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 36 column 燃やさないごみ",
+      "original_text": "[\"み\",\"三ノ輪1丁目・三ノ輪2丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "df24c48a8c87124ccc553ace",
+      "area_label": "元浅草1丁目・元浅草2丁目・元浅草3丁目・元浅草4丁目",
+      "scope_note": "元浅草1丁目・元浅草2丁目・元浅草3丁目・元浅草4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 37 column 資源",
+      "original_text": "[\"も\",\"元浅草1丁目・元浅草2丁目・元浅草3丁目・元浅草4丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "df24c48a8c87124ccc553ace",
+      "area_label": "元浅草1丁目・元浅草2丁目・元浅草3丁目・元浅草4丁目",
+      "scope_note": "元浅草1丁目・元浅草2丁目・元浅草3丁目・元浅草4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 37 column 燃やすごみ",
+      "original_text": "[\"も\",\"元浅草1丁目・元浅草2丁目・元浅草3丁目・元浅草4丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "df24c48a8c87124ccc553ace",
+      "area_label": "元浅草1丁目・元浅草2丁目・元浅草3丁目・元浅草4丁目",
+      "scope_note": "元浅草1丁目・元浅草2丁目・元浅草3丁目・元浅草4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          1
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 37 column 燃やさないごみ",
+      "original_text": "[\"も\",\"元浅草1丁目・元浅草2丁目・元浅草3丁目・元浅草4丁目\",\"木曜\",\"火曜・金曜\",\"その月の2回目・4回目の月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3409e2aa1359720fbe7b4afe",
+      "area_label": "谷中1丁目・谷中2丁目・谷中3丁目・谷中4丁目・谷中5丁目・谷中6丁目・谷中7丁目",
+      "scope_note": "谷中1丁目・谷中2丁目・谷中3丁目・谷中4丁目・谷中5丁目・谷中6丁目・谷中7丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 38 column 資源",
+      "original_text": "[\"や\",\"谷中1丁目・谷中2丁目・谷中3丁目・谷中4丁目・谷中5丁目・谷中6丁目・谷中7丁目\",\"水曜\",\"月曜・木曜\",\"その月の2回目・4回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3409e2aa1359720fbe7b4afe",
+      "area_label": "谷中1丁目・谷中2丁目・谷中3丁目・谷中4丁目・谷中5丁目・谷中6丁目・谷中7丁目",
+      "scope_note": "谷中1丁目・谷中2丁目・谷中3丁目・谷中4丁目・谷中5丁目・谷中6丁目・谷中7丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 38 column 燃やすごみ",
+      "original_text": "[\"や\",\"谷中1丁目・谷中2丁目・谷中3丁目・谷中4丁目・谷中5丁目・谷中6丁目・谷中7丁目\",\"水曜\",\"月曜・木曜\",\"その月の2回目・4回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3409e2aa1359720fbe7b4afe",
+      "area_label": "谷中1丁目・谷中2丁目・谷中3丁目・谷中4丁目・谷中5丁目・谷中6丁目・谷中7丁目",
+      "scope_note": "谷中1丁目・谷中2丁目・谷中3丁目・谷中4丁目・谷中5丁目・谷中6丁目・谷中7丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          6
+        ],
+        "ordinals": [
+          2,
+          4
+        ]
+      },
+      "locator": "CSV record 38 column 燃やさないごみ",
+      "original_text": "[\"や\",\"谷中1丁目・谷中2丁目・谷中3丁目・谷中4丁目・谷中5丁目・谷中6丁目・谷中7丁目\",\"水曜\",\"月曜・木曜\",\"その月の2回目・4回目の土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a1c067fa87f9c7e5add1d9d3",
+      "area_label": "柳橋1丁目・柳橋2丁目",
+      "scope_note": "柳橋1丁目・柳橋2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 39 column 資源",
+      "original_text": "[\"や\",\"柳橋1丁目・柳橋2丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a1c067fa87f9c7e5add1d9d3",
+      "area_label": "柳橋1丁目・柳橋2丁目",
+      "scope_note": "柳橋1丁目・柳橋2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 39 column 燃やすごみ",
+      "original_text": "[\"や\",\"柳橋1丁目・柳橋2丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a1c067fa87f9c7e5add1d9d3",
+      "area_label": "柳橋1丁目・柳橋2丁目",
+      "scope_note": "柳橋1丁目・柳橋2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          3
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 39 column 燃やさないごみ",
+      "original_text": "[\"や\",\"柳橋1丁目・柳橋2丁目\",\"土曜\",\"月曜・木曜\",\"その月の1回目・3回目の水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "82fc8d7bf451d1c2c14c8f54",
+      "area_label": "竜泉1丁目・竜泉2丁目・竜泉3丁目",
+      "scope_note": "竜泉1丁目・竜泉2丁目・竜泉3丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 40 column 資源",
+      "original_text": "[\"り\",\"竜泉1丁目・竜泉2丁目・竜泉3丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "82fc8d7bf451d1c2c14c8f54",
+      "area_label": "竜泉1丁目・竜泉2丁目・竜泉3丁目",
+      "scope_note": "竜泉1丁目・竜泉2丁目・竜泉3丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 40 column 燃やすごみ",
+      "original_text": "[\"り\",\"竜泉1丁目・竜泉2丁目・竜泉3丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "82fc8d7bf451d1c2c14c8f54",
+      "area_label": "竜泉1丁目・竜泉2丁目・竜泉3丁目",
+      "scope_note": "竜泉1丁目・竜泉2丁目・竜泉3丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "monthly",
+        "weekdays": [
+          2
+        ],
+        "ordinals": [
+          1,
+          3
+        ]
+      },
+      "locator": "CSV record 40 column 燃やさないごみ",
+      "original_text": "[\"り\",\"竜泉1丁目・竜泉2丁目・竜泉3丁目\",\"金曜\",\"水曜・土曜\",\"その月の1回目・3回目の火曜日\"]",
+      "requires_confirmation": true
+    }
+  ]
+}

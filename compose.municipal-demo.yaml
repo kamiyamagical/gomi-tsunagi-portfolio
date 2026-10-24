@@ -1,0 +1,20 @@
+name: gomi-municipal-demo
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: municipal_demo_root_local
+      MYSQL_DATABASE: gomi_support_municipal_demo
+      MYSQL_USER: municipal_demo
+      MYSQL_PASSWORD: municipal_demo_local
+    ports:
+      - "127.0.0.1:13317:3306"
+    volumes:
+      - municipal_demo_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -pmunicipal_demo_root_local --silent"]
+      interval: 2s
+      timeout: 2s
+      retries: 40
+volumes:
+  municipal_demo_data:

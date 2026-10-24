@@ -31,3 +31,21 @@ func TestRequiredInputContract(t *testing.T) {
 		t.Fatal("missing delivery_confirmed accepted")
 	}
 }
+
+func TestFollowupInputContract(t *testing.T) {
+	for _, raw := range []string{`{}`, `{"expected_version":1,"next_action":"電話","due_at":null}`, `{"expected_version":1,"next_action":"電話","due_at":"2026-10-25T10:00:00"}`, `{"expected_version":1,"next_action":"電話","due_at":"2026-10-25T10:00:00Z","owner_id":2}`} {
+		if decodeInput[workflow.ClaimInput](raw) == nil {
+			t.Errorf("accepted %s", raw)
+		}
+	}
+	for _, raw := range []string{`{"expected_version":1,"decision":"accept","next_action":"電話","due_at":"2026-10-25T10:00:00Z"}`, `{"expected_version":1,"decision":"decline","reason":"不可","next_action":"電話"}`, `{"expected_version":1,"decision":"cancel","reason":null}`, `{"expected_version":1,"decision":"unknown"}`} {
+		if decodeInput[workflow.HandoverDecisionInput](raw) == nil {
+			t.Errorf("accepted %s", raw)
+		}
+	}
+	for _, raw := range []string{`{"expected_version":1,"decision":"accept","next_action":"電話","due_at":"2026-10-25T10:00:00+09:00","due_change_reason":""}`, `{"expected_version":1,"decision":"decline","reason":"不可"}`, `{"expected_version":1,"decision":"cancel","reason":"不要"}`} {
+		if e := decodeInput[workflow.HandoverDecisionInput](raw); e != nil {
+			t.Error(e)
+		}
+	}
+}

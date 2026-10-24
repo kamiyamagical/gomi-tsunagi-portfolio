@@ -52,14 +52,39 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 		}
 		// These migration files contain plain DDL, no stored routines or quoted semicolons.
 		for _, statement := range strings.Split(string(body), ";") {
+			statement = strings.TrimSpace(statement)
+			for strings.HasPrefix(statement, "--") {
+				_, rest, found := strings.Cut(statement, "\n")
+				if !found {
+					statement = ""
+					break
+				}
+				statement = strings.TrimSpace(rest)
+			}
 			if strings.TrimSpace(statement) == "" {
 				continue
+			}
+			// Check named additive constraints/indexes before executing: MySQL DDL
+			// can survive a crash before the migration receipt is written.
+			parts := strings.Fields(statement)
+			if len(parts) > 5 && parts[0] == "ALTER" && parts[1] == "TABLE" && parts[3] == "ADD" && (parts[4] == "CONSTRAINT" || parts[4] == "INDEX") {
+				catalog, column := "TABLE_CONSTRAINTS", "CONSTRAINT_NAME"
+				if parts[4] == "INDEX" {
+					catalog, column = "STATISTICS", "INDEX_NAME"
+				}
+				var count int
+				if err = c.QueryRowContext(ctx, "SELECT COUNT(*) FROM information_schema."+catalog+" WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND "+column+"=?", parts[2], parts[5]).Scan(&count); err != nil {
+					return err
+				}
+				if count > 0 {
+					continue
+				}
 			}
 			if _, err = c.ExecContext(ctx, statement); err != nil {
 				// MySQL implicitly commits ALTER. A crash before recording the
 				// migration can leave the additive column already present.
 				var mysqlErr *mysql.MySQLError
-				if strings.HasPrefix(strings.TrimSpace(statement), "ALTER TABLE visits ADD COLUMN performed_at ") && errors.As(err, &mysqlErr) && mysqlErr.Number == 1060 {
+				if strings.HasPrefix(strings.TrimSpace(statement), "ALTER TABLE ") && strings.Contains(statement, " ADD COLUMN ") && errors.As(err, &mysqlErr) && mysqlErr.Number == 1060 {
 					continue
 				}
 				return fmt.Errorf("%s: %w", entry.Name(), err)

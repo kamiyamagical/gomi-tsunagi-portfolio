@@ -3,6 +3,7 @@ package workflow
 import (
 	"context"
 	"database/sql"
+	"gomi-support/internal/access"
 	"time"
 )
 
@@ -37,6 +38,9 @@ type Suspension struct {
 }
 
 func (s Store) Suspension(ctx context.Context, id int64) (Suspension, error) {
+	if e := access.Resource(ctx, s.DB, "suspensions", id); e != nil {
+		return Suspension{}, e
+	}
 	var out Suspension
 	out.Notices = []Notice{}
 	tx, err := s.DB.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
@@ -66,65 +70,4 @@ func (s Store) Suspension(ctx context.Context, id int64) (Suspension, error) {
 		return out, err
 	}
 	return out, tx.Commit()
-}
-
-type Case struct {
-	ID           int64      `json:"id"`
-	VisitID      int64      `json:"visit_id"`
-	HouseholdID  int64      `json:"household_id"`
-	Label        string     `json:"label"`
-	VisitDate    string     `json:"visit_date"`
-	Requested    bool       `json:"requested"`
-	Mismatch     bool       `json:"schedule_report_mismatch"`
-	Status       string     `json:"status"`
-	Version      int        `json:"version"`
-	Resolution   string     `json:"resolution"`
-	ClosedAt     *time.Time `json:"closed_at"`
-	ClosedBy     *int64     `json:"closed_by"`
-	Result       string     `json:"result"`
-	Reason       string     `json:"reason"`
-	Note         string     `json:"note"`
-	OtherOpenIDs []int64    `json:"other_open_ids"`
-}
-
-func (s Store) Cases(ctx context.Context, status string) ([]Case, error) {
-	if status != "open" && status != "closed" {
-		return nil, invalid("状態はopenまたはclosedを指定してください。")
-	}
-	rows, err := s.DB.QueryContext(ctx, `SELECT c.id,c.visit_id,v.household_id,h.label,DATE_FORMAT(v.visit_date,'%Y-%m-%d'),c.requested,c.schedule_report_mismatch,c.status,c.version,c.resolution,c.closed_at,c.closed_by,r.result,r.reason,r.note FROM followup_cases c JOIN visits v ON v.id=c.visit_id JOIN households h ON h.id=v.household_id JOIN visit_reports r ON r.visit_id=v.id WHERE c.status=? ORDER BY c.created_at,c.id`, status)
-	if err != nil {
-		return nil, err
-	}
-	out := []Case{}
-	for rows.Next() {
-		var c Case
-		c.OtherOpenIDs = []int64{}
-		if err = rows.Scan(&c.ID, &c.VisitID, &c.HouseholdID, &c.Label, &c.VisitDate, &c.Requested, &c.Mismatch, &c.Status, &c.Version, &c.Resolution, &c.ClosedAt, &c.ClosedBy, &c.Result, &c.Reason, &c.Note); err != nil {
-			rows.Close()
-			return nil, err
-		}
-		out = append(out, c)
-	}
-	err = rows.Err()
-	rows.Close()
-	if err != nil {
-		return nil, err
-	}
-	rows, err = s.DB.QueryContext(ctx, "SELECT c.id,v.household_id FROM followup_cases c JOIN visits v ON v.id=c.visit_id WHERE c.status='open' ORDER BY c.id")
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var id, household int64
-		if err = rows.Scan(&id, &household); err != nil {
-			return nil, err
-		}
-		for i := range out {
-			if out[i].HouseholdID == household && out[i].ID != id {
-				out[i].OtherOpenIDs = append(out[i].OtherOpenIDs, id)
-			}
-		}
-	}
-	return out, rows.Err()
 }

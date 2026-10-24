@@ -1,0 +1,837 @@
+[
+  {
+    "code": "13101",
+    "name": "千代田区",
+    "slug": "chiyoda",
+    "source_id": "chiyoda-ref-a6f7890f4fbd",
+    "title": "ごみ出しでお困りのこと",
+    "kind": "support",
+    "source_url": "https://www.city.chiyoda.lg.jp/koho/kurashi/gomi/okomari.html",
+    "fetch_url": "https://www.city.chiyoda.lg.jp/koho/kurashi/gomi/okomari.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13102",
+    "name": "中央区",
+    "slug": "chuo",
+    "source_id": "chuo-ref-7cfddd875a96",
+    "title": "ふれあい収集の案内を含む区報2026年3月1日号",
+    "kind": "support",
+    "source_url": "https://www.city.chuo.lg.jp/documents/18067/07_09.pdf",
+    "fetch_url": "https://www.city.chuo.lg.jp/documents/18067/07_09.pdf",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13103",
+    "name": "港区",
+    "slug": "minato",
+    "source_id": "minato-ref-4fcb9404f98f",
+    "title": "戸別訪問収集",
+    "kind": "support",
+    "source_url": "https://www.city.minato.tokyo.jp/unei/kenko/fukushi/koresha/sekatsu/gomi.html",
+    "fetch_url": "https://www.city.minato.tokyo.jp/unei/kenko/fukushi/koresha/sekatsu/gomi.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13104",
+    "name": "新宿区",
+    "slug": "shinjuku",
+    "source_id": "shinjuku-ref-7dc7f2760534",
+    "title": "ごみの訪問収集",
+    "kind": "support",
+    "source_url": "https://www.city.shinjuku.lg.jp/seikatsu/file09_04_00002.html",
+    "fetch_url": "https://www.city.shinjuku.lg.jp/seikatsu/file09_04_00002.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13105",
+    "name": "文京区",
+    "slug": "bunkyo",
+    "source_id": "bunkyo-ref-9612dea20e0d",
+    "title": "ごみの訪問収集",
+    "kind": "support",
+    "source_url": "https://www.city.bunkyo.lg.jp/b039/p000967.html",
+    "fetch_url": "https://www.city.bunkyo.lg.jp/b039/p000967.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13105",
+    "name": "文京区",
+    "slug": "bunkyo",
+    "source_id": "bunkyo-ref-6cf9ef33a43b",
+    "title": "ごみと資源の収集日",
+    "kind": "schedule",
+    "source_url": "https://www.city.bunkyo.lg.jp/b039/p000926/index.html",
+    "fetch_url": "https://www.city.bunkyo.lg.jp/b039/p000926/index.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13106",
+    "name": "台東区",
+    "slug": "taito",
+    "source_id": "taito-ref-7ec99f01af96",
+    "title": "ひと声収集",
+    "kind": "support",
+    "source_url": "https://www.city.taito.lg.jp/kenkohukusi/korei/serviceannai/koureimiamori/hitokoesyuusyuu.html",
+    "fetch_url": "https://www.city.taito.lg.jp/kenkohukusi/korei/serviceannai/koureimiamori/hitokoesyuusyuu.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13106",
+    "name": "台東区",
+    "slug": "taito",
+    "source_id": "taito-ref-c2b68a067d61",
+    "title": "令和8年度資源とごみ出しカレンダー",
+    "kind": "schedule",
+    "source_url": "https://www.city.taito.lg.jp/kurashi/gomi/keikaku/kakusyupanfuretto/R8gomidasikarennda-.html",
+    "fetch_url": "https://www.city.taito.lg.jp/kurashi/gomi/keikaku/kakusyupanfuretto/R8gomidasikarennda-.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13106",
+    "name": "台東区",
+    "slug": "taito",
+    "source_id": "taito-ref-58b085964d84",
+    "title": "資源とプラスチックの回収曜日",
+    "kind": "schedule",
+    "source_url": "https://www.city.taito.lg.jp/kurashi/gomi/wakekata/shigenjoho/yobiichiran/",
+    "fetch_url": "https://www.city.taito.lg.jp/kurashi/gomi/wakekata/shigenjoho/yobiichiran/",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13106",
+    "name": "台東区",
+    "slug": "taito",
+    "source_id": "taito-ref-aecaa76389f7",
+    "title": "収集曜日全体",
+    "kind": "schedule",
+    "source_url": "https://www.city.taito.lg.jp/kurashi/gomi/wakekata/gomiinfo/shushubi/shushubi_zentai.html",
+    "fetch_url": "https://www.city.taito.lg.jp/kurashi/gomi/wakekata/gomiinfo/shushubi/shushubi_zentai.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13106",
+    "name": "台東区",
+    "slug": "taito",
+    "source_id": "taito-ref-9da26c242981",
+    "title": "プラスチック",
+    "kind": "sorting",
+    "source_url": "https://www.city.taito.lg.jp/kurashi/gomi/wakekata/shigenjoho/plastics.html",
+    "fetch_url": "https://www.city.taito.lg.jp/kurashi/gomi/wakekata/shigenjoho/plastics.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13107",
+    "name": "墨田区",
+    "slug": "sumida",
+    "source_id": "sumida-ref-9175f8fb3811",
+    "title": "ふれあい収集",
+    "kind": "support",
+    "source_url": "https://www.city.sumida.lg.jp/kurashi/gomi_recycle/kateikei/oyakudachi/hureai.html",
+    "fetch_url": "https://www.city.sumida.lg.jp/kurashi/gomi_recycle/kateikei/oyakudachi/hureai.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13108",
+    "name": "江東区",
+    "slug": "koto",
+    "source_id": "koto-ref-a3ffd6fc02dc",
+    "title": "ごみ出しサポート",
+    "kind": "support",
+    "source_url": "https://www.city.koto.lg.jp/388010/kurashi/gomi/kate/sapoto.html",
+    "fetch_url": "https://www.city.koto.lg.jp/388010/kurashi/gomi/kate/sapoto.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13108",
+    "name": "江東区",
+    "slug": "koto",
+    "source_id": "koto-ref-c9aee81606df",
+    "title": "資源とごみの分け方・出し方",
+    "kind": "sorting",
+    "source_url": "https://www.city.koto.lg.jp/388010/kurashi/gomi/kate/7348.html",
+    "fetch_url": "https://www.city.koto.lg.jp/388010/kurashi/gomi/kate/7348.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13109",
+    "name": "品川区",
+    "slug": "shinagawa",
+    "source_id": "shinagawa-ref-d708d74c22dc",
+    "title": "資源・ごみ品目一覧",
+    "kind": "sorting",
+    "source_url": "https://www.city.shinagawa.tokyo.jp/kurashi/gomi/1003962/1009403/1003972.html",
+    "fetch_url": "https://www.city.shinagawa.tokyo.jp/kurashi/gomi/1003962/1009403/1003972.html",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13116",
+    "name": "豊島区",
+    "slug": "toshima",
+    "source_id": "toshima-ref-fc2c25f262b0",
+    "title": "2026年4月版ごみと資源の分け方出し方",
+    "kind": "schedule",
+    "source_url": "https://www.city.toshima.lg.jp/documents/1053/20260403163610.pdf",
+    "fetch_url": "https://www.city.toshima.lg.jp/documents/1053/20260403163610.pdf",
+    "adapter": "reviewed_json",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "内容・適用範囲の確認待ち",
+      "二次利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13110",
+    "name": "目黒区",
+    "slug": "meguro",
+    "source_id": "meguro-ref-3d69c12bf1b2",
+    "source_url": "https://www.city.meguro.tokyo.jp/seisou/kurashi/gomi/gomihomon.html",
+    "fetch_url": "https://www.city.meguro.tokyo.jp/seisou/kurashi/gomi/gomihomon.html",
+    "title": "ごみの訪問収集",
+    "adapter": "reviewed_json",
+    "kind": "support",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "制度案内の参照元。利用資格・未排出時対応は窓口確認。自動判定しない。"
+    ]
+  },
+  {
+    "code": "13113",
+    "name": "渋谷区",
+    "slug": "shibuya",
+    "source_id": "shibuya-ref-be49954c54cf",
+    "source_url": "https://www.city.shibuya.tokyo.jp/kurashi/gomi/kateigomi/homon.html",
+    "fetch_url": "https://www.city.shibuya.tokyo.jp/kurashi/gomi/kateigomi/homon.html",
+    "title": "高齢者・障がい者の訪問収集",
+    "adapter": "reviewed_json",
+    "kind": "support",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "制度案内の参照元。利用資格・未排出時対応は窓口確認。自動判定しない。"
+    ]
+  },
+  {
+    "code": "13115",
+    "name": "杉並区",
+    "slug": "suginami",
+    "source_id": "suginami-ref-35260d195b99",
+    "source_url": "https://www.city.suginami.tokyo.jp/s105/8098.html",
+    "fetch_url": "https://www.city.suginami.tokyo.jp/s105/8098.html",
+    "title": "ふれあい収集",
+    "adapter": "reviewed_json",
+    "kind": "support",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "制度案内の参照元。利用資格・未排出時対応は窓口確認。自動判定しない。"
+    ]
+  },
+  {
+    "code": "13116",
+    "name": "豊島区",
+    "slug": "toshima",
+    "source_id": "toshima-ref-64ba021d51af",
+    "source_url": "https://www.city.toshima.lg.jp/154/2402201252.html",
+    "fetch_url": "https://www.city.toshima.lg.jp/154/2402201252.html",
+    "title": "出前ごみ収集",
+    "adapter": "reviewed_json",
+    "kind": "support",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "制度案内の参照元。利用資格・未排出時対応は窓口確認。自動判定しない。"
+    ]
+  },
+  {
+    "code": "13117",
+    "name": "北区",
+    "slug": "kita",
+    "source_id": "kita-ref-65db96ed5663",
+    "source_url": "https://www.city.kita.lg.jp/living/bins/1002013/1002027/1002034.html",
+    "fetch_url": "https://www.city.kita.lg.jp/living/bins/1002013/1002027/1002034.html",
+    "title": "訪問収集・ふれあい訪問収集",
+    "adapter": "reviewed_json",
+    "kind": "support",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "制度案内の参照元。利用資格・未排出時対応は窓口確認。自動判定しない。"
+    ]
+  },
+  {
+    "code": "13118",
+    "name": "荒川区",
+    "slug": "arakawa",
+    "source_id": "arakawa-ref-f1cbc973b0f0",
+    "source_url": "https://www.city.arakawa.tokyo.jp/a030/shougaisha/shien/kateigominokobetusyu.html",
+    "fetch_url": "https://www.city.arakawa.tokyo.jp/a030/shougaisha/shien/kateigominokobetusyu.html",
+    "title": "家庭ごみの戸別収集",
+    "adapter": "reviewed_json",
+    "kind": "support",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "制度案内の参照元。利用資格・未排出時対応は窓口確認。自動判定しない。"
+    ]
+  },
+  {
+    "code": "13119",
+    "name": "板橋区",
+    "slug": "itabashi",
+    "source_id": "itabashi-ref-823bef8c5d11",
+    "source_url": "https://www.city.itabashi.tokyo.jp/kenko/kaigo/nichijo/1049912.html",
+    "fetch_url": "https://www.city.itabashi.tokyo.jp/kenko/kaigo/nichijo/1049912.html",
+    "title": "生活援助の住民主体訪問型サービス（清掃事務所による収集制度とは別）",
+    "adapter": "reviewed_json",
+    "kind": "support",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "制度案内の参照元。利用資格・未排出時対応は窓口確認。自動判定しない。"
+    ]
+  },
+  {
+    "code": "13120",
+    "name": "練馬区",
+    "slug": "nerima",
+    "source_id": "nerima-ref-7080b302998e",
+    "source_url": "https://www.city.nerima.tokyo.jp/kurashi/gomi/recycle/homonshushu.html",
+    "fetch_url": "https://www.city.nerima.tokyo.jp/kurashi/gomi/recycle/homonshushu.html",
+    "title": "ごみの戸別訪問収集",
+    "adapter": "reviewed_json",
+    "kind": "support",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "制度案内の参照元。利用資格・未排出時対応は窓口確認。自動判定しない。"
+    ]
+  },
+  {
+    "code": "13122",
+    "name": "葛飾区",
+    "slug": "katsushika",
+    "source_id": "katsushika-ref-4d718b3416cb",
+    "source_url": "https://www2.city.katsushika.lg.jp/kurashi/1000048/1001535/1001651.html",
+    "fetch_url": "https://www2.city.katsushika.lg.jp/kurashi/1000048/1001535/1001651.html",
+    "title": "ごみ出しが困難な世帯への訪問収集",
+    "adapter": "reviewed_json",
+    "kind": "support",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "制度案内の参照元。利用資格・未排出時対応は窓口確認。自動判定しない。"
+    ]
+  },
+  {
+    "code": "13118",
+    "name": "荒川区",
+    "slug": "arakawa",
+    "source_id": "arakawa-ref-d655fca9dfbd",
+    "source_url": "https://www.city.arakawa.tokyo.jp/a025/recycle/shuushuubi/syusyubi.html",
+    "fetch_url": "https://www.city.arakawa.tokyo.jp/a025/recycle/shuushuubi/syusyubi.html",
+    "title": "ごみ収集日・プラスチック回収日（番地・集合住宅別）",
+    "adapter": "html",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "period_status": "not_stated",
+    "unknowns": [
+      "表の対象期間の明記なし・資源の回収日は別資料",
+      "町屋地区の注釈・大型集合住宅の例外と利用条件の確認待ち"
+    ]
+  },
+  {
+    "code": "13116",
+    "name": "豊島区",
+    "slug": "toshima",
+    "source_id": "toshima-ref-05285a440608",
+    "source_url": "https://www.city.toshima.lg.jp/documents/1056/syuusyuyoubiitiran.pdf",
+    "fetch_url": "https://www.city.toshima.lg.jp/documents/1056/syuusyuyoubiitiran.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "general_policy_restricts_reuse",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "旧404資料の代替参照先。二次利用条件・対象期間は個別確認が必要。"
+    ],
+    "title": "資源回収・ごみ収集曜日一覧（PDF：388KB）",
+    "period_status": "not_stated",
+    "license_url": "https://www.city.toshima.lg.jp/012/kuse/koho/homepage/sitepolicy.html",
+    "parent_url": "https://www.city.toshima.lg.jp/150/kurashi/gomi/shigen/009426.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-de4f1c105c18",
+    "source_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "資源とごみの収集カレンダー",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/gomi/kurashi/kankyo/gomi-wakekata.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-58a90dae04d8",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/002.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/002.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "町丁別収集曜日一覧表（PDF：544KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-82539a19d423",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/002_1.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/002_1.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "青井1丁目から6丁目（PDF：127KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-beadcc25108f",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/004.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/004.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "足立1丁目から4丁目（PDF：126KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-6c939a51f7ae",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/010.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/010.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "伊興1丁目から5丁目（PDF：128KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-55267fa93243",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/009.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/009.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "伊興本町1丁目、2丁目（PDF：127KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-f7c69238553a",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/003.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/003.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "梅田1丁目から8丁目（PDF：126KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-d152bb38da3b",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/012.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/012.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "扇1丁目、3丁目（PDF：129KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-07b75ff5602c",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/011.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/011.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "扇2丁目（PDF：130KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-9772833d92b7",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/007.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/007.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "大谷田1丁目から5丁目（PDF：128KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-d9b4c68038f7",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/005.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/005.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "小台1丁目、2丁目（PDF：126KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-e581a8fd1d6c",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/001.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/001.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "栗原1丁目、2丁目（PDF：128KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-cbceb98b4aef",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/008.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/008.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "新田3丁目（PDF：125KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  },
+  {
+    "code": "13121",
+    "name": "足立区",
+    "slug": "adachi",
+    "source_id": "adachi-ref-661f1783a95b",
+    "source_url": "https://www.city.adachi.tokyo.jp/documents/75227/006.pdf",
+    "fetch_url": "https://www.city.adachi.tokyo.jp/documents/75227/006.pdf",
+    "adapter": "reviewed_json",
+    "kind": "schedule",
+    "review_status": "pending",
+    "license_status": "unverified",
+    "valid_from": null,
+    "valid_until_exclusive": null,
+    "content_checked_at": null,
+    "reviewer": null,
+    "sorting_source_url": null,
+    "support_source_url": null,
+    "unknowns": [
+      "現行掲載ページとのリンク対応と原本取得を確認。全日付・区分・対象期間・建物例外の内容照合は未完了。",
+      "年末年始は12月のあだち広報で案内されるため、暦年から振替日を推測しない。"
+    ],
+    "title": "千住桜木1丁目、2丁目（PDF：130KB）",
+    "period_status": "not_stated",
+    "parent_url": "https://www.city.adachi.tokyo.jp/seso/2026calender.html"
+  }
+]

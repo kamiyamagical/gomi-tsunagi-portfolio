@@ -40,7 +40,7 @@ func TestMySQLAuthorization(t *testing.T) {
 	if err = database.Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
-	for _, table := range []string{"idempotency_records", "notice_records", "suspensions", "followup_cases", "visit_reports", "sessions", "job_runs", "visits", "household_access_grants", "support_plans", "households", "accounts", "import_runs", "collection_rules", "calendar_datasets"} {
+	for _, table := range []string{"plan_revisions", "account_municipalities", "idempotency_records", "notice_records", "suspensions", "followup_case_events", "followup_cases", "visit_reports", "sessions", "job_runs", "visits", "household_access_grants", "support_plans", "households", "accounts", "import_runs", "collection_rules", "calendar_datasets"} {
 		if _, err = db.Exec("DELETE FROM " + table); err != nil {
 			t.Fatal(err)
 		}
@@ -146,12 +146,20 @@ func TestMySQLAuthorization(t *testing.T) {
 	expect(req("GET", "/api/v1/visits", "", field, "", ""), 422)
 	expect(req("GET", "/api/v1/visits?date=2026-02-30", "", desk, "", ""), 422)
 	mustExec("INSERT INTO visits (household_id,plan_id,waste_type,visit_date,assigned_to,created_at) VALUES (6,6,'burnable','2026-10-19',3,?)", now)
+	mustExec("UPDATE accounts SET display_name='担当表示テスト' WHERE id=3")
+	for _, path := range []string{"/api/v1/households", "/api/v1/households/4", "/api/v1/visits?date=2026-10-19"} {
+		res := req("GET", path, "", desk, "", "")
+		expect(res, 200)
+		if !strings.Contains(res.Body.String(), `"assigned_name":"担当表示テスト"`) {
+			t.Fatalf("missing assigned display name: %s", path)
+		}
+	}
 	fieldRes := req("GET", "/api/v1/visits?date=2026-10-19", "", field, "", "")
 	expect(fieldRes, 200)
-	if !strings.Contains(fieldRes.Body.String(), "架空世帯04") || !strings.Contains(fieldRes.Body.String(), "架空世帯06") {
+	if !strings.Contains(fieldRes.Body.String(), schedule.InitialHouseholdNames[3]) || !strings.Contains(fieldRes.Body.String(), schedule.InitialHouseholdNames[5]) {
 		t.Fatal("cross-district visits missing")
 	}
-	for _, key := range []string{"private_contact", "PRIVATE_PHONE", "contact_method", "assigned_to"} {
+	for _, key := range []string{"private_contact", "PRIVATE_PHONE", "contact_method", "assigned_to", "assigned_name"} {
 		if strings.Contains(fieldRes.Body.String(), key) {
 			t.Fatal("field leak", key)
 		}
@@ -177,7 +185,7 @@ func TestMySQLAuthorization(t *testing.T) {
 	expect(req("GET", fmtPath(own), "", field, "", ""), 200)
 	familyRes := req("GET", "/api/v1/portal/households/2", "", family, "", "")
 	expect(familyRes, 200)
-	for _, key := range []string{"private_contact", "PRIVATE_PHONE", "WORK_ONLY", "ROOM_ONLY", "BUILDING_ONLY", "POINT_ONLY", "building_address", "no_waste_action", "district", "map_url", "assigned_to"} {
+	for _, key := range []string{"private_contact", "PRIVATE_PHONE", "WORK_ONLY", "ROOM_ONLY", "BUILDING_ONLY", "POINT_ONLY", "building_address", "no_waste_action", "district", "map_url", "assigned_to", "assigned_name", "plans"} {
 		if strings.Contains(familyRes.Body.String(), key) {
 			t.Fatal("supporter leak", key)
 		}
@@ -186,9 +194,42 @@ func TestMySQLAuthorization(t *testing.T) {
 	expect(req("GET", "/api/v1/portal/households/999", "", family, "", ""), 404)
 	list := req("GET", "/api/v1/portal/households", "", family, "", "")
 	expect(list, 200)
-	if strings.Contains(list.Body.String(), "架空世帯01") {
+	if strings.Contains(list.Body.String(), schedule.InitialHouseholdNames[0]) {
 		t.Fatal("ungranted household in list")
 	}
+	// Family demos have one explicitly linked household, not every even/odd ID.
+	var familyList struct {
+		Items []struct {
+			ID int64 `json:"id"`
+		} `json:"items"`
+	}
+	if err = json.Unmarshal(list.Body.Bytes(), &familyList); err != nil || len(familyList.Items) != 1 || familyList.Items[0].ID != 2 {
+		t.Fatal("family1 scope", list.Body.String(), err)
+	}
+	otherFamily := login("supporter2")
+	otherList := req("GET", "/api/v1/portal/households", "", otherFamily, "", "")
+	expect(otherList, 200)
+	if err = json.Unmarshal(otherList.Body.Bytes(), &familyList); err != nil || len(familyList.Items) != 1 || familyList.Items[0].ID != 1 {
+		t.Fatal("family2 scope", otherList.Body.String(), err)
+	}
+	expect(req("GET", "/api/v1/portal/households/2", "", otherFamily, "", ""), 404)
+	expect(req("GET", "/api/v1/portal/households/4", "", family, "", ""), 404)
+	// Repair a legacy overbroad grant without deleting its audit history.
+	mustExec("INSERT INTO household_access_grants(account_id,household_id,active,approved_at) VALUES(5,4,TRUE,?)", now)
+	expect(req("GET", "/api/v1/portal/households/4", "", family, "", ""), 200)
+	if n, e := (schedule.Store{DB: db}).RestrictDemoFamilyAccess(ctx, now); e != nil || n != 1 {
+		t.Fatal("repair grants", n, e)
+	}
+	expect(req("GET", "/api/v1/portal/households/4", "", family, "", ""), 404)
+	var revoked bool
+	if e := db.QueryRow("SELECT NOT active AND revoked_at IS NOT NULL FROM household_access_grants WHERE account_id=5 AND household_id=4").Scan(&revoked); e != nil || !revoked {
+		t.Fatal("revocation history", e)
+	}
+	if e := (schedule.Store{DB: db}).Seed(ctx, now); e != nil {
+		t.Fatal(e)
+	}
+	expect(req("GET", "/api/v1/portal/households/4", "", family, "", ""), 404)
+	expect(req("GET", "/api/v1/portal/households/2", "", family, "", ""), 200)
 	// Exercise mutation routes, CSRF and role boundaries through the HTTP handler.
 	var upcoming int64
 	if err = db.QueryRow("SELECT id FROM visits WHERE household_id=4 AND visit_date='2026-10-22'").Scan(&upcoming); err != nil {
@@ -224,6 +265,52 @@ func TestMySQLAuthorization(t *testing.T) {
 	expect(req("PUT", fmt.Sprintf("/api/v1/visits/%d/report", own), `{}`, field, "", "http://localhost:5173"), 403)
 	expect(req("PUT", fmt.Sprintf("/api/v1/visits/%d/report", own), `{"result":"collected","performed_at":"2026-10-19T00:30:00Z","reason":"","note":"","request_followup":false}`, field, auth.CSRF(field), "http://localhost:5173"), 200)
 	expect(req("PATCH", "/api/v1/followup-cases/999", `{"status":"closed","expected_version":1,"resolution":"確認済み"}`, field, auth.CSRF(field), "http://localhost:5173"), 403)
+
+	// Followup APIs retain the same role/scope boundary and hide internal work from other roles.
+	mustExec("INSERT INTO followup_cases(visit_id,requested,schedule_report_mismatch,created_at) VALUES(?,TRUE,FALSE,?)", own, now)
+	var caseID int64
+	if err = db.QueryRow("SELECT id FROM followup_cases WHERE visit_id=?", own).Scan(&caseID); err != nil {
+		t.Fatal(err)
+	}
+	cp := fmt.Sprintf("/api/v1/followup-cases/%d", caseID)
+	for _, suffix := range []string{"", "/assignees"} {
+		expect(req("GET", cp+suffix, "", field, "", ""), 403)
+		expect(req("GET", cp+suffix, "", family, "", ""), 403)
+		expect(req("GET", cp+suffix, "", desk, "", ""), 200)
+	}
+	claimBody := `{"expected_version":1,"next_action":"INTERNAL_ACTION","due_at":"2026-10-20T00:00:00Z"}`
+	expect(req("POST", cp+"/claim", claimBody, desk, "", "http://localhost:5173"), 403)
+	expect(req("POST", cp+"/claim", claimBody, desk, auth.CSRF(desk), "https://evil.example"), 403)
+	noKey := httptest.NewRequest("POST", cp+"/claim", strings.NewReader(claimBody))
+	noKey.AddCookie(&http.Cookie{Name: cookieName, Value: desk})
+	noKey.Header.Set("Origin", "http://localhost:5173")
+	noKey.Header.Set("Content-Type", "application/json")
+	noKey.Header.Set("X-CSRF-Token", auth.CSRF(desk))
+	noKeyResult := httptest.NewRecorder()
+	h.ServeHTTP(noKeyResult, noKey)
+	expect(noKeyResult, 422)
+	expect(req("POST", cp+"/claim", claimBody, desk, auth.CSRF(desk), "http://localhost:5173"), 200)
+	expect(req("POST", cp+"/claim", claimBody, desk, auth.CSRF(desk), "http://localhost:5173"), 200)
+	caseDetail := req("GET", cp, "", desk, "", "")
+	expect(caseDetail, 200)
+	if !strings.Contains(caseDetail.Body.String(), "INTERNAL_ACTION") || !strings.Contains(caseDetail.Body.String(), "claimed") {
+		t.Fatal("missing detail/history")
+	}
+	for _, view := range []struct{ path, token string }{{"/api/v1/visits?date=2026-10-19", field}, {"/api/v1/portal/households/2", family}} {
+		res := req("GET", view.path, "", view.token, "", "")
+		expect(res, 200)
+		for _, key := range []string{"INTERNAL_ACTION", "owner_name", "next_action", "due_at", "handover_reason", "events"} {
+			if strings.Contains(res.Body.String(), key) {
+				t.Fatal("internal case leak", key)
+			}
+		}
+	}
+	mustExec("UPDATE account_municipalities SET active=FALSE WHERE account_id=1")
+	for _, suffix := range []string{"", "/assignees"} {
+		expect(req("GET", cp+suffix, "", desk, "", ""), 404)
+	}
+	expect(req("POST", cp+"/claim", claimBody, desk, auth.CSRF(desk), "http://localhost:5173"), 404)
+	mustExec("UPDATE account_municipalities SET active=TRUE WHERE account_id=1")
 	// Revocation and account state are checked on every read.
 	mustExec("UPDATE household_access_grants SET active=FALSE,revoked_at=? WHERE account_id=5 AND household_id=2", now)
 	expect(req("GET", "/api/v1/portal/households/2", "", family, "", ""), 404)

@@ -1,0 +1,3915 @@
+{
+  "municipality_code": "13102",
+  "source_id": "chuo-schedule",
+  "source_url": "https://www.city.chuo.lg.jp/documents/984/gomitoshigen.csv",
+  "parser_version": "csv-v2",
+  "license": "CC BY 4.0",
+  "license_url": "https://www.city.chuo.lg.jp/kusei/gaiyou/toukeidate/opendata.html",
+  "valid_from": "",
+  "valid_until_exclusive": "",
+  "coverage_note": "原本の56行から224件の地域・区分ルールを変換。建物・集積所は個別確認が必要。年末年始等の別途告知は未統合。",
+  "period_status": "not_stated",
+  "source_rows": 56,
+  "structure_hash": "strict-csv-13102",
+  "rules": [
+    {
+      "area_key": "41f8b5b0295f9201f8a6bbeb",
+      "area_label": "京橋 / 明石町 / 全域",
+      "scope_note": "京橋 / 明石町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 2 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"あ\",\"明石町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "41f8b5b0295f9201f8a6bbeb",
+      "area_label": "京橋 / 明石町 / 全域",
+      "scope_note": "京橋 / 明石町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 2 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"あ\",\"明石町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "41f8b5b0295f9201f8a6bbeb",
+      "area_label": "京橋 / 明石町 / 全域",
+      "scope_note": "京橋 / 明石町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 2 column プラマーク",
+      "original_text": "[\"京橋\",\"あ\",\"明石町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "41f8b5b0295f9201f8a6bbeb",
+      "area_label": "京橋 / 明石町 / 全域",
+      "scope_note": "京橋 / 明石町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 2 column 資源",
+      "original_text": "[\"京橋\",\"あ\",\"明石町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5e6bd30b2a661b344240e38f",
+      "area_label": "京橋 / 入船 / 全域",
+      "scope_note": "京橋 / 入船 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 3 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"い\",\"入船\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5e6bd30b2a661b344240e38f",
+      "area_label": "京橋 / 入船 / 全域",
+      "scope_note": "京橋 / 入船 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 3 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"い\",\"入船\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5e6bd30b2a661b344240e38f",
+      "area_label": "京橋 / 入船 / 全域",
+      "scope_note": "京橋 / 入船 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 3 column プラマーク",
+      "original_text": "[\"京橋\",\"い\",\"入船\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "5e6bd30b2a661b344240e38f",
+      "area_label": "京橋 / 入船 / 全域",
+      "scope_note": "京橋 / 入船 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 3 column 資源",
+      "original_text": "[\"京橋\",\"い\",\"入船\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "580e4e5d69424c3fa9b233cd",
+      "area_label": "京橋 / 京橋 / 全域",
+      "scope_note": "京橋 / 京橋 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "locator": "CSV record 4 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"き\",\"京橋\",\"全域\",\"月曜日～土曜日\",\"金曜日\",\"火曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "580e4e5d69424c3fa9b233cd",
+      "area_label": "京橋 / 京橋 / 全域",
+      "scope_note": "京橋 / 京橋 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 4 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"き\",\"京橋\",\"全域\",\"月曜日～土曜日\",\"金曜日\",\"火曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "580e4e5d69424c3fa9b233cd",
+      "area_label": "京橋 / 京橋 / 全域",
+      "scope_note": "京橋 / 京橋 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 4 column プラマーク",
+      "original_text": "[\"京橋\",\"き\",\"京橋\",\"全域\",\"月曜日～土曜日\",\"金曜日\",\"火曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "580e4e5d69424c3fa9b233cd",
+      "area_label": "京橋 / 京橋 / 全域",
+      "scope_note": "京橋 / 京橋 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 4 column 資源",
+      "original_text": "[\"京橋\",\"き\",\"京橋\",\"全域\",\"月曜日～土曜日\",\"金曜日\",\"火曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4b0425e535ccd75c04bca48d",
+      "area_label": "京橋 / 銀座 / 1～2丁目",
+      "scope_note": "京橋 / 銀座 / 1～2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "locator": "CSV record 5 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"1～2丁目\",\"月曜日～土曜日\",\"月曜日\",\"木曜日\",\"木曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4b0425e535ccd75c04bca48d",
+      "area_label": "京橋 / 銀座 / 1～2丁目",
+      "scope_note": "京橋 / 銀座 / 1～2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 5 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"1～2丁目\",\"月曜日～土曜日\",\"月曜日\",\"木曜日\",\"木曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4b0425e535ccd75c04bca48d",
+      "area_label": "京橋 / 銀座 / 1～2丁目",
+      "scope_note": "京橋 / 銀座 / 1～2丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 5 column プラマーク",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"1～2丁目\",\"月曜日～土曜日\",\"月曜日\",\"木曜日\",\"木曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4b0425e535ccd75c04bca48d",
+      "area_label": "京橋 / 銀座 / 1～2丁目",
+      "scope_note": "京橋 / 銀座 / 1～2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 5 column 資源",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"1～2丁目\",\"月曜日～土曜日\",\"月曜日\",\"木曜日\",\"木曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f91022140c13d9b9f98421d3",
+      "area_label": "京橋 / 銀座 / 3～4丁目",
+      "scope_note": "京橋 / 銀座 / 3～4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "locator": "CSV record 6 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"3～4丁目\",\"月曜日～土曜日\",\"土曜日\",\"水曜日\",\"水曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f91022140c13d9b9f98421d3",
+      "area_label": "京橋 / 銀座 / 3～4丁目",
+      "scope_note": "京橋 / 銀座 / 3～4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 6 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"3～4丁目\",\"月曜日～土曜日\",\"土曜日\",\"水曜日\",\"水曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f91022140c13d9b9f98421d3",
+      "area_label": "京橋 / 銀座 / 3～4丁目",
+      "scope_note": "京橋 / 銀座 / 3～4丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 6 column プラマーク",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"3～4丁目\",\"月曜日～土曜日\",\"土曜日\",\"水曜日\",\"水曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f91022140c13d9b9f98421d3",
+      "area_label": "京橋 / 銀座 / 3～4丁目",
+      "scope_note": "京橋 / 銀座 / 3～4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 6 column 資源",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"3～4丁目\",\"月曜日～土曜日\",\"土曜日\",\"水曜日\",\"水曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d6d9cb19c3c3a5a4b24675b3",
+      "area_label": "京橋 / 銀座 / 5～6丁目",
+      "scope_note": "京橋 / 銀座 / 5～6丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "locator": "CSV record 7 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"5～6丁目\",\"月曜日～土曜日\",\"水曜日\",\"土曜日\",\"土曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d6d9cb19c3c3a5a4b24675b3",
+      "area_label": "京橋 / 銀座 / 5～6丁目",
+      "scope_note": "京橋 / 銀座 / 5～6丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 7 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"5～6丁目\",\"月曜日～土曜日\",\"水曜日\",\"土曜日\",\"土曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d6d9cb19c3c3a5a4b24675b3",
+      "area_label": "京橋 / 銀座 / 5～6丁目",
+      "scope_note": "京橋 / 銀座 / 5～6丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 7 column プラマーク",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"5～6丁目\",\"月曜日～土曜日\",\"水曜日\",\"土曜日\",\"土曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d6d9cb19c3c3a5a4b24675b3",
+      "area_label": "京橋 / 銀座 / 5～6丁目",
+      "scope_note": "京橋 / 銀座 / 5～6丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 7 column 資源",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"5～6丁目\",\"月曜日～土曜日\",\"水曜日\",\"土曜日\",\"土曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e5e0d951ed27322d5b9b86a1",
+      "area_label": "京橋 / 銀座 / 7～8丁目",
+      "scope_note": "京橋 / 銀座 / 7～8丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "locator": "CSV record 8 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"7～8丁目\",\"月曜日～土曜日\",\"木曜日\",\"月曜日\",\"月曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e5e0d951ed27322d5b9b86a1",
+      "area_label": "京橋 / 銀座 / 7～8丁目",
+      "scope_note": "京橋 / 銀座 / 7～8丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 8 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"7～8丁目\",\"月曜日～土曜日\",\"木曜日\",\"月曜日\",\"月曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e5e0d951ed27322d5b9b86a1",
+      "area_label": "京橋 / 銀座 / 7～8丁目",
+      "scope_note": "京橋 / 銀座 / 7～8丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 8 column プラマーク",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"7～8丁目\",\"月曜日～土曜日\",\"木曜日\",\"月曜日\",\"月曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e5e0d951ed27322d5b9b86a1",
+      "area_label": "京橋 / 銀座 / 7～8丁目",
+      "scope_note": "京橋 / 銀座 / 7～8丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 8 column 資源",
+      "original_text": "[\"京橋\",\"き\",\"銀座\",\"7～8丁目\",\"月曜日～土曜日\",\"木曜日\",\"月曜日\",\"月曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3c0b322899203f660853b452",
+      "area_label": "京橋 / 新川 / 全域",
+      "scope_note": "京橋 / 新川 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 9 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"し\",\"新川\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3c0b322899203f660853b452",
+      "area_label": "京橋 / 新川 / 全域",
+      "scope_note": "京橋 / 新川 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 9 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"し\",\"新川\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3c0b322899203f660853b452",
+      "area_label": "京橋 / 新川 / 全域",
+      "scope_note": "京橋 / 新川 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 9 column プラマーク",
+      "original_text": "[\"京橋\",\"し\",\"新川\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "3c0b322899203f660853b452",
+      "area_label": "京橋 / 新川 / 全域",
+      "scope_note": "京橋 / 新川 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 9 column 資源",
+      "original_text": "[\"京橋\",\"し\",\"新川\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "617f252b407360591b4c8234",
+      "area_label": "京橋 / 新富 / 全域",
+      "scope_note": "京橋 / 新富 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 10 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"し\",\"新富\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "617f252b407360591b4c8234",
+      "area_label": "京橋 / 新富 / 全域",
+      "scope_note": "京橋 / 新富 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 10 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"し\",\"新富\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "617f252b407360591b4c8234",
+      "area_label": "京橋 / 新富 / 全域",
+      "scope_note": "京橋 / 新富 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 10 column プラマーク",
+      "original_text": "[\"京橋\",\"し\",\"新富\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "617f252b407360591b4c8234",
+      "area_label": "京橋 / 新富 / 全域",
+      "scope_note": "京橋 / 新富 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 10 column 資源",
+      "original_text": "[\"京橋\",\"し\",\"新富\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "373a85407d50118cbf1c2d16",
+      "area_label": "京橋 / 築地 / 全域",
+      "scope_note": "京橋 / 築地 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 11 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"つ\",\"築地\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "373a85407d50118cbf1c2d16",
+      "area_label": "京橋 / 築地 / 全域",
+      "scope_note": "京橋 / 築地 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 11 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"つ\",\"築地\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "373a85407d50118cbf1c2d16",
+      "area_label": "京橋 / 築地 / 全域",
+      "scope_note": "京橋 / 築地 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 11 column プラマーク",
+      "original_text": "[\"京橋\",\"つ\",\"築地\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "373a85407d50118cbf1c2d16",
+      "area_label": "京橋 / 築地 / 全域",
+      "scope_note": "京橋 / 築地 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 11 column 資源",
+      "original_text": "[\"京橋\",\"つ\",\"築地\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1fa6da90e21cfe16d9c15b4a",
+      "area_label": "京橋 / 八丁堀 / 1丁目",
+      "scope_note": "京橋 / 八丁堀 / 1丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 12 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"は\",\"八丁堀\",\"1丁目\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1fa6da90e21cfe16d9c15b4a",
+      "area_label": "京橋 / 八丁堀 / 1丁目",
+      "scope_note": "京橋 / 八丁堀 / 1丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 12 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"は\",\"八丁堀\",\"1丁目\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1fa6da90e21cfe16d9c15b4a",
+      "area_label": "京橋 / 八丁堀 / 1丁目",
+      "scope_note": "京橋 / 八丁堀 / 1丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 12 column プラマーク",
+      "original_text": "[\"京橋\",\"は\",\"八丁堀\",\"1丁目\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1fa6da90e21cfe16d9c15b4a",
+      "area_label": "京橋 / 八丁堀 / 1丁目",
+      "scope_note": "京橋 / 八丁堀 / 1丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 12 column 資源",
+      "original_text": "[\"京橋\",\"は\",\"八丁堀\",\"1丁目\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4da833cce4eb67cf339c0c7f",
+      "area_label": "京橋 / 八丁堀 / 2～4丁目",
+      "scope_note": "京橋 / 八丁堀 / 2～4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 13 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"は\",\"八丁堀\",\"2～4丁目\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4da833cce4eb67cf339c0c7f",
+      "area_label": "京橋 / 八丁堀 / 2～4丁目",
+      "scope_note": "京橋 / 八丁堀 / 2～4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 13 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"は\",\"八丁堀\",\"2～4丁目\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4da833cce4eb67cf339c0c7f",
+      "area_label": "京橋 / 八丁堀 / 2～4丁目",
+      "scope_note": "京橋 / 八丁堀 / 2～4丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 13 column プラマーク",
+      "original_text": "[\"京橋\",\"は\",\"八丁堀\",\"2～4丁目\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4da833cce4eb67cf339c0c7f",
+      "area_label": "京橋 / 八丁堀 / 2～4丁目",
+      "scope_note": "京橋 / 八丁堀 / 2～4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 13 column 資源",
+      "original_text": "[\"京橋\",\"は\",\"八丁堀\",\"2～4丁目\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7a5fdd721c63bc6c7b076c7d",
+      "area_label": "京橋 / 浜離宮庭園 / ",
+      "scope_note": "京橋 / 浜離宮庭園 / ",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 14 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"は\",\"浜離宮庭園\",\"\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7a5fdd721c63bc6c7b076c7d",
+      "area_label": "京橋 / 浜離宮庭園 / ",
+      "scope_note": "京橋 / 浜離宮庭園 / ",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 14 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"は\",\"浜離宮庭園\",\"\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7a5fdd721c63bc6c7b076c7d",
+      "area_label": "京橋 / 浜離宮庭園 / ",
+      "scope_note": "京橋 / 浜離宮庭園 / ",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 14 column プラマーク",
+      "original_text": "[\"京橋\",\"は\",\"浜離宮庭園\",\"\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7a5fdd721c63bc6c7b076c7d",
+      "area_label": "京橋 / 浜離宮庭園 / ",
+      "scope_note": "京橋 / 浜離宮庭園 / ",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 14 column 資源",
+      "original_text": "[\"京橋\",\"は\",\"浜離宮庭園\",\"\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7c1a0532a7f3567fac6ba124",
+      "area_label": "京橋 / 湊 / 全域",
+      "scope_note": "京橋 / 湊 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 15 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"み\",\"湊\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7c1a0532a7f3567fac6ba124",
+      "area_label": "京橋 / 湊 / 全域",
+      "scope_note": "京橋 / 湊 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 15 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"み\",\"湊\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7c1a0532a7f3567fac6ba124",
+      "area_label": "京橋 / 湊 / 全域",
+      "scope_note": "京橋 / 湊 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 15 column プラマーク",
+      "original_text": "[\"京橋\",\"み\",\"湊\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7c1a0532a7f3567fac6ba124",
+      "area_label": "京橋 / 湊 / 全域",
+      "scope_note": "京橋 / 湊 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 15 column 資源",
+      "original_text": "[\"京橋\",\"み\",\"湊\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "65dc3233c7fa9c5844e7a818",
+      "area_label": "京橋 / 八重洲 / 2丁目",
+      "scope_note": "京橋 / 八重洲 / 2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "locator": "CSV record 16 column 燃やすごみ",
+      "original_text": "[\"京橋\",\"や\",\"八重洲\",\"2丁目\",\"月曜日～土曜日\",\"金曜日\",\"火曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "65dc3233c7fa9c5844e7a818",
+      "area_label": "京橋 / 八重洲 / 2丁目",
+      "scope_note": "京橋 / 八重洲 / 2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 16 column 燃やさないごみ",
+      "original_text": "[\"京橋\",\"や\",\"八重洲\",\"2丁目\",\"月曜日～土曜日\",\"金曜日\",\"火曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "65dc3233c7fa9c5844e7a818",
+      "area_label": "京橋 / 八重洲 / 2丁目",
+      "scope_note": "京橋 / 八重洲 / 2丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 16 column プラマーク",
+      "original_text": "[\"京橋\",\"や\",\"八重洲\",\"2丁目\",\"月曜日～土曜日\",\"金曜日\",\"火曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "65dc3233c7fa9c5844e7a818",
+      "area_label": "京橋 / 八重洲 / 2丁目",
+      "scope_note": "京橋 / 八重洲 / 2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 16 column 資源",
+      "original_text": "[\"京橋\",\"や\",\"八重洲\",\"2丁目\",\"月曜日～土曜日\",\"金曜日\",\"火曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d060f963828d793bdd8078e3",
+      "area_label": "日本橋 / 大伝馬町 / 全域",
+      "scope_note": "日本橋 / 大伝馬町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 17 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"お\",\"大伝馬町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d060f963828d793bdd8078e3",
+      "area_label": "日本橋 / 大伝馬町 / 全域",
+      "scope_note": "日本橋 / 大伝馬町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 17 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"お\",\"大伝馬町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d060f963828d793bdd8078e3",
+      "area_label": "日本橋 / 大伝馬町 / 全域",
+      "scope_note": "日本橋 / 大伝馬町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 17 column プラマーク",
+      "original_text": "[\"日本橋\",\"お\",\"大伝馬町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "d060f963828d793bdd8078e3",
+      "area_label": "日本橋 / 大伝馬町 / 全域",
+      "scope_note": "日本橋 / 大伝馬町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 17 column 資源",
+      "original_text": "[\"日本橋\",\"お\",\"大伝馬町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "413b54bf14a9de9a5b4b91bf",
+      "area_label": "日本橋 / 蛎殻町 / 1丁目",
+      "scope_note": "日本橋 / 蛎殻町 / 1丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 18 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"か\",\"蛎殻町\",\"1丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "413b54bf14a9de9a5b4b91bf",
+      "area_label": "日本橋 / 蛎殻町 / 1丁目",
+      "scope_note": "日本橋 / 蛎殻町 / 1丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 18 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"か\",\"蛎殻町\",\"1丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "413b54bf14a9de9a5b4b91bf",
+      "area_label": "日本橋 / 蛎殻町 / 1丁目",
+      "scope_note": "日本橋 / 蛎殻町 / 1丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 18 column プラマーク",
+      "original_text": "[\"日本橋\",\"か\",\"蛎殻町\",\"1丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "413b54bf14a9de9a5b4b91bf",
+      "area_label": "日本橋 / 蛎殻町 / 1丁目",
+      "scope_note": "日本橋 / 蛎殻町 / 1丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 18 column 資源",
+      "original_text": "[\"日本橋\",\"か\",\"蛎殻町\",\"1丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "72abef70e88e8518e91f628a",
+      "area_label": "日本橋 / 蛎殻町 / 2丁目",
+      "scope_note": "日本橋 / 蛎殻町 / 2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 19 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"か\",\"蛎殻町\",\"2丁目\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "72abef70e88e8518e91f628a",
+      "area_label": "日本橋 / 蛎殻町 / 2丁目",
+      "scope_note": "日本橋 / 蛎殻町 / 2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 19 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"か\",\"蛎殻町\",\"2丁目\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "72abef70e88e8518e91f628a",
+      "area_label": "日本橋 / 蛎殻町 / 2丁目",
+      "scope_note": "日本橋 / 蛎殻町 / 2丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 19 column プラマーク",
+      "original_text": "[\"日本橋\",\"か\",\"蛎殻町\",\"2丁目\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "72abef70e88e8518e91f628a",
+      "area_label": "日本橋 / 蛎殻町 / 2丁目",
+      "scope_note": "日本橋 / 蛎殻町 / 2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 19 column 資源",
+      "original_text": "[\"日本橋\",\"か\",\"蛎殻町\",\"2丁目\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ff869bd0b8b120fae6082a58",
+      "area_label": "日本橋 / 兜町 / 全域",
+      "scope_note": "日本橋 / 兜町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 20 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"か\",\"兜町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ff869bd0b8b120fae6082a58",
+      "area_label": "日本橋 / 兜町 / 全域",
+      "scope_note": "日本橋 / 兜町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 20 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"か\",\"兜町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ff869bd0b8b120fae6082a58",
+      "area_label": "日本橋 / 兜町 / 全域",
+      "scope_note": "日本橋 / 兜町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 20 column プラマーク",
+      "original_text": "[\"日本橋\",\"か\",\"兜町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "ff869bd0b8b120fae6082a58",
+      "area_label": "日本橋 / 兜町 / 全域",
+      "scope_note": "日本橋 / 兜町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 20 column 資源",
+      "original_text": "[\"日本橋\",\"か\",\"兜町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1765b7dcb8dafbeb6f02bc31",
+      "area_label": "日本橋 / 茅場町 / 全域",
+      "scope_note": "日本橋 / 茅場町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 21 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"か\",\"茅場町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1765b7dcb8dafbeb6f02bc31",
+      "area_label": "日本橋 / 茅場町 / 全域",
+      "scope_note": "日本橋 / 茅場町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 21 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"か\",\"茅場町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1765b7dcb8dafbeb6f02bc31",
+      "area_label": "日本橋 / 茅場町 / 全域",
+      "scope_note": "日本橋 / 茅場町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 21 column プラマーク",
+      "original_text": "[\"日本橋\",\"か\",\"茅場町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "1765b7dcb8dafbeb6f02bc31",
+      "area_label": "日本橋 / 茅場町 / 全域",
+      "scope_note": "日本橋 / 茅場町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 21 column 資源",
+      "original_text": "[\"日本橋\",\"か\",\"茅場町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "32988982cfee45008d39b0bf",
+      "area_label": "日本橋 / 小網町 / 全域",
+      "scope_note": "日本橋 / 小網町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 22 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"こ\",\"小網町\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "32988982cfee45008d39b0bf",
+      "area_label": "日本橋 / 小網町 / 全域",
+      "scope_note": "日本橋 / 小網町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 22 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"こ\",\"小網町\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "32988982cfee45008d39b0bf",
+      "area_label": "日本橋 / 小網町 / 全域",
+      "scope_note": "日本橋 / 小網町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 22 column プラマーク",
+      "original_text": "[\"日本橋\",\"こ\",\"小網町\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "32988982cfee45008d39b0bf",
+      "area_label": "日本橋 / 小網町 / 全域",
+      "scope_note": "日本橋 / 小網町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 22 column 資源",
+      "original_text": "[\"日本橋\",\"こ\",\"小網町\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e9c00f7766f20ca8f7e5acbb",
+      "area_label": "日本橋 / 小伝馬町 / 1～2番、7～21番",
+      "scope_note": "日本橋 / 小伝馬町 / 1～2番、7～21番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 23 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"こ\",\"小伝馬町\",\"1～2番、7～21番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e9c00f7766f20ca8f7e5acbb",
+      "area_label": "日本橋 / 小伝馬町 / 1～2番、7～21番",
+      "scope_note": "日本橋 / 小伝馬町 / 1～2番、7～21番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 23 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"こ\",\"小伝馬町\",\"1～2番、7～21番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e9c00f7766f20ca8f7e5acbb",
+      "area_label": "日本橋 / 小伝馬町 / 1～2番、7～21番",
+      "scope_note": "日本橋 / 小伝馬町 / 1～2番、7～21番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 23 column プラマーク",
+      "original_text": "[\"日本橋\",\"こ\",\"小伝馬町\",\"1～2番、7～21番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e9c00f7766f20ca8f7e5acbb",
+      "area_label": "日本橋 / 小伝馬町 / 1～2番、7～21番",
+      "scope_note": "日本橋 / 小伝馬町 / 1～2番、7～21番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 23 column 資源",
+      "original_text": "[\"日本橋\",\"こ\",\"小伝馬町\",\"1～2番、7～21番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "72ca9b075179c28059654563",
+      "area_label": "日本橋 / 小伝馬町 / 3～6番",
+      "scope_note": "日本橋 / 小伝馬町 / 3～6番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 24 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"こ\",\"小伝馬町\",\"3～6番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "72ca9b075179c28059654563",
+      "area_label": "日本橋 / 小伝馬町 / 3～6番",
+      "scope_note": "日本橋 / 小伝馬町 / 3～6番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 24 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"こ\",\"小伝馬町\",\"3～6番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "72ca9b075179c28059654563",
+      "area_label": "日本橋 / 小伝馬町 / 3～6番",
+      "scope_note": "日本橋 / 小伝馬町 / 3～6番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 24 column プラマーク",
+      "original_text": "[\"日本橋\",\"こ\",\"小伝馬町\",\"3～6番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "72ca9b075179c28059654563",
+      "area_label": "日本橋 / 小伝馬町 / 3～6番",
+      "scope_note": "日本橋 / 小伝馬町 / 3～6番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 24 column 資源",
+      "original_text": "[\"日本橋\",\"こ\",\"小伝馬町\",\"3～6番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4b2357bc9cdbcbe54f8e617f",
+      "area_label": "日本橋 / 小舟町 / 全域",
+      "scope_note": "日本橋 / 小舟町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 25 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"こ\",\"小舟町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4b2357bc9cdbcbe54f8e617f",
+      "area_label": "日本橋 / 小舟町 / 全域",
+      "scope_note": "日本橋 / 小舟町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 25 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"こ\",\"小舟町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4b2357bc9cdbcbe54f8e617f",
+      "area_label": "日本橋 / 小舟町 / 全域",
+      "scope_note": "日本橋 / 小舟町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 25 column プラマーク",
+      "original_text": "[\"日本橋\",\"こ\",\"小舟町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4b2357bc9cdbcbe54f8e617f",
+      "area_label": "日本橋 / 小舟町 / 全域",
+      "scope_note": "日本橋 / 小舟町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 25 column 資源",
+      "original_text": "[\"日本橋\",\"こ\",\"小舟町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "963c6e66ad6de3f5aba782f7",
+      "area_label": "日本橋 / 富沢町 / 全域",
+      "scope_note": "日本橋 / 富沢町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 26 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"と\",\"富沢町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "963c6e66ad6de3f5aba782f7",
+      "area_label": "日本橋 / 富沢町 / 全域",
+      "scope_note": "日本橋 / 富沢町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 26 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"と\",\"富沢町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "963c6e66ad6de3f5aba782f7",
+      "area_label": "日本橋 / 富沢町 / 全域",
+      "scope_note": "日本橋 / 富沢町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 26 column プラマーク",
+      "original_text": "[\"日本橋\",\"と\",\"富沢町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "963c6e66ad6de3f5aba782f7",
+      "area_label": "日本橋 / 富沢町 / 全域",
+      "scope_note": "日本橋 / 富沢町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 26 column 資源",
+      "original_text": "[\"日本橋\",\"と\",\"富沢町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "393f0651697725c0bcdbadc5",
+      "area_label": "日本橋 / 中洲 / 全域",
+      "scope_note": "日本橋 / 中洲 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 27 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"な\",\"中洲\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "393f0651697725c0bcdbadc5",
+      "area_label": "日本橋 / 中洲 / 全域",
+      "scope_note": "日本橋 / 中洲 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 27 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"な\",\"中洲\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "393f0651697725c0bcdbadc5",
+      "area_label": "日本橋 / 中洲 / 全域",
+      "scope_note": "日本橋 / 中洲 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 27 column プラマーク",
+      "original_text": "[\"日本橋\",\"な\",\"中洲\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "393f0651697725c0bcdbadc5",
+      "area_label": "日本橋 / 中洲 / 全域",
+      "scope_note": "日本橋 / 中洲 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 27 column 資源",
+      "original_text": "[\"日本橋\",\"な\",\"中洲\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6a1baf9ffb80bf16766121ad",
+      "area_label": "日本橋 / 日本橋 / 1～3丁目",
+      "scope_note": "日本橋 / 日本橋 / 1～3丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "locator": "CSV record 28 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"に\",\"日本橋\",\"1～3丁目\",\"月曜日～土曜日\",\"火曜日\",\"金曜日\",\"金曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6a1baf9ffb80bf16766121ad",
+      "area_label": "日本橋 / 日本橋 / 1～3丁目",
+      "scope_note": "日本橋 / 日本橋 / 1～3丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 28 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"に\",\"日本橋\",\"1～3丁目\",\"月曜日～土曜日\",\"火曜日\",\"金曜日\",\"金曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6a1baf9ffb80bf16766121ad",
+      "area_label": "日本橋 / 日本橋 / 1～3丁目",
+      "scope_note": "日本橋 / 日本橋 / 1～3丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 28 column プラマーク",
+      "original_text": "[\"日本橋\",\"に\",\"日本橋\",\"1～3丁目\",\"月曜日～土曜日\",\"火曜日\",\"金曜日\",\"金曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6a1baf9ffb80bf16766121ad",
+      "area_label": "日本橋 / 日本橋 / 1～3丁目",
+      "scope_note": "日本橋 / 日本橋 / 1～3丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 28 column 資源",
+      "original_text": "[\"日本橋\",\"に\",\"日本橋\",\"1～3丁目\",\"月曜日～土曜日\",\"火曜日\",\"金曜日\",\"金曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "833bd1934fbf9b6aec6195ad",
+      "area_label": "日本橋 / 人形町 / 1丁目",
+      "scope_note": "日本橋 / 人形町 / 1丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 29 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"1丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "833bd1934fbf9b6aec6195ad",
+      "area_label": "日本橋 / 人形町 / 1丁目",
+      "scope_note": "日本橋 / 人形町 / 1丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 29 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"1丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "833bd1934fbf9b6aec6195ad",
+      "area_label": "日本橋 / 人形町 / 1丁目",
+      "scope_note": "日本橋 / 人形町 / 1丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 29 column プラマーク",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"1丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "833bd1934fbf9b6aec6195ad",
+      "area_label": "日本橋 / 人形町 / 1丁目",
+      "scope_note": "日本橋 / 人形町 / 1丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 29 column 資源",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"1丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6d47050014338716e5bc4df6",
+      "area_label": "日本橋 / 人形町 / 2丁目1～14番",
+      "scope_note": "日本橋 / 人形町 / 2丁目1～14番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "locator": "CSV record 30 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"2丁目1～14番\",\"月曜日・火曜日・水曜日\\n金曜日・土曜日\",\"月曜日\",\"木曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6d47050014338716e5bc4df6",
+      "area_label": "日本橋 / 人形町 / 2丁目1～14番",
+      "scope_note": "日本橋 / 人形町 / 2丁目1～14番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 30 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"2丁目1～14番\",\"月曜日・火曜日・水曜日\\n金曜日・土曜日\",\"月曜日\",\"木曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6d47050014338716e5bc4df6",
+      "area_label": "日本橋 / 人形町 / 2丁目1～14番",
+      "scope_note": "日本橋 / 人形町 / 2丁目1～14番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 30 column プラマーク",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"2丁目1～14番\",\"月曜日・火曜日・水曜日\\n金曜日・土曜日\",\"月曜日\",\"木曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "6d47050014338716e5bc4df6",
+      "area_label": "日本橋 / 人形町 / 2丁目1～14番",
+      "scope_note": "日本橋 / 人形町 / 2丁目1～14番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 30 column 資源",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"2丁目1～14番\",\"月曜日・火曜日・水曜日\\n金曜日・土曜日\",\"月曜日\",\"木曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f5e19fce50d2b3cdb5cbe00f",
+      "area_label": "日本橋 / 人形町 / 2丁目15～37番",
+      "scope_note": "日本橋 / 人形町 / 2丁目15～37番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 31 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"2丁目15～37番\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f5e19fce50d2b3cdb5cbe00f",
+      "area_label": "日本橋 / 人形町 / 2丁目15～37番",
+      "scope_note": "日本橋 / 人形町 / 2丁目15～37番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 31 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"2丁目15～37番\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f5e19fce50d2b3cdb5cbe00f",
+      "area_label": "日本橋 / 人形町 / 2丁目15～37番",
+      "scope_note": "日本橋 / 人形町 / 2丁目15～37番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 31 column プラマーク",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"2丁目15～37番\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f5e19fce50d2b3cdb5cbe00f",
+      "area_label": "日本橋 / 人形町 / 2丁目15～37番",
+      "scope_note": "日本橋 / 人形町 / 2丁目15～37番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 31 column 資源",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"2丁目15～37番\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e48b36cdc21cd7e3cc13cfbe",
+      "area_label": "日本橋 / 人形町 / 3丁目",
+      "scope_note": "日本橋 / 人形町 / 3丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 32 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"3丁目\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e48b36cdc21cd7e3cc13cfbe",
+      "area_label": "日本橋 / 人形町 / 3丁目",
+      "scope_note": "日本橋 / 人形町 / 3丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 32 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"3丁目\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e48b36cdc21cd7e3cc13cfbe",
+      "area_label": "日本橋 / 人形町 / 3丁目",
+      "scope_note": "日本橋 / 人形町 / 3丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 32 column プラマーク",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"3丁目\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e48b36cdc21cd7e3cc13cfbe",
+      "area_label": "日本橋 / 人形町 / 3丁目",
+      "scope_note": "日本橋 / 人形町 / 3丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 32 column 資源",
+      "original_text": "[\"日本橋\",\"に\",\"人形町\",\"3丁目\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e82d007219347513c4c4a949",
+      "area_label": "日本橋 / 馬喰町 / 全域",
+      "scope_note": "日本橋 / 馬喰町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 33 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"は\",\"馬喰町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e82d007219347513c4c4a949",
+      "area_label": "日本橋 / 馬喰町 / 全域",
+      "scope_note": "日本橋 / 馬喰町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 33 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"は\",\"馬喰町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e82d007219347513c4c4a949",
+      "area_label": "日本橋 / 馬喰町 / 全域",
+      "scope_note": "日本橋 / 馬喰町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 33 column プラマーク",
+      "original_text": "[\"日本橋\",\"は\",\"馬喰町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e82d007219347513c4c4a949",
+      "area_label": "日本橋 / 馬喰町 / 全域",
+      "scope_note": "日本橋 / 馬喰町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 33 column 資源",
+      "original_text": "[\"日本橋\",\"は\",\"馬喰町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "80c5ae654dae6f5f1c980ce4",
+      "area_label": "日本橋 / 箱崎町 / 全域",
+      "scope_note": "日本橋 / 箱崎町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 34 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"は\",\"箱崎町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "80c5ae654dae6f5f1c980ce4",
+      "area_label": "日本橋 / 箱崎町 / 全域",
+      "scope_note": "日本橋 / 箱崎町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 34 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"は\",\"箱崎町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "80c5ae654dae6f5f1c980ce4",
+      "area_label": "日本橋 / 箱崎町 / 全域",
+      "scope_note": "日本橋 / 箱崎町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 34 column プラマーク",
+      "original_text": "[\"日本橋\",\"は\",\"箱崎町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "80c5ae654dae6f5f1c980ce4",
+      "area_label": "日本橋 / 箱崎町 / 全域",
+      "scope_note": "日本橋 / 箱崎町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 34 column 資源",
+      "original_text": "[\"日本橋\",\"は\",\"箱崎町\",\"全域\",\"水曜日・土曜日\",\"木曜日\",\"火曜日\",\"月曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "bb0f64633f7e334659ddba5c",
+      "area_label": "日本橋 / 浜町 / 1丁目",
+      "scope_note": "日本橋 / 浜町 / 1丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 35 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"1丁目\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "bb0f64633f7e334659ddba5c",
+      "area_label": "日本橋 / 浜町 / 1丁目",
+      "scope_note": "日本橋 / 浜町 / 1丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 35 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"1丁目\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "bb0f64633f7e334659ddba5c",
+      "area_label": "日本橋 / 浜町 / 1丁目",
+      "scope_note": "日本橋 / 浜町 / 1丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 35 column プラマーク",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"1丁目\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "bb0f64633f7e334659ddba5c",
+      "area_label": "日本橋 / 浜町 / 1丁目",
+      "scope_note": "日本橋 / 浜町 / 1丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 35 column 資源",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"1丁目\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0d05d707b14f9df7eb24f9fe",
+      "area_label": "日本橋 / 浜町 / 2丁目",
+      "scope_note": "日本橋 / 浜町 / 2丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 36 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"2丁目\",\"火曜日・金曜日\",\"土曜日\",\"木曜日\",\"水曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0d05d707b14f9df7eb24f9fe",
+      "area_label": "日本橋 / 浜町 / 2丁目",
+      "scope_note": "日本橋 / 浜町 / 2丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 36 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"2丁目\",\"火曜日・金曜日\",\"土曜日\",\"木曜日\",\"水曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0d05d707b14f9df7eb24f9fe",
+      "area_label": "日本橋 / 浜町 / 2丁目",
+      "scope_note": "日本橋 / 浜町 / 2丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 36 column プラマーク",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"2丁目\",\"火曜日・金曜日\",\"土曜日\",\"木曜日\",\"水曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0d05d707b14f9df7eb24f9fe",
+      "area_label": "日本橋 / 浜町 / 2丁目",
+      "scope_note": "日本橋 / 浜町 / 2丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 36 column 資源",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"2丁目\",\"火曜日・金曜日\",\"土曜日\",\"木曜日\",\"水曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "2dd46e05b8b881b7a6492dbe",
+      "area_label": "日本橋 / 浜町 / 3丁目",
+      "scope_note": "日本橋 / 浜町 / 3丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 37 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"3丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "2dd46e05b8b881b7a6492dbe",
+      "area_label": "日本橋 / 浜町 / 3丁目",
+      "scope_note": "日本橋 / 浜町 / 3丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 37 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"3丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "2dd46e05b8b881b7a6492dbe",
+      "area_label": "日本橋 / 浜町 / 3丁目",
+      "scope_note": "日本橋 / 浜町 / 3丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 37 column プラマーク",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"3丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "2dd46e05b8b881b7a6492dbe",
+      "area_label": "日本橋 / 浜町 / 3丁目",
+      "scope_note": "日本橋 / 浜町 / 3丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 37 column 資源",
+      "original_text": "[\"日本橋\",\"は\",\"浜町\",\"3丁目\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a44e161401881acbbdb631a7",
+      "area_label": "日本橋 / 東日本橋 / 全域",
+      "scope_note": "日本橋 / 東日本橋 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 38 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ひ\",\"東日本橋\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a44e161401881acbbdb631a7",
+      "area_label": "日本橋 / 東日本橋 / 全域",
+      "scope_note": "日本橋 / 東日本橋 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 38 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ひ\",\"東日本橋\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a44e161401881acbbdb631a7",
+      "area_label": "日本橋 / 東日本橋 / 全域",
+      "scope_note": "日本橋 / 東日本橋 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 38 column プラマーク",
+      "original_text": "[\"日本橋\",\"ひ\",\"東日本橋\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "a44e161401881acbbdb631a7",
+      "area_label": "日本橋 / 東日本橋 / 全域",
+      "scope_note": "日本橋 / 東日本橋 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 38 column 資源",
+      "original_text": "[\"日本橋\",\"ひ\",\"東日本橋\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "926607fcbe348e4cd915956c",
+      "area_label": "日本橋 / 久松町 / 全域",
+      "scope_note": "日本橋 / 久松町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 39 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ひ\",\"久松町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "926607fcbe348e4cd915956c",
+      "area_label": "日本橋 / 久松町 / 全域",
+      "scope_note": "日本橋 / 久松町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 39 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ひ\",\"久松町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "926607fcbe348e4cd915956c",
+      "area_label": "日本橋 / 久松町 / 全域",
+      "scope_note": "日本橋 / 久松町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 39 column プラマーク",
+      "original_text": "[\"日本橋\",\"ひ\",\"久松町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "926607fcbe348e4cd915956c",
+      "area_label": "日本橋 / 久松町 / 全域",
+      "scope_note": "日本橋 / 久松町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 39 column 資源",
+      "original_text": "[\"日本橋\",\"ひ\",\"久松町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "552f50d238b1da50e56e0ddd",
+      "area_label": "日本橋 / 堀留町 / 全域",
+      "scope_note": "日本橋 / 堀留町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 40 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"堀留町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "552f50d238b1da50e56e0ddd",
+      "area_label": "日本橋 / 堀留町 / 全域",
+      "scope_note": "日本橋 / 堀留町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 40 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"堀留町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "552f50d238b1da50e56e0ddd",
+      "area_label": "日本橋 / 堀留町 / 全域",
+      "scope_note": "日本橋 / 堀留町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 40 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"堀留町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "552f50d238b1da50e56e0ddd",
+      "area_label": "日本橋 / 堀留町 / 全域",
+      "scope_note": "日本橋 / 堀留町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 40 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"堀留町\",\"全域\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f16b624674d9bc7bb6475ae5",
+      "area_label": "日本橋 / 本石町 / 全域",
+      "scope_note": "日本橋 / 本石町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 41 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本石町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f16b624674d9bc7bb6475ae5",
+      "area_label": "日本橋 / 本石町 / 全域",
+      "scope_note": "日本橋 / 本石町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 41 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本石町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f16b624674d9bc7bb6475ae5",
+      "area_label": "日本橋 / 本石町 / 全域",
+      "scope_note": "日本橋 / 本石町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 41 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"本石町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "f16b624674d9bc7bb6475ae5",
+      "area_label": "日本橋 / 本石町 / 全域",
+      "scope_note": "日本橋 / 本石町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 41 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"本石町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9671f67573a2ed8384056c90",
+      "area_label": "日本橋 / 本町 / 1丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 1丁目1～5番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 42 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9671f67573a2ed8384056c90",
+      "area_label": "日本橋 / 本町 / 1丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 1丁目1～5番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 42 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9671f67573a2ed8384056c90",
+      "area_label": "日本橋 / 本町 / 1丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 1丁目1～5番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 42 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "9671f67573a2ed8384056c90",
+      "area_label": "日本橋 / 本町 / 1丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 1丁目1～5番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 42 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0a2ef0aaa0142ad4bbfe47f5",
+      "area_label": "日本橋 / 本町 / 1丁目6～9番",
+      "scope_note": "日本橋 / 本町 / 1丁目6～9番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 43 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目6～9番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0a2ef0aaa0142ad4bbfe47f5",
+      "area_label": "日本橋 / 本町 / 1丁目6～9番",
+      "scope_note": "日本橋 / 本町 / 1丁目6～9番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 43 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目6～9番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0a2ef0aaa0142ad4bbfe47f5",
+      "area_label": "日本橋 / 本町 / 1丁目6～9番",
+      "scope_note": "日本橋 / 本町 / 1丁目6～9番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 43 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目6～9番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "0a2ef0aaa0142ad4bbfe47f5",
+      "area_label": "日本橋 / 本町 / 1丁目6～9番",
+      "scope_note": "日本橋 / 本町 / 1丁目6～9番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 43 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目6～9番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4a65d891b33d2f653e52280c",
+      "area_label": "日本橋 / 本町 / 1丁目10番",
+      "scope_note": "日本橋 / 本町 / 1丁目10番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 44 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目10番\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4a65d891b33d2f653e52280c",
+      "area_label": "日本橋 / 本町 / 1丁目10番",
+      "scope_note": "日本橋 / 本町 / 1丁目10番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 44 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目10番\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4a65d891b33d2f653e52280c",
+      "area_label": "日本橋 / 本町 / 1丁目10番",
+      "scope_note": "日本橋 / 本町 / 1丁目10番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 44 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目10番\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "4a65d891b33d2f653e52280c",
+      "area_label": "日本橋 / 本町 / 1丁目10番",
+      "scope_note": "日本橋 / 本町 / 1丁目10番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 44 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"1丁目10番\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7c49b24bd87f9bdb8186dc6d",
+      "area_label": "日本橋 / 本町 / 2丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 2丁目1～5番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 45 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"2丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7c49b24bd87f9bdb8186dc6d",
+      "area_label": "日本橋 / 本町 / 2丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 2丁目1～5番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 45 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"2丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7c49b24bd87f9bdb8186dc6d",
+      "area_label": "日本橋 / 本町 / 2丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 2丁目1～5番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 45 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"2丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "7c49b24bd87f9bdb8186dc6d",
+      "area_label": "日本橋 / 本町 / 2丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 2丁目1～5番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 45 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"2丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c37d48d3541de874e9786052",
+      "area_label": "日本橋 / 本町 / 2丁目6～8番",
+      "scope_note": "日本橋 / 本町 / 2丁目6～8番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 46 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"2丁目6～8番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c37d48d3541de874e9786052",
+      "area_label": "日本橋 / 本町 / 2丁目6～8番",
+      "scope_note": "日本橋 / 本町 / 2丁目6～8番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 46 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"2丁目6～8番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c37d48d3541de874e9786052",
+      "area_label": "日本橋 / 本町 / 2丁目6～8番",
+      "scope_note": "日本橋 / 本町 / 2丁目6～8番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 46 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"2丁目6～8番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "c37d48d3541de874e9786052",
+      "area_label": "日本橋 / 本町 / 2丁目6～8番",
+      "scope_note": "日本橋 / 本町 / 2丁目6～8番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 46 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"2丁目6～8番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e11773d20e6c16a7680708e3",
+      "area_label": "日本橋 / 本町 / 3丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 3丁目1～5番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 47 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"3丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e11773d20e6c16a7680708e3",
+      "area_label": "日本橋 / 本町 / 3丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 3丁目1～5番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 47 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"3丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e11773d20e6c16a7680708e3",
+      "area_label": "日本橋 / 本町 / 3丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 3丁目1～5番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 47 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"3丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e11773d20e6c16a7680708e3",
+      "area_label": "日本橋 / 本町 / 3丁目1～5番",
+      "scope_note": "日本橋 / 本町 / 3丁目1～5番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 47 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"3丁目1～5番\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "adc6209e46593d8d8a92efae",
+      "area_label": "日本橋 / 本町 / 3丁目6～11番",
+      "scope_note": "日本橋 / 本町 / 3丁目6～11番",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 48 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"3丁目6～11番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "adc6209e46593d8d8a92efae",
+      "area_label": "日本橋 / 本町 / 3丁目6～11番",
+      "scope_note": "日本橋 / 本町 / 3丁目6～11番",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 48 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"3丁目6～11番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "adc6209e46593d8d8a92efae",
+      "area_label": "日本橋 / 本町 / 3丁目6～11番",
+      "scope_note": "日本橋 / 本町 / 3丁目6～11番",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 48 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"3丁目6～11番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "adc6209e46593d8d8a92efae",
+      "area_label": "日本橋 / 本町 / 3丁目6～11番",
+      "scope_note": "日本橋 / 本町 / 3丁目6～11番",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 48 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"3丁目6～11番\",\"月曜日・木曜日\",\"金曜日\",\"水曜日\",\"火曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e74e540455e9d3d39de96eb8",
+      "area_label": "日本橋 / 本町 / 4丁目",
+      "scope_note": "日本橋 / 本町 / 4丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 49 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"4丁目\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e74e540455e9d3d39de96eb8",
+      "area_label": "日本橋 / 本町 / 4丁目",
+      "scope_note": "日本橋 / 本町 / 4丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 49 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"4丁目\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e74e540455e9d3d39de96eb8",
+      "area_label": "日本橋 / 本町 / 4丁目",
+      "scope_note": "日本橋 / 本町 / 4丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 49 column プラマーク",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"4丁目\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e74e540455e9d3d39de96eb8",
+      "area_label": "日本橋 / 本町 / 4丁目",
+      "scope_note": "日本橋 / 本町 / 4丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 49 column 資源",
+      "original_text": "[\"日本橋\",\"ほ\",\"本町\",\"4丁目\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "bc9d4796541400177ef55d05",
+      "area_label": "日本橋 / 室町 / 全域",
+      "scope_note": "日本橋 / 室町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 50 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"む\",\"室町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "bc9d4796541400177ef55d05",
+      "area_label": "日本橋 / 室町 / 全域",
+      "scope_note": "日本橋 / 室町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 50 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"む\",\"室町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "bc9d4796541400177ef55d05",
+      "area_label": "日本橋 / 室町 / 全域",
+      "scope_note": "日本橋 / 室町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 50 column プラマーク",
+      "original_text": "[\"日本橋\",\"む\",\"室町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "bc9d4796541400177ef55d05",
+      "area_label": "日本橋 / 室町 / 全域",
+      "scope_note": "日本橋 / 室町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 50 column 資源",
+      "original_text": "[\"日本橋\",\"む\",\"室町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e47a52e7f286ebd56a4aa897",
+      "area_label": "日本橋 / 八重洲 / 1丁目",
+      "scope_note": "日本橋 / 八重洲 / 1丁目",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "locator": "CSV record 51 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"や\",\"八重洲\",\"1丁目\",\"月曜日～土曜日\",\"火曜日\",\"金曜日\",\"金曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e47a52e7f286ebd56a4aa897",
+      "area_label": "日本橋 / 八重洲 / 1丁目",
+      "scope_note": "日本橋 / 八重洲 / 1丁目",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 51 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"や\",\"八重洲\",\"1丁目\",\"月曜日～土曜日\",\"火曜日\",\"金曜日\",\"金曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e47a52e7f286ebd56a4aa897",
+      "area_label": "日本橋 / 八重洲 / 1丁目",
+      "scope_note": "日本橋 / 八重洲 / 1丁目",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 51 column プラマーク",
+      "original_text": "[\"日本橋\",\"や\",\"八重洲\",\"1丁目\",\"月曜日～土曜日\",\"火曜日\",\"金曜日\",\"金曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "e47a52e7f286ebd56a4aa897",
+      "area_label": "日本橋 / 八重洲 / 1丁目",
+      "scope_note": "日本橋 / 八重洲 / 1丁目",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 51 column 資源",
+      "original_text": "[\"日本橋\",\"や\",\"八重洲\",\"1丁目\",\"月曜日～土曜日\",\"火曜日\",\"金曜日\",\"金曜日\",\"火曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "715c042e486d3d94f2bc66a3",
+      "area_label": "日本橋 / 横山町 / 全域",
+      "scope_note": "日本橋 / 横山町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 52 column 燃やすごみ",
+      "original_text": "[\"日本橋\",\"よ\",\"横山町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "715c042e486d3d94f2bc66a3",
+      "area_label": "日本橋 / 横山町 / 全域",
+      "scope_note": "日本橋 / 横山町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 52 column 燃やさないごみ",
+      "original_text": "[\"日本橋\",\"よ\",\"横山町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "715c042e486d3d94f2bc66a3",
+      "area_label": "日本橋 / 横山町 / 全域",
+      "scope_note": "日本橋 / 横山町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 52 column プラマーク",
+      "original_text": "[\"日本橋\",\"よ\",\"横山町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "715c042e486d3d94f2bc66a3",
+      "area_label": "日本橋 / 横山町 / 全域",
+      "scope_note": "日本橋 / 横山町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 52 column 資源",
+      "original_text": "[\"日本橋\",\"よ\",\"横山町\",\"全域\",\"火曜日・金曜日\",\"水曜日\",\"月曜日\",\"土曜日\",\"金曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "835123d030d1fa4bc5bfa161",
+      "area_label": "月島 / 勝どき / 全域",
+      "scope_note": "月島 / 勝どき / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 53 column 燃やすごみ",
+      "original_text": "[\"月島\",\"か\",\"勝どき\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "835123d030d1fa4bc5bfa161",
+      "area_label": "月島 / 勝どき / 全域",
+      "scope_note": "月島 / 勝どき / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 53 column 燃やさないごみ",
+      "original_text": "[\"月島\",\"か\",\"勝どき\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "835123d030d1fa4bc5bfa161",
+      "area_label": "月島 / 勝どき / 全域",
+      "scope_note": "月島 / 勝どき / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 53 column プラマーク",
+      "original_text": "[\"月島\",\"か\",\"勝どき\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "835123d030d1fa4bc5bfa161",
+      "area_label": "月島 / 勝どき / 全域",
+      "scope_note": "月島 / 勝どき / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 53 column 資源",
+      "original_text": "[\"月島\",\"か\",\"勝どき\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "223f7da61707bf938fee5417",
+      "area_label": "月島 / 月島 / 全域",
+      "scope_note": "月島 / 月島 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "locator": "CSV record 54 column 燃やすごみ",
+      "original_text": "[\"月島\",\"つ\",\"月島\",\"全域\",\"火曜日・金曜日\",\"土曜日\",\"木曜日\",\"水曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "223f7da61707bf938fee5417",
+      "area_label": "月島 / 月島 / 全域",
+      "scope_note": "月島 / 月島 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 54 column 燃やさないごみ",
+      "original_text": "[\"月島\",\"つ\",\"月島\",\"全域\",\"火曜日・金曜日\",\"土曜日\",\"木曜日\",\"水曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "223f7da61707bf938fee5417",
+      "area_label": "月島 / 月島 / 全域",
+      "scope_note": "月島 / 月島 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 54 column プラマーク",
+      "original_text": "[\"月島\",\"つ\",\"月島\",\"全域\",\"火曜日・金曜日\",\"土曜日\",\"木曜日\",\"水曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "223f7da61707bf938fee5417",
+      "area_label": "月島 / 月島 / 全域",
+      "scope_note": "月島 / 月島 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3
+        ]
+      },
+      "locator": "CSV record 54 column 資源",
+      "original_text": "[\"月島\",\"つ\",\"月島\",\"全域\",\"火曜日・金曜日\",\"土曜日\",\"木曜日\",\"水曜日\",\"土曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "62ec7d7f01c75f9390c7658e",
+      "area_label": "月島 / 佃 / 全域",
+      "scope_note": "月島 / 佃 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 55 column 燃やすごみ",
+      "original_text": "[\"月島\",\"つ\",\"佃\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "62ec7d7f01c75f9390c7658e",
+      "area_label": "月島 / 佃 / 全域",
+      "scope_note": "月島 / 佃 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 55 column 燃やさないごみ",
+      "original_text": "[\"月島\",\"つ\",\"佃\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "62ec7d7f01c75f9390c7658e",
+      "area_label": "月島 / 佃 / 全域",
+      "scope_note": "月島 / 佃 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 55 column プラマーク",
+      "original_text": "[\"月島\",\"つ\",\"佃\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "62ec7d7f01c75f9390c7658e",
+      "area_label": "月島 / 佃 / 全域",
+      "scope_note": "月島 / 佃 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 55 column 資源",
+      "original_text": "[\"月島\",\"つ\",\"佃\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"月曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "027e046eda9485958196b57b",
+      "area_label": "月島 / 豊海町 / 全域",
+      "scope_note": "月島 / 豊海町 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "locator": "CSV record 56 column 燃やすごみ",
+      "original_text": "[\"月島\",\"と\",\"豊海町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "027e046eda9485958196b57b",
+      "area_label": "月島 / 豊海町 / 全域",
+      "scope_note": "月島 / 豊海町 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          2
+        ]
+      },
+      "locator": "CSV record 56 column 燃やさないごみ",
+      "original_text": "[\"月島\",\"と\",\"豊海町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "027e046eda9485958196b57b",
+      "area_label": "月島 / 豊海町 / 全域",
+      "scope_note": "月島 / 豊海町 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          6
+        ]
+      },
+      "locator": "CSV record 56 column プラマーク",
+      "original_text": "[\"月島\",\"と\",\"豊海町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "027e046eda9485958196b57b",
+      "area_label": "月島 / 豊海町 / 全域",
+      "scope_note": "月島 / 豊海町 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 56 column 資源",
+      "original_text": "[\"月島\",\"と\",\"豊海町\",\"全域\",\"月曜日・木曜日\",\"火曜日\",\"土曜日\",\"金曜日\",\"木曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "21d6ed26c0b25c862f071ec0",
+      "area_label": "月島 / 晴海 / 全域",
+      "scope_note": "月島 / 晴海 / 全域",
+      "category_id": "burnable",
+      "category_label": "燃やすごみ",
+      "family": "burnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "locator": "CSV record 57 column 燃やすごみ",
+      "original_text": "[\"月島\",\"は\",\"晴海\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "21d6ed26c0b25c862f071ec0",
+      "area_label": "月島 / 晴海 / 全域",
+      "scope_note": "月島 / 晴海 / 全域",
+      "category_id": "nonburnable",
+      "category_label": "燃やさないごみ",
+      "family": "nonburnable",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          1
+        ]
+      },
+      "locator": "CSV record 57 column 燃やさないごみ",
+      "original_text": "[\"月島\",\"は\",\"晴海\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "21d6ed26c0b25c862f071ec0",
+      "area_label": "月島 / 晴海 / 全域",
+      "scope_note": "月島 / 晴海 / 全域",
+      "category_id": "plastic",
+      "category_label": "プラマーク",
+      "family": "plastic",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          5
+        ]
+      },
+      "locator": "CSV record 57 column プラマーク",
+      "original_text": "[\"月島\",\"は\",\"晴海\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    },
+    {
+      "area_key": "21d6ed26c0b25c862f071ec0",
+      "area_label": "月島 / 晴海 / 全域",
+      "scope_note": "月島 / 晴海 / 全域",
+      "category_id": "resources",
+      "category_label": "資源",
+      "family": "resources",
+      "schedule": {
+        "kind": "weekly",
+        "weekdays": [
+          4
+        ]
+      },
+      "locator": "CSV record 57 column 資源",
+      "original_text": "[\"月島\",\"は\",\"晴海\",\"全域\",\"水曜日・土曜日\",\"月曜日\",\"金曜日\",\"木曜日\",\"水曜日\"]",
+      "requires_confirmation": true
+    }
+  ]
+}

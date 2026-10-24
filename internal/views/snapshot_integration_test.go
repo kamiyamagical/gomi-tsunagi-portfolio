@@ -73,7 +73,7 @@ func TestMySQLVisitSnapshot(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for _, table := range []string{"idempotency_records", "notice_records", "suspensions", "followup_cases", "visit_reports", "sessions", "job_runs", "visits", "household_access_grants", "support_plans", "households", "accounts", "import_runs", "collection_rules", "calendar_datasets"} {
+	for _, table := range []string{"plan_revisions", "account_municipalities", "idempotency_records", "notice_records", "suspensions", "followup_case_events", "followup_cases", "visit_reports", "sessions", "job_runs", "visits", "household_access_grants", "support_plans", "households", "accounts", "import_runs", "collection_rules", "calendar_datasets"} {
 		exec("DELETE FROM " + table)
 	}
 	raw, err := os.ReadFile("../../data/reference/chuo_gomitoshigen_20261011.csv")
@@ -99,6 +99,7 @@ func TestMySQLVisitSnapshot(t *testing.T) {
 	for _, role := range []string{"desk", "field"} {
 		for _, change := range []string{"pause", "report"} {
 			t.Run(role+"/"+change, func(t *testing.T) {
+				exec("DELETE FROM followup_case_events")
 				exec("DELETE FROM followup_cases")
 				exec("DELETE FROM visit_reports")
 				exec("DELETE FROM suspensions")

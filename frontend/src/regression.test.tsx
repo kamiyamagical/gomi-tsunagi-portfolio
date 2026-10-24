@@ -195,15 +195,20 @@ describe('visit labels distinguish future plans from missing reports', () => {
       ))));
       render(<App/>);
       await screen.findByText('実施予定');
-      const cards = [...document.querySelectorAll('article')];
-      const card = (date: string) => cards.find(c => c.textContent?.includes(date))!.textContent!;
-      expect(card('2026-10-20')).toContain('実施予定');
-      expect(card('2026-10-20')).not.toContain('報告待ち');
-      expect(card('2026-10-19')).toContain('報告待ち');
-      expect(card('2026-10-18')).toContain('報告待ち');
-      expect(card('2026-10-16')).toContain('収集済み');
-      expect(card('2026-10-21')).toContain('実績なし');
-      expect(card('2026-10-21')).not.toContain('実施予定');
+      const next = screen.getByRole('region', { name: '次回の収集' });
+      expect(next.textContent).toContain('実施予定');
+      expect(next.textContent).not.toContain('報告待ち');
+      const rows = [...document.querySelectorAll('.portal-history li')];
+      const row = (date: string) => rows.find(c => c.textContent?.includes(date))!.textContent!;
+      expect(row('2026年10月19日')).toContain('報告待ち');
+      expect(row('2026年10月18日')).toContain('報告待ち');
+      expect(row('2026年10月16日')).toContain('収集済み');
+      const suspension = screen.getByText(/2026年10月21日/).closest('article')!;
+      expect(suspension.textContent).toContain('お休み確定');
+      expect(suspension.textContent).not.toContain('実施予定');
+      expect(screen.getByRole('region', { name: '直近の収集報告' }).textContent).toContain('2026年10月16日');
+      expect(screen.getAllByText('収集結果はまだ登録されていません。未訪問や収集済みを示すものではありません。')).toHaveLength(2);
+
     } finally { vi.useRealTimers(); }
   });
 });

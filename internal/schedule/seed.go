@@ -7,6 +7,8 @@ import (
 	"time"
 )
 
+var InitialHouseholdNames = []string{"石井 和子", "遠藤 正雄", "青木 幸子", "坂本 清", "藤井 節子", "西村 弘", "福田 久美子", "太田 昭夫", "三浦 美智子", "岡本 修一"}
+
 // Seed adds demo rows once. Reruns never reset agreed plans or existing work.
 // Accounts are disabled until credentials are configured in stage 3.
 func (s Store) Seed(ctx context.Context, now time.Time) error {
@@ -25,9 +27,12 @@ func (s Store) Seed(ctx context.Context, now time.Time) error {
 		return err
 	}
 	for i, role := range []string{"desk", "desk", "field", "field", "supporter", "supporter"} {
-		if _, err = tx.ExecContext(ctx, `INSERT INTO accounts (id,login_name,display_name,role) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE id=id`, i+1, fmt.Sprintf("%s%d", role, i%2+1), fmt.Sprintf("架空%s%d", role, i%2+1), role); err != nil {
+		if _, err = tx.ExecContext(ctx, `INSERT INTO accounts (id,login_name,display_name,role) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE id=id`, i+1, fmt.Sprintf("%s%d", role, i%2+1), []string{"窓口担当 田村", "窓口担当 岡田", "収集担当 石川", "収集担当 藤田", "関係者 佐藤", "関係者 鈴木"}[i], role); err != nil {
 			return err
 		}
+	}
+	if _, err = tx.ExecContext(ctx, `INSERT IGNORE INTO account_municipalities(account_id,municipality_code) SELECT id,'13102' FROM accounts WHERE id IN (1,2,3,4)`); err != nil {
+		return err
 	}
 	for i := 1; i <= 10; i++ {
 		district := []string{"勝どき", "月島", "佃"}[(i-1)%3]
@@ -37,7 +42,7 @@ func (s Store) Seed(ctx context.Context, now time.Time) error {
 		}
 		if _, err = tx.ExecContext(ctx, `INSERT INTO households
  (id,label,district,building_address,room,collection_point,work_notes,contact_method,private_contact,no_waste_action)
- VALUES (?,?,?,'架空住所（地図利用不可）','架空101号室','合意済みの玄関前','架空データ・実訪問禁止','phone','架空連絡先・発信不可',?) ON DUPLICATE KEY UPDATE id=id`, i, fmt.Sprintf("架空世帯%02d", i), district, action); err != nil {
+ VALUES (?,?,?,?, '101号室','合意済みの玄関前','室内には入らず、玄関外に準備された袋を回収する。','phone','本人へ電話。連絡先は窓口の連絡先台帳を参照。',?) ON DUPLICATE KEY UPDATE id=id`, i, InitialHouseholdNames[i-1], district, fmt.Sprintf("東京都中央区%s・さくら住宅%d号棟", district, i), action); err != nil {
 			return err
 		}
 		// Keep the agreed fixture independent of future public changes.
@@ -61,10 +66,15 @@ func (s Store) Seed(ctx context.Context, now time.Time) error {
  VALUES (?,?,'burnable',?,?,?,?,?) ON DUPLICATE KEY UPDATE id=id`, i, i, days, from, until, assignee, dataset); err != nil {
 			return err
 		}
-		if _, err = tx.ExecContext(ctx, `INSERT INTO household_access_grants (account_id,household_id,active,approved_at)
+		if i <= 2 {
+			if _, err = tx.ExecContext(ctx, `INSERT INTO household_access_grants (account_id,household_id,active,approved_at)
  VALUES (?,?,TRUE,?) ON DUPLICATE KEY UPDATE account_id=account_id`, 5+i%2, i, now.UTC()); err != nil {
-			return err
+				return err
+			}
 		}
+	}
+	if _, err = restrictDemoFamilyAccess(ctx, tx, now); err != nil {
+		return err
 	}
 	return tx.Commit()
 }
