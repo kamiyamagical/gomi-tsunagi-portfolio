@@ -6,7 +6,7 @@ import {
   type Receipt,
 } from './api';
 import { useData } from './management-data';
-import { useMutation } from './management-mutation';
+import { useMutation } from './mutation';
 import { Municipality } from './management-types';
 export const emptyHousehold = {
   municipality_code: '',
@@ -30,7 +30,7 @@ export function HouseholdEditor({ id }: { id?: string }) {
     id ? `/households/${encodeURIComponent(id)}` : '/session',
   );
   const [form, setForm] = useState(emptyHousehold);
-  const mutation = useMutation();
+  const mutation = useMutation(true, '保存できませんでした');
   useEffect(() => {
     if (id && existing.data) {
       const h = existing.data.data;
@@ -68,7 +68,7 @@ export function HouseholdEditor({ id }: { id?: string }) {
       id ? 'PATCH' : 'POST',
       form,
     );
-    if (saved) location.href = `/desk?household=${saved.data.id}`;
+    if (saved) location.href = `/desk?household=${saved.id}`;
   }
   return (
     <>

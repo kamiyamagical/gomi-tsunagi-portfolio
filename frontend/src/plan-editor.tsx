@@ -13,7 +13,7 @@ import {
   recurrenceLabel,
   tomorrow,
 } from './management-display';
-import { useMutation } from './management-mutation';
+import { useMutation } from './mutation';
 import { Preview, Recurrence, Source } from './management-types';
 export function PlanEditor({
   householdId,
@@ -80,7 +80,7 @@ export function PlanForm({
   });
   const [preview, setPreview] = useState<Preview | null>(null);
   const [confirmed, setConfirmed] = useState(false);
-  const mutation = useMutation();
+  const mutation = useMutation(true, '保存できませんでした');
   function set(key: string, value: unknown) {
     setForm((f) => ({ ...f, [key]: value }));
     setPreview(null);
@@ -123,7 +123,7 @@ export function PlanForm({
       'POST',
       form,
     );
-    if (result) setPreview(result.data);
+    if (result) setPreview(result);
   }
   async function save() {
     if (!preview || !confirmed || mutation.busy) return;

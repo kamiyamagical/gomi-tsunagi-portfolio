@@ -6,4 +6,4 @@ export {
   SuspensionInfo,
 } from './suspension-forms';
 export { localNow, statusText } from './workflow-display';
-export { useMutation } from './workflow-mutation';
+export { useMutation } from './mutation';

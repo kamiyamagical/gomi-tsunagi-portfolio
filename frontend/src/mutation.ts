@@ -6,7 +6,10 @@ export const newKey = () =>
     b.toString(16).padStart(2, '0'),
   ).join('');
 
-export function useMutation() {
+export function useMutation(
+  defaultIdempotent = false,
+  fallbackError = '保存できませんでした。入力を保持しています。',
+) {
   const session = useSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -14,11 +17,11 @@ export function useMutation() {
   const [errorStatus, setErrorStatus] = useState<number | null>(null);
   const lock = useRef(false);
   const retry = useRef(new Map<string, string>());
-  async function send(
+  async function send<T = Receipt>(
     path: string,
     method: string,
     body: unknown,
-    idempotent = false,
+    idempotent = defaultIdempotent,
   ) {
     if (lock.current) return null;
     lock.current = true;
@@ -31,7 +34,7 @@ export function useMutation() {
       const identity = JSON.stringify([method, path, json]);
       if (idempotent && !retry.current.has(identity))
         retry.current.set(identity, newKey());
-      const result = await api<Detail<Receipt>>(path, {
+      const result = await api<Detail<T>>(path, {
         method,
         headers: {
           'Content-Type': 'application/json',
@@ -47,11 +50,7 @@ export function useMutation() {
       return result.data;
     } catch (e) {
       setErrorStatus(e instanceof APIError ? e.status : null);
-      setError(
-        e instanceof Error
-          ? e.message
-          : '保存できませんでした。入力を保持しています。',
-      );
+      setError(e instanceof Error ? e.message : fallbackError);
       return null;
     } finally {
       lock.current = false;

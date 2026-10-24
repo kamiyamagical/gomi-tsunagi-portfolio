@@ -9,7 +9,7 @@ import {
   statusText,
   today,
 } from './workflow-display';
-import { useMutation } from './workflow-mutation';
+import { useMutation } from './mutation';
 export function SuspendForm({
   household,
   visits,
