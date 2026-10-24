@@ -6,12 +6,12 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { App } from './main';
-import { useMutation } from './workflow';
-import { SessionContext } from './session';
-import { api, type Session } from './api';
 import type { ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { api, type Session } from './api';
+import { App } from './app';
+import { SessionContext } from './session';
+import { useMutation } from './workflow';
 
 const account = (id = 1): Session => ({
   account: { id, role: 'supporter', name: `利用者${id}` },

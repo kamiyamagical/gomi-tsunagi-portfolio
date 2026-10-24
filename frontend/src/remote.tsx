@@ -1,7 +1,6 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, APIError } from './api';
-const time = (v: string) =>
-  new Date(v).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
+import { format as time } from './date-time';
 export function useRemote<T extends { fetched_at: string }>(path: string) {
   const [state, setState] = useState<{
     path: string;

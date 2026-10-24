@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { App } from './main';
+import { App } from './app';
 
 const now = new Date().toISOString();
 const plan = (id: number, assigned: number | null, name: string | null) => ({

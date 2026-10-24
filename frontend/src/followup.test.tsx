@@ -1,8 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import type { Case, Session } from './api';
 import { CaseForm, localDeadline } from './followup';
 import { SessionContext } from './session';
-import type { Case, Session } from './api';
 const session: Session = {
   account: { id: 1, name: '窓口A', role: 'desk' },
   csrf_token: 'csrf',
@@ -40,16 +40,14 @@ const wrap = (value: Case, saved = vi.fn()) => (
 afterEach(() => vi.unstubAllGlobals());
 it('日本時間を端末タイムゾーンによらず表示・送信する', async () => {
   expect(localDeadline(c.due_at!)).toBe('2026-10-25T10:00');
-  const fetch = vi
-    .fn()
-    .mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          data: { id: 1, version: 3 },
-          fetched_at: '2026-10-24T01:00:00Z',
-        }),
-      ),
-    );
+  const fetch = vi.fn().mockResolvedValue(
+    new Response(
+      JSON.stringify({
+        data: { id: 1, version: 3 },
+        fetched_at: '2026-10-24T01:00:00Z',
+      }),
+    ),
+  );
   vi.stubGlobal('fetch', fetch);
   const saved = vi.fn();
   render(wrap(c, saved));

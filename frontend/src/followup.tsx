@@ -1,11 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import type { Case, Detail, List, CaseState } from './api';
-import { useRemote, RemoteStatus } from './remote';
+import type { Case, CaseState, Detail, List } from './api';
+import { format as fmt, localDeadline } from './date-time';
+import { resultNames } from './display';
+import { RemoteStatus, useRemote } from './remote';
 import { useMutation } from './workflow';
-const fmt = (s: string) =>
-  new Date(s).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-export const localDeadline = (s: string) =>
-  new Date(new Date(s).getTime() + 9 * 3600000).toISOString().slice(0, 16);
+import { reasonLabels as reasons } from './workflow-display';
+export { localDeadline } from './date-time';
 const queues: Record<string, string> = {
   all: '未解決すべて',
   unassigned: '未担当',
@@ -35,22 +35,7 @@ const events: Record<string, string> = {
   taken_over: '代理で引受',
   closed: '確認結果を記録して完了',
 };
-const results: Record<string, string> = {
-  collected: '収集済み',
-  no_waste: 'ごみなし',
-  unable_to_collect: '収集できず',
-  not_visited: '未訪問',
-};
-const reasons: Record<string, string> = {
-  not_present: '対象のごみがない',
-  sorting: '分別不備',
-  hazard: '危険物の疑い',
-  inaccessible: '接近不可',
-  other: 'その他',
-  weather: '天候',
-  route: '経路上の問題',
-  suspension: '確定した休止',
-};
+const results: Record<string, string> = resultNames;
 export function CaseQueues({ counts }: { counts?: Record<string, number> }) {
   return (
     <nav className="case-queues" aria-label="確認案件の絞込み">
