@@ -82,7 +82,23 @@ type Store struct{ DB *sql.DB }
 
 // Plans compares the confirmed public weekdays, not the individually agreed weekdays.
 func (s Store) Plans(ctx context.Context) ([]Plan, error) {
+	return s.plans(ctx, 0)
+}
+
+// HouseholdPlans keeps the same scope and comparison rules as the full list.
+func (s Store) HouseholdPlans(ctx context.Context, householdID int64) ([]Plan, error) {
+	if householdID <= 0 {
+		return []Plan{}, nil
+	}
+	return s.plans(ctx, householdID)
+}
+
+func (s Store) plans(ctx context.Context, householdID int64) ([]Plan, error) {
 	predicate, args := access.Scope(ctx, "h")
+	if householdID > 0 {
+		predicate += " AND p.household_id=?"
+		args = append(args, householdID)
+	}
 	rows, err := s.DB.QueryContext(ctx, `SELECT p.id,p.household_id,h.label,h.district,p.weekdays,
  DATE_FORMAT(p.valid_from,'%Y-%m-%d'),DATE_FORMAT(p.valid_until,'%Y-%m-%d'),p.assigned_to,a.display_name,
  h.municipality_code,p.waste_type,p.category_label,p.area_key,p.recurrence,p.municipal_dataset_id,p.version,p.agreement_note,p.confirmed_dataset_id
@@ -121,22 +137,50 @@ func (s Store) Plans(ctx context.Context) ([]Plan, error) {
 	if err != nil {
 		return nil, err
 	}
+	// These caches live only for this read, so a later request sees fresh source data.
+	type documentResult struct {
+		value municipal.Document
+		err   error
+	}
+	documents := map[int64]documentResult{}
+	document := func(id int64) (municipal.Document, error) {
+		if r, ok := documents[id]; ok {
+			return r.value, r.err
+		}
+		value, err := (municipal.Store{DB: s.DB}).Document(ctx, id)
+		documents[id] = documentResult{value, err}
+		return value, err
+	}
+	type sourceResult struct {
+		id     int64
+		review bool
+		err    error
+	}
+	sources := map[string]sourceResult{}
+	source := func(id string) sourceResult {
+		if r, ok := sources[id]; ok {
+			return r
+		}
+		var r sourceResult
+		r.err = s.DB.QueryRowContext(ctx, "SELECT active_dataset_id,review_required OR EXISTS(SELECT 1 FROM municipal_datasets d WHERE d.source_id=municipal_sources.id AND d.status='pending') FROM municipal_sources WHERE id=?", id).Scan(&r.id, &r.review)
+		sources[id] = r
+		return r
+	}
 	for i := range out {
 		p := &out[i]
 		if p.MunicipalDatasetID != nil {
-			old, e := (municipal.Store{DB: s.DB}).Document(ctx, *p.MunicipalDatasetID)
+			old, e := document(*p.MunicipalDatasetID)
 			if e != nil {
 				p.NeedsReview = true
 				continue
 			}
-			var currentID int64
-			var reviewRequired bool
-			e = s.DB.QueryRowContext(ctx, "SELECT active_dataset_id,review_required OR EXISTS(SELECT 1 FROM municipal_datasets d WHERE d.source_id=municipal_sources.id AND d.status='pending') FROM municipal_sources WHERE id=?", old.SourceID).Scan(&currentID, &reviewRequired)
+			currentSource := source(old.SourceID)
+			e = currentSource.err
 			if e != nil {
 				p.NeedsReview = true
 				continue
 			}
-			current, e := (municipal.Store{DB: s.DB}).Document(ctx, currentID)
+			current, e := document(currentSource.id)
 			if e != nil {
 				return nil, e
 			}
@@ -163,7 +207,7 @@ func (s Store) Plans(ctx context.Context) ([]Plan, error) {
 				p.PublicStatus = "out_of_period"
 				p.NeedsReview = true
 			}
-			if reviewRequired {
+			if currentSource.review {
 				p.NeedsReview = true
 				p.PublicStatus = "review_required"
 			}

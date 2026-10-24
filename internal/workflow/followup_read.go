@@ -71,9 +71,18 @@ func caseActions(c Case, actor int64) []string {
 	}
 	return out
 }
-func (s Store) readCases(ctx context.Context, tx *sql.Tx, now time.Time) ([]Case, error) {
+func (s Store) readCases(ctx context.Context, tx *sql.Tx, now time.Time, id int64) ([]Case, error) {
 	predicate, args := access.Scope(ctx, "h")
-	rows, e := tx.QueryContext(ctx, `SELECT c.id,c.visit_id,v.household_id,h.label,DATE_FORMAT(v.visit_date,'%Y-%m-%d'),c.requested,c.schedule_report_mismatch,c.version,r.result,r.reason,r.note,c.created_at,c.updated_at,h.municipality_code FROM followup_cases c JOIN visits v ON v.id=c.visit_id JOIN households h ON h.id=v.household_id JOIN visit_reports r ON r.visit_id=v.id WHERE `+predicate+` ORDER BY c.created_at,c.id`, args...)
+	if id > 0 {
+		predicate += " AND c.id=?"
+		args = append(args, id)
+	}
+	rows, e := tx.QueryContext(ctx, `SELECT c.id,c.visit_id,v.household_id,h.label,DATE_FORMAT(v.visit_date,'%Y-%m-%d'),c.requested,c.schedule_report_mismatch,c.version,r.result,r.reason,r.note,c.created_at,c.updated_at,h.municipality_code,
+ c.status,c.owner_id,COALESCE(o.display_name,''),c.owner_since,c.next_action,c.due_at,
+ c.handover_to,COALESCE(target.display_name,''),c.handover_requested_by,c.handover_requested_at,c.handover_reason,c.resolution,c.closed_at,c.closed_by,
+ EXISTS(SELECT 1 FROM account_municipalities am WHERE am.account_id=o.id AND am.municipality_code=h.municipality_code AND am.active=TRUE AND o.active=TRUE AND o.role='desk'),
+ EXISTS(SELECT 1 FROM account_municipalities am WHERE am.account_id=target.id AND am.municipality_code=h.municipality_code AND am.active=TRUE AND target.active=TRUE AND target.role='desk')
+ FROM followup_cases c LEFT JOIN accounts o ON o.id=c.owner_id LEFT JOIN accounts target ON target.id=c.handover_to JOIN visits v ON v.id=c.visit_id JOIN households h ON h.id=v.household_id JOIN visit_reports r ON r.visit_id=v.id WHERE `+predicate+` ORDER BY c.created_at,c.id`, args...)
 	if e != nil {
 		return nil, e
 	}
@@ -81,7 +90,10 @@ func (s Store) readCases(ctx context.Context, tx *sql.Tx, now time.Time) ([]Case
 	for rows.Next() {
 		var c Case
 		c.OtherOpenIDs = []int64{}
-		if e = rows.Scan(&c.ID, &c.VisitID, &c.HouseholdID, &c.Label, &c.VisitDate, &c.Requested, &c.Mismatch, &c.Version, &c.Result, &c.Reason, &c.Note, &c.CreatedAt, &c.UpdatedAt, &c.MunicipalityCode); e != nil {
+		if e = rows.Scan(&c.ID, &c.VisitID, &c.HouseholdID, &c.Label, &c.VisitDate, &c.Requested, &c.Mismatch, &c.Version, &c.Result, &c.Reason, &c.Note, &c.CreatedAt, &c.UpdatedAt, &c.MunicipalityCode,
+			&c.Status, &c.OwnerID, &c.OwnerName, &c.OwnerSince, &c.NextAction, &c.DueAt,
+			&c.HandoverTo, &c.HandoverName, &c.HandoverRequestedBy, &c.HandoverRequestedAt, &c.HandoverReason, &c.Resolution, &c.ClosedAt, &c.ClosedBy,
+			&c.OwnerAvailable, &c.HandoverTargetAvailable); e != nil {
 			rows.Close()
 			return nil, e
 		}
@@ -95,31 +107,20 @@ func (s Store) readCases(ctx context.Context, tx *sql.Tx, now time.Time) ([]Case
 	actor, _ := access.Actor(ctx)
 	for i := range out {
 		c := &out[i]
-		c.CaseState, _, e = readCaseState(ctx, tx, c.ID, false)
-		if e != nil {
-			return nil, e
-		}
-		if c.OwnerID != nil {
-			_, e = deskForCase(ctx, tx, *c.OwnerID, c.ID, false)
-			if e != nil && e != sql.ErrNoRows {
-				return nil, e
-			}
-			c.OwnerAvailable = e == nil
-		}
-		if c.HandoverTo != nil {
-			_, e = deskForCase(ctx, tx, *c.HandoverTo, c.ID, false)
-			if e != nil && e != sql.ErrNoRows {
-				return nil, e
-			}
-			c.HandoverTargetAvailable = e == nil
-		}
 		c.IsOverdue = c.Status == "open" && c.DueAt != nil && !c.DueAt.After(now)
 		c.AllowedActions = caseActions(*c, actor.ID)
 	}
+	// Preserve creation order while avoiding comparisons with unrelated households.
+	openByHousehold := map[int64][]int64{}
+	for _, c := range out {
+		if c.Status == "open" {
+			openByHousehold[c.HouseholdID] = append(openByHousehold[c.HouseholdID], c.ID)
+		}
+	}
 	for i := range out {
-		for _, c := range out {
-			if c.ID != out[i].ID && c.HouseholdID == out[i].HouseholdID && c.Status == "open" {
-				out[i].OtherOpenIDs = append(out[i].OtherOpenIDs, c.ID)
+		for _, otherID := range openByHousehold[out[i].HouseholdID] {
+			if otherID != out[i].ID {
+				out[i].OtherOpenIDs = append(out[i].OtherOpenIDs, otherID)
 			}
 		}
 	}
@@ -137,7 +138,7 @@ func (s Store) CaseList(ctx context.Context, status, queue string, now time.Time
 		return nil, nil, e
 	}
 	defer tx.Rollback()
-	all, e := s.readCases(ctx, tx, now)
+	all, e := s.readCases(ctx, tx, now, 0)
 	if e != nil {
 		return nil, nil, e
 	}
@@ -175,19 +176,31 @@ func (s Store) CaseDetail(ctx context.Context, id int64, now time.Time) (Case, e
 	if e = access.Resource(ctx, tx, "followup-cases", id); e != nil {
 		return Case{}, e
 	}
-	all, e := s.readCases(ctx, tx, now)
+	all, e := s.readCases(ctx, tx, now, id)
 	if e != nil {
 		return Case{}, e
 	}
-	var c Case
-	for _, item := range all {
-		if item.ID == id {
-			c = item
-			break
-		}
+	if len(all) == 0 {
+		return Case{}, sql.ErrNoRows
 	}
-	if c.ID == 0 {
-		return c, sql.ErrNoRows
+	c := all[0]
+	// The detail only needs IDs of other open cases in this authorized household.
+	related, e := tx.QueryContext(ctx, `SELECT other.id FROM followup_cases other JOIN visits v ON v.id=other.visit_id JOIN visit_reports r ON r.visit_id=v.id WHERE v.household_id=? AND other.status='open' AND other.id<>? ORDER BY other.created_at,other.id`, c.HouseholdID, id)
+	if e != nil {
+		return c, e
+	}
+	for related.Next() {
+		var other int64
+		if e = related.Scan(&other); e != nil {
+			related.Close()
+			return c, e
+		}
+		c.OtherOpenIDs = append(c.OtherOpenIDs, other)
+	}
+	e = related.Err()
+	related.Close()
+	if e != nil {
+		return c, e
 	}
 	c.Events = []CaseEvent{}
 	rows, e := tx.QueryContext(ctx, `SELECT id,case_version,event_type,actor_id,actor_name,recorded_at,note,before_json,after_json FROM followup_case_events WHERE case_id=? ORDER BY case_version,id`, id)

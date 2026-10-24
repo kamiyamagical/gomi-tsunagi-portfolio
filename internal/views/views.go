@@ -116,15 +116,9 @@ func (s Store) Household(ctx context.Context, id int64) (DeskHousehold, error) {
 	}
 	h.AddressVerified = verified
 	h.MapURL = mapLink(h.BuildingAddress, verified)
-	h.Plans = []schedule.Plan{}
-	plans, err := (schedule.Store{DB: s.DB}).Plans(ctx)
+	h.Plans, err = (schedule.Store{DB: s.DB}).HouseholdPlans(ctx, id)
 	if err != nil {
 		return h, err
-	}
-	for _, p := range plans {
-		if p.HouseholdID == id {
-			h.Plans = append(h.Plans, p)
-		}
 	}
 	return h, nil
 }
