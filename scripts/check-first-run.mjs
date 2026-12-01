@@ -48,7 +48,7 @@ try {
   await page.getByLabel('確認できた結果').fill(resolution);
   await page.getByRole('checkbox', { name: /必要な確認が済み/ }).check();
   await page.getByRole('button', { name: 'この内容で保存する' }).click();
-  await page.getByText(resolution, { exact: true }).waitFor();
+  await page.getByText('確認結果：' + resolution, { exact: true }).waitFor();
 
   await switchRole('supporter1', '**/supporter');
   await page.goto('/supporter?household=2');
