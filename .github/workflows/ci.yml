@@ -35,3 +35,37 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: make frontend-install frontend-test frontend-build api-check
+
+  first-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version: '1.27.x'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+      - name: Follow the README on a fresh database
+        shell: bash
+        run: |
+          umask 077
+          cp -n .env.example .env
+          sed -i "s/replace_with_local_root_password/$(openssl rand -hex 24)/; s/replace_with_local_app_password/$(openssl rand -hex 24)/" .env
+          make db-up migrate import-calendar seed-demo enable-demo-login prepare-demo frontend-install
+      - name: Check the first-run demo in Chromium
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/gomi-browser" --no-save --no-package-lock playwright@1.65.1
+          "$RUNNER_TEMP/gomi-browser/node_modules/.bin/playwright" install --with-deps chromium
+          make run > "$RUNNER_TEMP/gomi-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 45 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/healthz
+          node scripts/check-first-run.mjs "$RUNNER_TEMP/gomi-browser/node_modules/playwright/index.mjs"
+      - name: Stop the temporary database
+        if: always()
+        run: make db-down
