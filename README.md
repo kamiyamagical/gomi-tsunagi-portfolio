@@ -17,9 +17,26 @@
 
 公開収集資料は、合意計画との照合・変更検知に使います。23区の権限と複数の収集区分、毎週・毎月・隔週・指定日の計画を扱えますが、**全23区の公式日程の確認・承認は未完了**です。資料の取得成功と、支援日として使えることは別です。
 
+## 設計
+
+Reactの画面とHTTP APIをGoサーバーが同一オリジンで配信し、MySQLに世帯・訪問・確認案件を保存します。ローカルでの構成は次のとおりです。
+
+```mermaid
+flowchart LR
+    Browser["ブラウザ（React・TypeScript）"] --> Server["Go HTTPサーバー"]
+    Server --> Workflow["認証・権限判定・業務処理"]
+    Workflow --> DB[("MySQL")]
+    Import["自治体の公開収集資料"] --> Calendar["資料の取込・照合"]
+    Calendar --> DB
+```
+
+- **業務データの閲覧範囲**は、役割、自治体、訪問の担当割当、世帯ごとの閲覧許可をもとにサーバーで判定します。
+- **訪問結果と窓口の確認案件**は別に扱います。結果報告や引継ぎでは、トランザクション内で対象をロックして状態を確認します。[確認案件の仕様](docs/followup_ownership_spec.md)
+- **自治体の公開資料と世帯の合意計画**は別に管理します。資料の出典、対象期間、確認状況を扱い、予定は合意計画をもとに生成します。[資料と予定の運用](docs/municipal_operations.md)
+
 ## 初回準備
 
-必要なもの：Go 1.27以上、Node.js 24系、npm、Docker Composeが使えるDocker環境、make。macOSの定期実行を使う場合はPython 3も必要です。依存関係は `go.mod` / `go.sum` と `frontend/package-lock.json`、Nodeの版は `.nvmrc` に記録しています。
+必要なもの：Go 1.27以上、Node.js 24系、npm、Docker Composeが使えるDocker環境、make。macOSの定期実行を使う場合はPython 3も必要です。Node.jsの版管理に nvm を使う場合はリポジトリのルートで `nvm install` と `nvm use` を実行してください。依存関係は `go.mod` / `go.sum` と `frontend/package-lock.json`、Nodeの版は `.nvmrc` に記録しています。
 
 取得したリポジトリのルートで実行します。`.env` がない場合だけ次でコピーし、`MYSQL_ROOT_PASSWORD` と `MYSQL_PASSWORD` をローカル用の値へ変更してください。
 
@@ -96,6 +113,8 @@ make integration-test
 ```
 
 `check` はGoテストとvet、`frontend-build` は型チェックとViteビルド、`api-check` はOpenAPI検証です。`integration-test` は実行ごとに独立した一時MySQLを起動し、終了後に削除します。Dockerが必要です。接続先は127.0.0.1の空きポートを自動割当し、実行時に表示します。複数の実行が重なってもDBを共有しません。同じ実行内のテストはデータを共有するため、パッケージを順番に実行します。通常の `go test ./...` ではMySQL結合テストはスキップされます。
+
+GitHub Actionsでは、Pull Requestと `main` へのpushで、Goのテスト・vet・ビルド、MySQL結合テスト、フロントエンドのテスト・ビルド、OpenAPI検証を実行します。
 
 画面開発でホットリロードを使う場合のみ、API起動中に別ターミナルで `make frontend-dev` を実行し、[http://127.0.0.1:5173/](http://127.0.0.1:5173/) を開きます。Viteは `/api/v1` を8080番へ転送します。APIポートを変更する場合は `APP_ADDR` と `frontend/vite.config.ts` を合わせてください。
 
