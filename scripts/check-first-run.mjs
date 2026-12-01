@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const { chromium } = await import(pathToFileURL(process.argv[2]).href);
@@ -20,7 +21,16 @@ try {
   await page.getByRole('heading', { level: 1 }).waitFor();
   await page.getByRole('link', { name: '利用者ログイン' }).click();
   await page.waitForURL('**/login');
-  await switchRole('field1', '**/field');
+  const account = (await readFile('output/demo-credentials.txt', 'utf8'))
+    .split('\n')
+    .find(line => line.startsWith('field1 '));
+  assert.ok(account, 'The fresh setup must generate field1 credentials');
+  const password = account.split(' ')[1];
+  if (process.env.GITHUB_ACTIONS === 'true') console.log('::add-mask::' + password);
+  await page.getByLabel('ログイン名', { exact: true }).fill('field1');
+  await page.getByLabel('パスワード', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'ログイン', exact: true }).click();
+  await page.waitForURL('**/field');
   await page.getByRole('heading', { name: '自分の担当訪問' }).waitFor();
 
   // The seeded household 2 is assigned to field1 on Tuesdays and Fridays.
@@ -30,7 +40,7 @@ try {
     visitDate.setUTCDate(visitDate.getUTCDate() - 1);
   } while (![2, 5].includes(visitDate.getUTCDay()));
   const date = visitDate.toISOString().slice(0, 10);
-  await page.getByLabel('担当日').fill(date);
+  await page.getByLabel('担当日', { exact: true }).fill(date);
   const pending = page.locator('#field-pending article').filter({ hasText: '遠藤 正雄' });
   await pending.getByRole('link', { name: /作業情報を確認・結果を報告/ }).click();
   await page.getByRole('button', { name: 'ごみなし', exact: true }).click();
