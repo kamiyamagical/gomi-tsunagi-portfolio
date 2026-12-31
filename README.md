@@ -80,15 +80,26 @@ flowchart LR
 
 ## 初回準備
 
+**対応環境：** macOSとLinux。Linux（Ubuntu 24.04）では、空のDBからの初回準備とブラウザでの通し操作をCIで確認しています。Windowsでは動作を確認していません。`make` やシェルのコマンドを使うため、試す場合はWSL2を使ってください。
+
 必要なもの：Go 1.27以上、Node.js 24系、npm、Docker Composeが使えるDocker環境、make。macOSの定期実行を使う場合はPython 3も必要です。Node.jsの版管理に nvm を使う場合はリポジトリのルートで `nvm install` と `nvm use` を実行してください。依存関係は `go.mod` / `go.sum` と `frontend/package-lock.json`、Nodeの版は `.nvmrc` に記録しています。
 
-取得したリポジトリのルートで実行します。`.env` がない場合だけ次でコピーし、`MYSQL_ROOT_PASSWORD` と `MYSQL_PASSWORD` をローカル用の値へ変更してください。
+リポジトリを取得し、そのルートへ移動します。
+
+```sh
+git clone https://github.com/kamiyamagical/gomi-tsunagi-portfolio.git
+cd gomi-tsunagi-portfolio
+```
+
+以降のコマンドはリポジトリのルートで実行します。`.env` がない場合だけ次でコピーし、`MYSQL_ROOT_PASSWORD` と `MYSQL_PASSWORD` をローカル用の値へ変更してください。
 
 ```sh
 cp -n .env.example .env
 ```
 
 既存の `.env` は上書きしないでください。Goコマンドはルートの `.env` を読み込み、ターミナルで設定した環境変数を優先します。
+
+Dockerを起動してから、次を順に実行します。ポート8080と3307を使います。
 
 ```sh
 make db-up
